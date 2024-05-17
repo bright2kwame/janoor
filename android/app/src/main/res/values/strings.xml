@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Jaanor</string>
+    <string name="default_notification_channel_id">Jaanor</string>
+</resources>

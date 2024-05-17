@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="Theme.App" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@android:color/transparent</item>
+    <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    <item name="android:enforceNavigationBarContrast">false</item>
+  </style>
+
+  <style name="LaunchTheme" parent="Theme.App">
+    <item name="windowSplashScreenBackground">@color/splash_screen_background</item>
+    <item name="android:windowSplashScreenAnimationDuration">2000</item>
+    <item name="postSplashScreenTheme">@style/Theme.App</item>
+    <item name="android:windowSplashScreenBackground">@color/splash_screen_background</item>
+   </style>
+</resources>
