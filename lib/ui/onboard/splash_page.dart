@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jaanor/common/app_navigate.dart';
 import 'package:jaanor/common/app_resources.dart';
+import 'package:jaanor/model/user_item.dart';
 import 'package:jaanor/ui/onboard/onboard_page.dart';
 
 class SplashPage extends StatefulWidget {
-  const SplashPage({super.key});
+  final List<UserItem> users;
+  const SplashPage({super.key, required this.users});
 
   @override
   State<SplashPage> createState() => _SplashPageState();

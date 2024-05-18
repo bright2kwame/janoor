@@ -7,7 +7,7 @@ import 'package:jaanor/ui/common/app_input_decorator.dart';
 import 'package:jaanor/ui/common/custom_app_bar.dart';
 import 'package:jaanor/ui/common/primary_button.dart';
 import 'package:jaanor/ui/common/size_config.dart';
-import 'package:jaanor/ui/onboard/email_verification_page.dart';
+import 'package:jaanor/ui/main/home_tab_page.dart';
 import 'package:jaanor/ui/onboard/reset_password_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -154,8 +154,8 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _proceedToVerification() {
-    String emailAddress = _emailAddressController.text.trim();
-    AppNavigate(context)
-        .navigateWidgetPush(EmailVerificationPage(emailAddress: emailAddress));
+    String _ = _emailAddressController.text.trim();
+    String __ = _passwordController.text.trim();
+    AppNavigate(context).navigateWidgetPush(HomeTabPage());
   }
 }

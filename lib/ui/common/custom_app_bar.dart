@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:jaanor/common/app_resources.dart';
 
@@ -122,12 +123,15 @@ class CustomAppBar {
     return AppBar(
       scrolledUnderElevation: 0.0,
       elevation: 0.0,
-      leadingWidth: 42,
+      leadingWidth: 50,
       leading: Padding(
         padding: const EdgeInsets.only(left: 16),
-        child: Image.asset(
+        child: SvgPicture.asset(
           AppResourses.appImages.whiteIcon,
           height: 32,
+          width: 32,
+          colorFilter: ColorFilter.mode(
+              AppResourses.appColors.primaryColor, BlendMode.srcIn),
         ),
       ),
       shadowColor: AppResourses.appColors.darkColor,

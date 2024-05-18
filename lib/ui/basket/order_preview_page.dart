@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:jaanor/common/app_navigate.dart';
 import 'package:jaanor/common/app_resources.dart';
+import 'package:jaanor/ui/basket/order_details_page.dart';
 import 'package:jaanor/ui/common/custom_app_bar.dart';
 import 'package:jaanor/ui/common/primary_button.dart';
 import 'package:jaanor/ui/common/size_config.dart';
@@ -53,7 +55,7 @@ class _OrderPreviewPageState extends State<OrderPreviewPage> {
               padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
               child: PrimaryButton(
                 text: "Proceed",
-                onClick: _savePhoneNumber,
+                onClick: _proceedToDetails,
                 size: Size((SizeConfig(context).screenW!) - 32, 50),
                 color: AppResourses.appColors.primaryColor,
               ),
@@ -64,7 +66,11 @@ class _OrderPreviewPageState extends State<OrderPreviewPage> {
     );
   }
 
-  void _savePhoneNumber() {}
+  void _proceedToDetails() {
+    AppNavigate(context).navigateWidgetPush(OrderDetailsPage(
+      name: widget.name,
+    ));
+  }
 
   Widget _mainView() {
     return SingleChildScrollView(

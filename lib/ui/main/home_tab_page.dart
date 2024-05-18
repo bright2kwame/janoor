@@ -5,6 +5,9 @@ import 'package:jaanor/common/app_resources.dart';
 import 'package:jaanor/model/user_item.dart';
 import 'package:jaanor/model/user_item_provider.dart';
 import 'package:jaanor/ui/common/custom_app_bar.dart';
+import 'package:jaanor/ui/main/home_page.dart';
+import 'package:jaanor/ui/mall/mall_list_page.dart';
+import 'package:jaanor/ui/profile/main_profile_page.dart';
 import 'package:line_icons/line_icons.dart';
 
 class HomeTabPage extends StatefulWidget {
@@ -22,9 +25,9 @@ class _HomeTabPageState extends State<HomeTabPage> {
   int _selectedTab = 0;
 
   final List<Widget> _pages = [
-    Container(),
-    Container(),
-    Container(),
+    const HomePage(),
+    const MallListPage(),
+    const MainProfilePage(),
   ];
 
   final List<String> _titles = const [
@@ -32,7 +35,8 @@ class _HomeTabPageState extends State<HomeTabPage> {
     "Mall",
     "Profile",
   ];
-  _changeTab(int index) {
+
+  void _changeTab(int index) {
     setState(() {
       _selectedTab = index;
     });
