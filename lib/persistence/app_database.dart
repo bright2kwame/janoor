@@ -5,10 +5,10 @@ import 'package:sqflite/sqflite.dart';
 class AppDatabase {
   static Future<Database> init() async {
     final database = openDatabase(
-      join(await getDatabasesPath(), 'spencer_database.db'),
+      join(await getDatabasesPath(), 'jaanor_database.db'),
       onCreate: (db, version) {
         db.execute(
-          'CREATE TABLE users(id TEXT PRIMARY KEY, first_name TEXT, phone_number TEXT, birthday TEXT, last_name TEXT, auth_token TEXT, is_active INTEGER, username TEXT, avatar TEXT, background_image TEXT, gender TEXT)',
+          'CREATE TABLE users(id TEXT PRIMARY KEY, first_name TEXT, phone_number TEXT, last_name TEXT, auth_token TEXT, is_active INTEGER, avatar TEXT, email TEXT, user_type TEXT)',
         );
         return;
       },

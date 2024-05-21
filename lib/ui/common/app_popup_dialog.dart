@@ -14,7 +14,7 @@ class AppPopupDialog {
    * with param context
    */
   void presentDailog(String message,
-      {String title = "HANFIE",
+      {String title = "Jaanor",
       String action = "OK",
       String cancelAction = "CANCEL",
       Function? onCompleted,
@@ -24,8 +24,9 @@ class AppPopupDialog {
         barrierDismissible: true,
         builder: (context) {
           return AlertDialog(
+            scrollable: true,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(32),
+              borderRadius: BorderRadius.circular(2),
             ),
             title: Text(
               title,
@@ -37,10 +38,9 @@ class AppPopupDialog {
               child: Text(
                 message,
                 textAlign: TextAlign.center,
+                style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
               ),
             ),
-            actionsAlignment: MainAxisAlignment.center,
-            actionsOverflowButtonSpacing: 8.0,
             actions: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,

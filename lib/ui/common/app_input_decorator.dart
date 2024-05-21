@@ -29,15 +29,15 @@ class AppInputDecorator {
       fillColor: Colors.transparent,
       focusedBorder: const UnderlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(0)),
-        borderSide: BorderSide(color: Colors.black, width: 1.0),
+        borderSide: BorderSide(color: Colors.grey, width: 1.0),
       ),
       enabledBorder: const UnderlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(0)),
-        borderSide: BorderSide(color: Colors.black, width: 1.5),
+        borderSide: BorderSide(color: Colors.grey, width: 1.5),
       ),
       border: const UnderlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(0)),
-        borderSide: BorderSide(color: Colors.black, width: 1.0),
+        borderSide: BorderSide(color: Colors.grey, width: 1.0),
       ),
     );
   }

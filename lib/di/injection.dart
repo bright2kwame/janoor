@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:jaanor/api/auth/auth_call.dart';
+import 'package:jaanor/api/auth/auth_call_impl.dart';
 import 'package:jaanor/api/network_module.dart';
 import 'package:jaanor/api/request_interceptor.dart';
 import 'package:jaanor/model/user_item_provider.dart';
@@ -33,5 +35,5 @@ Future<void> init() async {
       () => UserItemProviderImpl(appDatabase: sl()));
 
   //api datasource
-  // sl.registerLazySingleton<AuthCall>(() => AuthCallImpl(sl()));
+  sl.registerLazySingleton<AuthCall>(() => AuthCallImpl(sl()));
 }

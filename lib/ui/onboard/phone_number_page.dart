@@ -1,12 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:get_it/get_it.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:jaanor/api/api_exception.dart';
+import 'package:jaanor/api/auth/auth_call.dart';
 import 'package:jaanor/common/app_navigate.dart';
 import 'package:jaanor/common/app_resources.dart';
+import 'package:jaanor/model/api_request.dart';
+import 'package:jaanor/model/user_item.dart';
+import 'package:jaanor/model/user_item_provider.dart';
+import 'package:jaanor/persistence/shared_preference_module.dart';
 import 'package:jaanor/ui/basket/setup_basket_page.dart';
+import 'package:jaanor/ui/common/app_fullscreen_progree_view.dart';
 import 'package:jaanor/ui/common/app_input_decorator.dart';
+import 'package:jaanor/ui/common/app_popup_dialog.dart';
 import 'package:jaanor/ui/common/custom_app_bar.dart';
 import 'package:jaanor/ui/common/primary_button.dart';
 import 'package:jaanor/ui/common/size_config.dart';
+import 'package:simple_toast_message/simple_toast.dart';
 
 class PhoneNumberPage extends StatefulWidget {
   const PhoneNumberPage({super.key});
@@ -17,7 +27,12 @@ class PhoneNumberPage extends StatefulWidget {
 
 class _PhoneNumberPageState extends State<PhoneNumberPage> {
   final TextEditingController _phoneNumberController = TextEditingController();
-  bool isLoading = true;
+  bool isLoading = false;
+  var authCall = GetIt.instance.get<AuthCall>();
+  final UserItemProvider userItemProvider =
+      GetIt.instance.get<UserItemProvider>();
+  final SharedPreferenceModule preferenceModule =
+      GetIt.instance.get<SharedPreferenceModule>();
 
   @override
   void initState() {
@@ -31,35 +46,77 @@ class _PhoneNumberPageState extends State<PhoneNumberPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar.onBoardBar(
-          backgroundColor: Colors.white,
-          closingAction: () {
-            Navigator.of(context).pop();
-          }),
-      backgroundColor: AppResourses.appColors.whiteColor,
-      body: Column(
-        children: [
-          Expanded(child: _mainView()),
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-              child: PrimaryButton(
-                text: "Save Phone",
-                onClick: _savePhoneNumber,
-                isEnabled: isLoading,
-                size: Size((SizeConfig(context).screenW!) - 32, 50),
-                color: AppResourses.appColors.primaryColor,
-              ),
+        appBar: CustomAppBar.onBoardBar(
+            title: "Update Profile",
+            backgroundColor: Colors.white,
+            closingAction: () {
+              Navigator.of(context).pop();
+            }),
+        backgroundColor: AppResourses.appColors.whiteColor,
+        body: !isLoading
+            ? _parentView()
+            : const AppFullScreenProgressView(message: ""));
+  }
+
+  Widget _parentView() {
+    return Column(
+      children: [
+        Expanded(child: _mainView()),
+        SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+            child: PrimaryButton(
+              text: "Save Phone Number",
+              onClick: _savePhoneNumber,
+              size: Size((SizeConfig(context).screenW!) - 32, 50),
+              color: AppResourses.appColors.primaryColor,
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
   void _savePhoneNumber() {
-    String _ = _phoneNumberController.text.trim();
-    AppNavigate(context).navigateWidgetPush(const SetupBasketPage());
+    String phone = _phoneNumberController.text.trim();
+
+    if (phone.length != 10) {
+      SimpleToast.showErrorToast(context, "Required fields",
+          "Provide all the required fields and proceed");
+      return;
+    }
+
+    _connectToServer(phone);
+  }
+
+  void _connectToServer(String phone) {
+    setState(() {
+      isLoading = true;
+    });
+    var authRequest =
+        ApiRequest(url: AppResourses.appStrings.userProfileUrl, data: {
+      "phone_number": phone,
+    });
+    authCall.updateUser(authRequest).whenComplete(() {
+      setState(() {
+        isLoading = false;
+      });
+    }).then((result) {
+      _progressToBasket(result);
+    }).onError((error, stackTrace) {
+      _handleError(error as ApiException);
+    });
+  }
+
+  void _handleError(ApiException exception) {
+    AppPopupDialog(buildContext: context)
+        .presentDailog(exception.message.toString(), onCompleted: () {});
+  }
+
+  Future<void> _progressToBasket(UserItem userItem) async {
+    await userItemProvider.insert(userItem);
+    // ignore: use_build_context_synchronously
+    AppNavigate(context).navigateAndDismissAll(const SetupBasketPage());
   }
 
   Widget _mainView() {

@@ -1,0 +1,81 @@
+import 'package:dio/dio.dart';
+import 'package:jaanor/api/api_exception.dart';
+import 'package:jaanor/api/reponse_data_parser.dart';
+import 'package:jaanor/model/detail_item.dart';
+import 'package:jaanor/model/user_item.dart';
+
+class ApiResponseHandler {
+  static DetailItem handleMessageResult(Response<dynamic> response) {
+    try {
+      print("Response: " + response.toString());
+      String code =
+          ReponseDataParser.getJsonKey(response.data, "response_code");
+      if (code == "100") {
+        return DetailItem.fromMessageJson(response.data);
+      } else {
+        throw ApiException(
+            code: int.parse(code),
+            message: ReponseDataParser.getJsonKey(response.data, "detail"));
+      }
+    } on DioException catch (e) {
+      throw ApiException(
+          code: e.response?.statusCode ?? 0,
+          message: e.response?.statusMessage ?? "");
+    }
+  }
+
+  static DetailItem handleDetailResult(Response<dynamic> response) {
+    try {
+      String code =
+          ReponseDataParser.getJsonKey(response.data, "response_code");
+      if (code == "100") {
+        return DetailItem.fromJson(response.data);
+      } else {
+        throw ApiException(
+            code: int.parse(code),
+            message: ReponseDataParser.getJsonKey(response.data, "detail"));
+      }
+    } on DioException catch (e) {
+      throw ApiException(
+          code: e.response?.statusCode ?? 0,
+          message: e.response?.statusMessage ?? "");
+    }
+  }
+
+  static DetailItem handleFileResult(Response<dynamic> response) {
+    try {
+      String code =
+          ReponseDataParser.getJsonKey(response.data, "response_code");
+      if (code == "100") {
+        return DetailItem.fromFileJson(response.data);
+      } else {
+        throw ApiException(
+            code: int.parse(code),
+            message: ReponseDataParser.getJsonKey(response.data, "detail"));
+      }
+    } on DioException catch (e) {
+      throw ApiException(
+          code: e.response?.statusCode ?? 0,
+          message: e.response?.statusMessage ?? "");
+    }
+  }
+
+  static UserItem handleUserResult(Response<dynamic> response) {
+    try {
+      String code =
+          ReponseDataParser.getJsonKey(response.data, "response_code");
+      if (code == "100") {
+        return UserItem.fromJson(response.data["results"]);
+      } else {
+        throw ApiException(
+            code: int.parse(code),
+            message: ReponseDataParser.getJsonKey(response.data, "detail")
+                .toString());
+      }
+    } on DioException catch (e) {
+      throw ApiException(
+          code: e.response?.statusCode ?? 0,
+          message: e.response?.statusMessage ?? "");
+    }
+  }
+}

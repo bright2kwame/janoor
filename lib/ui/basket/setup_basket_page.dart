@@ -31,6 +31,7 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar.onBoardBar(
+          title: "Setup Basket",
           backgroundColor: Colors.white,
           closingAction: () {
             Navigator.of(context).pop();

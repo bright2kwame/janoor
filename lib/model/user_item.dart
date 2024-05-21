@@ -3,15 +3,13 @@ import 'package:jaanor/api/reponse_data_parser.dart';
 class UserItem {
   String id;
   String? firstName;
-  String? username;
-  String? gender;
   String? avatar;
   String? lastName;
   String? phoneNumber;
+  String? userType;
   bool? isActive;
-  String? birthday;
+  String? email;
   String? authToken;
-  String? backgroundImage;
 
   UserItem({
     required this.id,
@@ -19,11 +17,9 @@ class UserItem {
     this.lastName,
     this.phoneNumber,
     this.authToken,
-    this.birthday,
-    this.username,
+    this.email,
     this.avatar,
-    this.gender,
-    this.backgroundImage,
+    this.userType,
     this.isActive,
   });
 
@@ -33,11 +29,9 @@ class UserItem {
       "first_name": firstName,
       "last_name": lastName,
       "phone_number": phoneNumber,
-      "username": username,
-      "birthday": birthday,
+      "email": email,
       "avatar": avatar,
-      "gender": gender,
-      "background_image": backgroundImage,
+      "user_type": userType,
       "auth_token": authToken,
       "is_active": isActive == true ? 1 : 0,
     };
@@ -48,13 +42,11 @@ class UserItem {
       id: map['id'],
       firstName: map['first_name'],
       lastName: map['last_name'],
-      username: map['username'],
       phoneNumber: map['phone_number'],
       authToken: map['auth_token'],
-      backgroundImage: map['background_image'],
-      birthday: map['birthday'],
+      email: map['email'],
       avatar: map['avatar'],
-      gender: map['gender'],
+      userType: map['user_type'],
       isActive: map['is_active'] == 1,
     );
     return user;
@@ -67,11 +59,9 @@ class UserItem {
         lastName: ReponseDataParser.getJsonKey(map, "last_name"),
         phoneNumber: ReponseDataParser.getJsonKey(map, "phone_number"),
         authToken: ReponseDataParser.getJsonKey(map, "auth_token"),
-        birthday: ReponseDataParser.getJsonKey(map, "birthday"),
-        username: ReponseDataParser.getJsonKey(map, "username"),
-        isActive: ReponseDataParser.getJsonKey(map, "is_active"),
-        gender: ReponseDataParser.getJsonKey(map, "gender"),
-        avatar: ReponseDataParser.getJsonKey(map, "avatar"),
-        backgroundImage: ReponseDataParser.getJsonKey(map, "background_image"),
+        email: ReponseDataParser.getJsonKey(map, "email"),
+        userType: ReponseDataParser.getJsonKey(map, "user_role"),
+        isActive: ReponseDataParser.getJsonKey(map, "is_account_activated"),
+        avatar: ReponseDataParser.getJsonKey(map, "user_avatar_url"),
       );
 }

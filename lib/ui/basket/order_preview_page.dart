@@ -148,7 +148,7 @@ class _OrderPreviewPageState extends State<OrderPreviewPage> {
         ),
         Expanded(
             child: Container(
-          margin: EdgeInsets.symmetric(horizontal: 8),
+          margin: const EdgeInsets.symmetric(horizontal: 8),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -173,8 +173,11 @@ class _OrderPreviewPageState extends State<OrderPreviewPage> {
                       fontSize: 16, color: AppResourses.appColors.grayColor),
                 ),
               ),
-              Padding(
+              Container(
                 padding: const EdgeInsets.all(2),
+                decoration: BoxDecoration(
+                    border: Border.all(color: Colors.grey),
+                    borderRadius: const BorderRadius.all(Radius.zero)),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.center,
