@@ -28,19 +28,26 @@ class _MainProfilePageState extends State<MainProfilePage> {
   @override
   void initState() {
     userItem = null;
-    super.initState();
     userItemProvider.list().then((value) {
       setState(() {
-        // userItem = value.first;
+        userItem = value.first;
       });
     });
     WidgetsBinding.instance.addPostFrameCallback((_) => _uiReady(context));
+    super.initState();
   }
 
   void _uiReady(BuildContext buildContext) {}
 
   @override
   Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppResourses.appColors.whiteColor,
+      body: _mainView(),
+    );
+  }
+
+  Widget _mainView() {
     return SingleChildScrollView(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -243,17 +250,14 @@ class _MainProfilePageState extends State<MainProfilePage> {
           color: AppResourses.appColors.secondaryColor,
           child: Center(
             child: Text(
-              userItem != null ? userItem!.firstName!.characters.first : "NA",
+              userItem != null ? userItem!.fullName!.characters.first : "NA",
               style: GoogleFonts.roboto(
                   fontSize: 24, color: AppResourses.appColors.whiteColor),
             ),
           ),
         ),
       ),
-      title: Text(
-          userItem != null
-              ? "${userItem!.firstName!} ${userItem!.lastName!}"
-              : "Naa Adjei",
+      title: Text(userItem != null ? userItem!.fullName! : "N/A",
           style: GoogleFonts.roboto(
               fontSize: 16, color: AppResourses.appColors.darkColor)),
       subtitle: Text("Show Profile",

@@ -1,7 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:get_it/get_it.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:jaanor/api/product/product_call.dart';
 import 'package:jaanor/common/app_resources.dart';
+import 'package:jaanor/model/api_request.dart';
+import 'package:jaanor/model/product_brand_item.dart';
+import 'package:jaanor/model/product_category_item.dart';
+import 'package:jaanor/model/product_item.dart';
+import 'package:jaanor/model/product_variant_item.dart';
 import 'package:jaanor/ui/common/app_input_decorator.dart';
+import 'package:jaanor/ui/common/app_popup_dialog.dart';
+import 'package:jaanor/ui/common/app_progress_indicator.dart';
+import 'package:line_icons/line_icons.dart';
 
 class MallListPage extends StatefulWidget {
   const MallListPage({super.key});
@@ -12,27 +22,12 @@ class MallListPage extends StatefulWidget {
 
 class _MallListPageState extends State<MallListPage> {
   final TextEditingController _searchController = TextEditingController();
-
-  List<String> categories = [
-    "All",
-    "Water",
-    "Flakes",
-    "Meat",
-    "Fruits",
-    "Meat",
-    "Fruits"
-  ];
-  List<String> items = [
-    "All",
-    "Water",
-    "Flakes",
-    "Meat",
-    "Water",
-    "Flakes",
-    "Meat"
-  ];
-
+  List<ProductCategoryItem> categories = [];
+  List<ProductItem> items = [];
+  List<ProductBrandItem> brands = [];
   int currentCategory = 0;
+  bool isLoading = false;
+  var productCall = GetIt.instance.get<ProductCall>();
 
   @override
   void initState() {
@@ -41,24 +36,31 @@ class _MallListPageState extends State<MallListPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _uiReady(context));
   }
 
-  Future<void> _uiReady(BuildContext buildContext) async {}
+  Future<void> _uiReady(BuildContext buildContext) async {
+    _getCategory(AppResourses.appStrings.categoryUrl, "");
+    _getBrands(AppResourses.appStrings.brandsUrl, "");
+    _getProducts(AppResourses.appStrings.productsUrl, "");
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppResourses.appColors.whiteColor,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-            shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.zero)),
-            backgroundColor: AppResourses.appColors.secondaryColor),
-        child: Text(
-          "Save Basket",
-          style: GoogleFonts.roboto(color: AppResourses.appColors.whiteColor),
-        ),
-        onPressed: () {},
-      ),
+      floatingActionButton: isLoading
+          ? Container()
+          : ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                  shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.all(Radius.zero)),
+                  backgroundColor: AppResourses.appColors.secondaryColor),
+              child: Text(
+                "Create Basket",
+                style: GoogleFonts.roboto(
+                    color: AppResourses.appColors.whiteColor),
+              ),
+              onPressed: () {},
+            ),
       body: _mainView(),
     );
   }
@@ -69,9 +71,11 @@ class _MallListPageState extends State<MallListPage> {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          AppProgressIndicator().inderminateProgress(isLoading,
+              color: AppResourses.appColors.secondaryColor),
           Padding(
             padding:
-                const EdgeInsets.only(top: 16, bottom: 8, left: 16, right: 16),
+                const EdgeInsets.only(top: 16, bottom: 16, left: 12, right: 12),
             child: TextFormField(
               controller: _searchController,
               keyboardType: TextInputType.text,
@@ -88,47 +92,135 @@ class _MallListPageState extends State<MallListPage> {
     );
   }
 
+  void _getCategory(String url, String text) {
+    setState(() {
+      isLoading = true;
+    });
+    var authRequest = ApiRequest(url: url, data: {"search_text": text});
+    productCall.categories(authRequest).whenComplete(() {
+      setState(() {
+        isLoading = false;
+      });
+    }).then((result) {
+      setState(() {
+        categories = result.list!;
+      });
+    }).onError((error, stackTrace) {});
+  }
+
+  void _getProducts(String url, String text) {
+    setState(() {
+      isLoading = true;
+    });
+    var authRequest = ApiRequest(url: url, data: {
+      "search_text": text,
+      "brand_id": "",
+      "category_id": "",
+      "shop_id": ""
+    });
+    productCall.products(authRequest).whenComplete(() {
+      setState(() {
+        isLoading = false;
+      });
+    }).then((result) {
+      setState(() {
+        items = result.list!;
+      });
+    }).onError((error, stackTrace) {});
+  }
+
+  void _getBrands(String url, String text) {
+    setState(() {
+      isLoading = true;
+    });
+    var authRequest = ApiRequest(url: url, data: {"search_text": text});
+    productCall.brands(authRequest).whenComplete(() {
+      setState(() {
+        isLoading = false;
+      });
+    }).then((result) {
+      setState(() {
+        brands = result.list!;
+      });
+    }).onError((error, stackTrace) {});
+  }
+
   Widget _categoryListView() {
-    return Container(
-        height: 40,
-        color: Colors.white,
-        margin: const EdgeInsets.only(top: 8, left: 16, right: 16),
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          shrinkWrap: true,
-          primary: false,
-          physics: const BouncingScrollPhysics(),
-          itemBuilder: (BuildContext context, int index) {
-            return ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                  elevation: 0,
-                  backgroundColor: currentCategory == index
-                      ? AppResourses.appColors.secondaryColor
-                      : AppResourses.appColors.secondaryColor.withAlpha(100),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(0),
-                  )),
-              onPressed: () {
-                setState(() {
-                  currentCategory = index;
-                });
-              },
-              child: Text(
-                categories[index],
-                style: GoogleFonts.roboto(
-                    color: currentCategory == index
-                        ? AppResourses.appColors.whiteColor
-                        : Colors.black),
-              ),
-            );
-          },
-          separatorBuilder: (BuildContext context, int index) {
-            return const SizedBox(
-              width: 2,
-            );
-          },
-          itemCount: categories.length,
-        ));
+    return SizedBox(
+      height: 40,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: Container(
+                margin: const EdgeInsets.only(top: 0, left: 12, right: 2),
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  shrinkWrap: true,
+                  primary: false,
+                  physics: const BouncingScrollPhysics(),
+                  itemBuilder: (BuildContext context, int index) {
+                    return ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                          elevation: 0,
+                          backgroundColor: currentCategory == index
+                              ? AppResourses.appColors.secondaryColor
+                              : AppResourses.appColors.secondaryColor
+                                  .withAlpha(100),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(0),
+                          )),
+                      onPressed: () {
+                        setState(() {
+                          currentCategory = index;
+                        });
+                      },
+                      child: Text(
+                        categories[index].name!,
+                        style: GoogleFonts.roboto(
+                            color: currentCategory == index
+                                ? AppResourses.appColors.whiteColor
+                                : Colors.black),
+                      ),
+                    );
+                  },
+                  separatorBuilder: (BuildContext context, int index) {
+                    return const SizedBox(
+                      width: 2,
+                    );
+                  },
+                  itemCount: categories.length,
+                )),
+          ),
+          Container(
+            width: 40,
+            decoration: BoxDecoration(
+                border:
+                    Border.all(color: AppResourses.appColors.secondaryColor)),
+            margin: const EdgeInsets.only(right: 12),
+            child: IconButton(
+                onPressed: brands.isNotEmpty ? _displayBrands : null,
+                icon: Icon(
+                  LineIcons.filter,
+                  size: 24,
+                  color: AppResourses.appColors.secondaryColor,
+                )),
+          )
+        ],
+      ),
+    );
+  }
+
+  void _displayBrands() {
+    AppPopupDialog(buildContext: context).presentBrandsFilterView(
+        context, brands,
+        actionTaken: (ProductBrandItem item) {});
+  }
+
+  void _displayVariants(ProductItem item) {
+    AppPopupDialog(buildContext: context).presentVariantsView(context, item,
+        actionTaken: (ProductVariantItem item) {});
   }
 
   Widget _itemListView() {
@@ -139,45 +231,95 @@ class _MallListPageState extends State<MallListPage> {
         shrinkWrap: true,
         primary: false,
         physics: const NeverScrollableScrollPhysics(),
-        padding: const EdgeInsets.symmetric(vertical: 2.0, horizontal: 2.0),
-        gridDelegate:
-            const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2),
+        padding: const EdgeInsets.symmetric(vertical: 2.0, horizontal: 0.0),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2, childAspectRatio: 1, mainAxisExtent: 250),
         itemCount: items.length,
         itemBuilder: (context, index) {
-          return _basketItemWidget();
+          return _basketItemWidget(index);
         },
       ),
     );
   }
 
-  Widget _basketItemWidget() {
+  Widget _basketItemWidget(int pos) {
+    ProductItem productItem = items[pos];
+    ProductVariantItem productVariantItem = items[pos].variants!.first;
+    ProductBrandItem brandItem = items[pos].brand;
     return Container(
       margin: const EdgeInsets.all(2),
+      color: Colors.grey.withAlpha(40),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Expanded(
             child: Image.network(
-              "https://cdn.thewirecutter.com/wp-content/media/2020/10/waterbottles-2048px-01162-2x1-1.jpg",
+              productItem.imageUrl ?? "",
+              width: double.infinity,
               fit: BoxFit.cover,
             ),
           ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-                minimumSize: const Size.fromHeight(44),
-                elevation: 0,
-                backgroundColor: AppResourses.appColors.grayColor,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(0),
-                )),
-            onPressed: () {},
-            child: Text(
-              " + Add to Basket",
-              style:
-                  GoogleFonts.roboto(color: AppResourses.appColors.whiteColor),
+          ListTile(
+            contentPadding:
+                const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
+            title: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+              child: Text(
+                productItem.name ?? "",
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.roboto(
+                    color: AppResourses.appColors.darkColor, fontSize: 18),
+              ),
             ),
-          )
+            trailing: SizedBox(
+              width: 30,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(30, 30),
+                    elevation: 0,
+                    backgroundColor: AppResourses.appColors.grayColor,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(0),
+                    )),
+                onPressed: () {
+                  _displayVariants(productItem);
+                },
+                child: Text(
+                  "+",
+                  style: GoogleFonts.roboto(
+                      color: AppResourses.appColors.whiteColor),
+                ),
+              ),
+            ),
+            subtitle: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+              child: Text.rich(
+                TextSpan(
+                  text:
+                      '${productVariantItem.currency} ${productVariantItem.pricePerItem} / ',
+                  style: GoogleFonts.roboto(
+                      fontSize: 15, color: AppResourses.appColors.primaryColor),
+                  children: <TextSpan>[
+                    TextSpan(
+                        text: '${productVariantItem.name}',
+                        style: GoogleFonts.roboto(
+                          fontSize: 15,
+                          color: AppResourses.appColors.darkColor,
+                        )),
+                    TextSpan(
+                        text: '\nBrand: ${brandItem.name}',
+                        style: GoogleFonts.roboto(
+                          fontSize: 14,
+                          color: AppResourses.appColors.grayColor,
+                        )),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );

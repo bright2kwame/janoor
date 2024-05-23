@@ -49,7 +49,9 @@ class _EmailVerificationPageState extends State<EmailVerificationPage> {
           backgroundColor: Colors.white,
           title: "Verification",
           closingAction: () {
-            Navigator.of(context).pop();
+            if (Navigator.canPop(context)) {
+              Navigator.of(context).pop();
+            }
           }),
       backgroundColor: AppResourses.appColors.whiteColor,
       body: isLoading

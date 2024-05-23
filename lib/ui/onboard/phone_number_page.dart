@@ -95,7 +95,7 @@ class _PhoneNumberPageState extends State<PhoneNumberPage> {
     });
     var authRequest =
         ApiRequest(url: AppResourses.appStrings.userProfileUrl, data: {
-      "phone_number": phone,
+      "phone_number": "+233$phone",
     });
     authCall.updateUser(authRequest).whenComplete(() {
       setState(() {

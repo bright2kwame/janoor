@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:get_it/get_it.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:jaanor/common/app_resources.dart';
+import 'package:jaanor/model/user_item.dart';
+import 'package:jaanor/model/user_item_provider.dart';
+import 'package:jaanor/ui/common/app_progress_indicator.dart';
 import 'package:line_icons/line_icons.dart';
 
 class HomePage extends StatefulWidget {
@@ -12,11 +16,20 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   List<String> items = ["Try", "Two"];
+  final UserItemProvider userItemProvider =
+      GetIt.instance.get<UserItemProvider>();
+  late UserItem? userItem;
+  bool isLoading = false;
 
   @override
   void initState() {
     super.initState();
-
+    userItem = null;
+    userItemProvider.list().then((value) {
+      setState(() {
+        userItem = value.first;
+      });
+    });
     WidgetsBinding.instance.addPostFrameCallback((_) => _uiReady(context));
   }
 
@@ -36,6 +49,8 @@ class _HomePageState extends State<HomePage> {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          AppProgressIndicator().inderminateProgress(isLoading,
+              color: AppResourses.appColors.secondaryColor),
           _welcomeView(),
           _basketTitleView(),
           _basketsView(),
@@ -53,7 +68,7 @@ class _HomePageState extends State<HomePage> {
   Widget _welcomeView() {
     return Container(
         padding: const EdgeInsets.all(8.0),
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
         decoration:
             BoxDecoration(border: Border.all(color: Colors.grey.withAlpha(50))),
         child: Row(
@@ -68,7 +83,7 @@ class _HomePageState extends State<HomePage> {
                   padding:
                       const EdgeInsets.symmetric(vertical: 2, horizontal: 16),
                   child: Text(
-                    "Good Evening,",
+                    "Good ${_greetUser()},",
                     style:
                         GoogleFonts.roboto(fontSize: 16, color: Colors.black),
                   ),
@@ -77,7 +92,7 @@ class _HomePageState extends State<HomePage> {
                   padding:
                       const EdgeInsets.symmetric(vertical: 2, horizontal: 16),
                   child: Text(
-                    "Ophesmur Naa Adjei",
+                    userItem != null ? userItem!.fullName.toString() : "n/a",
                     style: GoogleFonts.roboto(
                       fontWeight: FontWeight.bold,
                       color: Colors.black,
@@ -93,9 +108,12 @@ class _HomePageState extends State<HomePage> {
                 height: 50,
                 color: AppResourses.appColors.secondaryColor,
                 child: Center(
-                  child: Text("NA",
+                  child: Text(
+                      userItem != null
+                          ? userItem!.fullName.toString().characters.first
+                          : "n/a",
                       style: GoogleFonts.roboto(
-                          fontSize: 16,
+                          fontSize: 24,
                           color: Colors.white,
                           fontWeight: FontWeight.bold)),
                 ),
@@ -108,7 +126,7 @@ class _HomePageState extends State<HomePage> {
   Widget _invoiceTitleView() {
     return Container(
       padding: const EdgeInsets.all(8.0),
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -135,7 +153,7 @@ class _HomePageState extends State<HomePage> {
   Widget _basketTitleView() {
     return Container(
       padding: const EdgeInsets.all(8.0),
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -168,7 +186,7 @@ class _HomePageState extends State<HomePage> {
 
   Widget _basketsView() {
     return Container(
-        margin: const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+        margin: const EdgeInsets.symmetric(vertical: 0, horizontal: 12),
         child: ListView.separated(
           scrollDirection: Axis.vertical,
           shrinkWrap: true,
@@ -189,7 +207,7 @@ class _HomePageState extends State<HomePage> {
 
   Widget _deliveryAddressView() {
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+      margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
       child: Column(
         children: [
           Container(
@@ -253,7 +271,7 @@ class _HomePageState extends State<HomePage> {
 
   Widget _inviteFriendsView() {
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+      margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
       child: Column(
         children: [
           Container(
@@ -315,6 +333,18 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  String _greetUser() {
+    final currentTime = DateTime.now();
+    final hour = currentTime.hour;
+    if (hour < 12) {
+      return 'morning';
+    } else if (hour < 18) {
+      return 'afternoon';
+    } else {
+      return 'evening';
+    }
+  }
+
   Widget _basketItemView() {
     return ListTile(
       onTap: () {},
@@ -362,7 +392,7 @@ class _HomePageState extends State<HomePage> {
 
   Widget _invoiceView() {
     return Container(
-        margin: const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+        margin: const EdgeInsets.symmetric(vertical: 0, horizontal: 12),
         child: ListView.separated(
           scrollDirection: Axis.vertical,
           shrinkWrap: true,
@@ -506,7 +536,7 @@ class _HomePageState extends State<HomePage> {
   Widget _popularTitleView() {
     return Container(
       padding: const EdgeInsets.all(8.0),
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,

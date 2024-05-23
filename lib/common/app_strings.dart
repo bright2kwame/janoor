@@ -18,4 +18,9 @@ class AppStrings {
   String get userProfileUrl => "users/me/";
   String get userFCMTokenUpdateUrl => "users/update_notification_token/";
   String get userProfilePhotoUrl => "users/update_profile_picture/";
+  String get productsUrl => "products/filter_products/";
+  String get categoryUrl => "products/filter_categories/";
+  String get brandsUrl => "products/filter_brands/";
+  String get ordersUrl => "orders/filter_orders/";
+  String get orderHistoryUrl => "orders/filter_order_history/";
 }

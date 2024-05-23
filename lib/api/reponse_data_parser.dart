@@ -6,7 +6,7 @@ class ReponseDataParser {
   static dynamic getJsonKey(Map<String, dynamic>? data, String key,
       {dynamic defaultValue = ""}) {
     var result = defaultValue;
-    if (data != null) {
+    if (data != null && data.containsKey(key)) {
       if (data[key] != null) {
         result = data[key];
       }

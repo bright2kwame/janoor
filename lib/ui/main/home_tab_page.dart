@@ -45,13 +45,13 @@ class _HomeTabPageState extends State<HomeTabPage> {
   @override
   void initState() {
     userItem = null;
-    super.initState();
     userItemProvider.list().then((value) {
       setState(() {
-        //userItem = value.first;
+        userItem = value.first;
       });
     });
     WidgetsBinding.instance.addPostFrameCallback((_) => _uiReady(context));
+    super.initState();
   }
 
   void _uiReady(BuildContext buildContext) {}

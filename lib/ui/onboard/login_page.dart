@@ -200,6 +200,7 @@ class _LoginPageState extends State<LoginPage> {
             child: TextFormField(
               controller: _passwordController,
               keyboardType: TextInputType.text,
+              obscureText: true,
               style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
               decoration:
                   AppInputDecorator.passwordInputDecoration("Password", () {

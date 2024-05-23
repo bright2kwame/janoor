@@ -2,6 +2,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:jaanor/common/app_resources.dart';
+import 'package:jaanor/model/product_brand_item.dart';
+import 'package:jaanor/model/product_item.dart';
+import 'package:jaanor/model/product_variant_item.dart';
 import 'package:jaanor/ui/common/primary_button.dart';
 
 class AppPopupDialog {
@@ -167,6 +170,150 @@ class AppPopupDialog {
                     size: const Size.fromHeight(44),
                   ),
                 ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void presentBrandsFilterView(
+    BuildContext context,
+    List<ProductBrandItem> brands, {
+    Function(ProductBrandItem item)? actionTaken,
+  }) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      isDismissible: true,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(2),
+      ),
+      builder: (BuildContext context) {
+        return Container(
+          padding: const EdgeInsets.all(16.0),
+          color: Colors.white,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Text(
+                  "Filter by Brands",
+                  textAlign: TextAlign.start,
+                  style: GoogleFonts.roboto(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: AppResourses.appColors.darkColor),
+                ),
+              ),
+              Container(
+                height: 0.5,
+                margin: const EdgeInsets.only(left: 0, right: 0, bottom: 16),
+                color: Colors.grey.withAlpha(100),
+              ),
+              Column(
+                children: List.generate(brands.length, (index) {
+                  ProductBrandItem brand = brands[index];
+                  return ListTile(
+                    onTap: () {
+                      actionTaken!(brand);
+                      Navigator.of(context).pop();
+                    },
+                    title: Text(
+                      brand.name ?? "",
+                      style: GoogleFonts.roboto(
+                          fontSize: 16,
+                          color: AppResourses.appColors.darkColor),
+                    ),
+                    contentPadding:
+                        const EdgeInsets.symmetric(vertical: 8, horizontal: 0),
+                  );
+                }),
+              ),
+              const SafeArea(
+                child: SizedBox(height: 32.0),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void presentVariantsView(
+    BuildContext context,
+    ProductItem item, {
+    Function(ProductVariantItem item)? actionTaken,
+  }) {
+    List<ProductVariantItem> variants = item.variants ?? [];
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      isDismissible: true,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(2),
+      ),
+      builder: (BuildContext context) {
+        return Container(
+          padding: const EdgeInsets.all(16.0),
+          color: Colors.white,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Text(
+                  "Select Item Variant: ${item.name}",
+                  textAlign: TextAlign.start,
+                  style: GoogleFonts.roboto(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: AppResourses.appColors.darkColor),
+                ),
+              ),
+              Container(
+                height: 0.5,
+                margin: const EdgeInsets.only(left: 0, right: 0, bottom: 16),
+                color: Colors.grey.withAlpha(100),
+              ),
+              Column(
+                children: List.generate(variants.length, (index) {
+                  ProductVariantItem variantItem = variants[index];
+                  return ListTile(
+                    onTap: () {
+                      actionTaken!(variantItem);
+                      Navigator.of(context).pop();
+                    },
+                    title: Text.rich(
+                      TextSpan(
+                        text: '${variantItem.name}  / ',
+                        style: GoogleFonts.roboto(
+                            fontSize: 16,
+                            color: AppResourses.appColors.darkColor),
+                        children: <TextSpan>[
+                          TextSpan(
+                              text:
+                                  '${variantItem.currency} ${variantItem.pricePerItem}',
+                              style: GoogleFonts.roboto(
+                                fontSize: 15,
+                                color: AppResourses.appColors.secondaryColor,
+                              )),
+                        ],
+                      ),
+                    ),
+                    contentPadding:
+                        const EdgeInsets.symmetric(vertical: 8, horizontal: 0),
+                  );
+                }),
+              ),
+              const SafeArea(
+                child: SizedBox(height: 32.0),
               ),
             ],
           ),

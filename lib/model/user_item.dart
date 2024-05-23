@@ -5,6 +5,7 @@ class UserItem {
   String? firstName;
   String? avatar;
   String? lastName;
+  String? fullName;
   String? phoneNumber;
   String? userType;
   bool? isActive;
@@ -20,6 +21,7 @@ class UserItem {
     this.email,
     this.avatar,
     this.userType,
+    this.fullName,
     this.isActive,
   });
 
@@ -33,6 +35,7 @@ class UserItem {
       "avatar": avatar,
       "user_type": userType,
       "auth_token": authToken,
+      "full_name": fullName,
       "is_active": isActive == true ? 1 : 0,
     };
   }
@@ -46,6 +49,7 @@ class UserItem {
       authToken: map['auth_token'],
       email: map['email'],
       avatar: map['avatar'],
+      fullName: map['full_name'],
       userType: map['user_type'],
       isActive: map['is_active'] == 1,
     );
@@ -62,6 +66,7 @@ class UserItem {
         email: ReponseDataParser.getJsonKey(map, "email"),
         userType: ReponseDataParser.getJsonKey(map, "user_role"),
         isActive: ReponseDataParser.getJsonKey(map, "is_account_activated"),
+        fullName: ReponseDataParser.getJsonKey(map, "full_name"),
         avatar: ReponseDataParser.getJsonKey(map, "user_avatar_url"),
       );
 }
