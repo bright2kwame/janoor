@@ -1,38 +1,48 @@
 import 'package:jaanor/api/reponse_data_parser.dart';
+import 'package:jaanor/model/product_item.dart';
 
 class OrderItem {
   String id;
+  String? name;
   String? deliveryAddress;
   String? deliveryDate;
   String? deliveryTime;
   String? orderSubTotal;
-  String? deliveryAmount;
   String? serviceCharge;
   String? currency;
   String? orderTotalAmount;
+  List<ProductItem> items;
 
   OrderItem(
       {required this.id,
+      required this.name,
       required this.deliveryAddress,
       required this.deliveryDate,
       required this.deliveryTime,
       required this.orderSubTotal,
-      required this.deliveryAmount,
       required this.serviceCharge,
       required this.currency,
+      required this.items,
       required this.orderTotalAmount});
 
   // factory method which helps to create instance of same class
   factory OrderItem.fromJson(dynamic map) => OrderItem(
         id: ReponseDataParser.getJsonKey(map, "id").toString(),
-        deliveryAddress: ReponseDataParser.getJsonKey(map, "name"),
-        deliveryDate: ReponseDataParser.getJsonKey(map, "deliveryDate"),
-        deliveryTime: ReponseDataParser.getJsonKey(map, "name"),
-        orderSubTotal: ReponseDataParser.getJsonKey(map, "name"),
-        deliveryAmount: ReponseDataParser.getJsonKey(map, "deliveryDate"),
-        serviceCharge: ReponseDataParser.getJsonKey(map, "name"),
-        currency: ReponseDataParser.getJsonKey(map, "name"),
-        orderTotalAmount: ReponseDataParser.getJsonKey(map, "deliveryDate"),
+        name: ReponseDataParser.getJsonKey(map, "basket_name"),
+        deliveryAddress:
+            ReponseDataParser.getJsonKey(map["delivery_address"], "address"),
+        deliveryDate:
+            ReponseDataParser.getJsonKey(map, "next_delivery_date_and_time"),
+        deliveryTime:
+            ReponseDataParser.getJsonKey(map, "next_delivery_date_and_time"),
+        orderSubTotal: ReponseDataParser.getJsonKey(map, "sub_total_amount"),
+        serviceCharge: ReponseDataParser.getJsonKey(map, "delivery_amount"),
+        currency: ReponseDataParser.getJsonKey(map, "currency"),
+        items: (map["order_items"] as List)
+            .map((item) => ProductItem.fromJson(
+                ((item as Map<String, dynamic>)["product"])))
+            .toList(),
+        orderTotalAmount: ReponseDataParser.getJsonKey(map, "total_amount"),
       );
 
   // factory method which helps to create instance of same class

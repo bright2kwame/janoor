@@ -1,4 +1,5 @@
 import 'package:jaanor/api/reponse_data_parser.dart';
+import 'package:jaanor/model/order_charge_item.dart';
 import 'package:jaanor/model/order_item.dart';
 import 'package:jaanor/model/product_brand_item.dart';
 import 'package:jaanor/model/product_category_item.dart';
@@ -65,6 +66,23 @@ class OrderResult {
 
   factory OrderResult.fromJson(dynamic map) => OrderResult(
         list: OrderItem.toListJson(map["results"]),
+        count: ReponseDataParser.getJsonKey(map, "count"),
+        nextUrl: ReponseDataParser.getJsonKey(map, "next"),
+        previousUrl: ReponseDataParser.getJsonKey(map, "previous"),
+      );
+}
+
+class OrderChargeResult {
+  List<OrderChargeItem>? list;
+  int? count = 0;
+  String? nextUrl = "";
+  String? previousUrl = "";
+
+  OrderChargeResult(
+      {required this.list, this.count, this.nextUrl, this.previousUrl});
+
+  factory OrderChargeResult.fromJson(dynamic map) => OrderChargeResult(
+        list: OrderChargeItem.toListJson(map["results"]),
         count: ReponseDataParser.getJsonKey(map, "count"),
         nextUrl: ReponseDataParser.getJsonKey(map, "next"),
         previousUrl: ReponseDataParser.getJsonKey(map, "previous"),

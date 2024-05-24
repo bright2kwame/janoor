@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:jaanor/common/app_resources.dart';
+import 'package:jaanor/model/order_item.dart';
 import 'package:jaanor/model/product_brand_item.dart';
 import 'package:jaanor/model/product_item.dart';
 import 'package:jaanor/model/product_variant_item.dart';
@@ -83,12 +84,17 @@ class AppPopupDialog {
     DateTime? pickedDate = await showDatePicker(
       context: context,
       initialDate:
-          initialDateTime ?? DateTime(now.year - 20, now.month, now.day),
-      firstDate: DateTime(1910),
-      lastDate: lastDateTime ?? DateTime(now.year, now.month, now.day),
+          initialDateTime ?? DateTime(now.year, now.month, now.day + 7),
+      firstDate: now,
+      lastDate: lastDateTime ?? DateTime(now.year, now.month + 6, now.day),
       builder: (BuildContext context, Widget? child) {
         return Theme(
           data: ThemeData.light().copyWith(
+              dialogTheme: DialogTheme(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
               colorScheme: ColorScheme.light(
                   primary: AppResourses.appColors.primaryColor),
               primaryColor: AppResourses.appColors.primaryColor,
@@ -121,14 +127,13 @@ class AppPopupDialog {
   }
 
   void presentMessageView(
-    BuildContext context,
     String title,
     String action, {
     String? message = "",
     Function()? actionTaken,
   }) {
     showModalBottomSheet(
-      context: context,
+      context: buildContext,
       builder: (BuildContext context) {
         return Container(
           padding: const EdgeInsets.all(16.0),
@@ -300,6 +305,157 @@ class AppPopupDialog {
                           TextSpan(
                               text:
                                   '${variantItem.currency} ${variantItem.pricePerItem}',
+                              style: GoogleFonts.roboto(
+                                fontSize: 15,
+                                color: AppResourses.appColors.secondaryColor,
+                              )),
+                        ],
+                      ),
+                    ),
+                    contentPadding:
+                        const EdgeInsets.symmetric(vertical: 8, horizontal: 0),
+                  );
+                }),
+              ),
+              const SafeArea(
+                child: SizedBox(height: 32.0),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void presentOrderOptionsView(
+    BuildContext context,
+    OrderItem item, {
+    Function(String item)? actionTaken,
+  }) {
+    List<String> options = [
+      "Make Payment",
+      "Update Delivery Address",
+      "Share Order",
+      "Cancel Order",
+    ];
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      isDismissible: true,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(2),
+      ),
+      builder: (BuildContext context) {
+        return Container(
+          padding: const EdgeInsets.all(16.0),
+          color: Colors.white,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Text(
+                  "Order: ${item.name}",
+                  textAlign: TextAlign.start,
+                  style: GoogleFonts.roboto(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: AppResourses.appColors.darkColor),
+                ),
+              ),
+              Container(
+                height: 0.5,
+                margin: const EdgeInsets.only(left: 0, right: 0, bottom: 16),
+                color: Colors.grey.withAlpha(100),
+              ),
+              Column(
+                children: List.generate(options.length, (index) {
+                  String option = options[index];
+                  return ListTile(
+                    onTap: () {
+                      actionTaken!(option);
+                      Navigator.of(context).pop();
+                    },
+                    title: Text(
+                      option,
+                      style: GoogleFonts.roboto(
+                          fontSize: 16,
+                          color: AppResourses.appColors.darkColor),
+                    ),
+                    contentPadding:
+                        const EdgeInsets.symmetric(vertical: 8, horizontal: 0),
+                  );
+                }),
+              ),
+              const SafeArea(
+                child: SizedBox(height: 32.0),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void presentOrderFrequencyView(
+    BuildContext context, {
+    Function(String item)? actionTaken,
+  }) {
+    List<String> frequencies = ["Weekly", "Bi-Weekly", "Monthly"];
+    List<String> frequencyDays = ["7 Days", "14 Days", "28 Days"];
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      isDismissible: true,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(2),
+      ),
+      builder: (BuildContext context) {
+        return Container(
+          padding: const EdgeInsets.all(16.0),
+          color: Colors.white,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Text(
+                  "Select Order Frequency",
+                  textAlign: TextAlign.start,
+                  style: GoogleFonts.roboto(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: AppResourses.appColors.darkColor),
+                ),
+              ),
+              Container(
+                height: 0.5,
+                margin: const EdgeInsets.only(left: 0, right: 0, bottom: 16),
+                color: Colors.grey.withAlpha(100),
+              ),
+              Column(
+                children: List.generate(frequencies.length, (index) {
+                  String frequency = frequencies[index];
+                  String frequencyDay = frequencyDays[index];
+                  return ListTile(
+                    onTap: () {
+                      actionTaken!("$frequency@$frequencyDay");
+                      Navigator.of(context).pop();
+                    },
+                    title: Text.rich(
+                      TextSpan(
+                        text: '$frequency  / ',
+                        style: GoogleFonts.roboto(
+                            fontSize: 16,
+                            color: AppResourses.appColors.darkColor),
+                        children: <TextSpan>[
+                          TextSpan(
+                              text: frequencyDay,
                               style: GoogleFonts.roboto(
                                 fontSize: 15,
                                 color: AppResourses.appColors.secondaryColor,

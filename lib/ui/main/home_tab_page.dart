@@ -24,11 +24,21 @@ class _HomeTabPageState extends State<HomeTabPage> {
 
   int _selectedTab = 0;
 
-  final List<Widget> _pages = [
-    const HomePage(),
-    const MallListPage(),
-    const MainProfilePage(),
-  ];
+  List<Widget> _pages() {
+    return [
+      HomePage(
+        updatePosition: (pos) {
+          setState(() {
+            _selectedTab = pos;
+          });
+        },
+      ),
+      const MallListPage(
+        includeAppBar: false,
+      ),
+      const MainProfilePage(),
+    ];
+  }
 
   final List<String> _titles = const [
     "Jaanor",
@@ -167,6 +177,6 @@ class _HomeTabPageState extends State<HomeTabPage> {
                     label: "Profile"),
               ],
             )),
-        body: _pages[_selectedTab]);
+        body: _pages()[_selectedTab]);
   }
 }

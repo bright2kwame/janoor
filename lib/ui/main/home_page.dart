@@ -1,25 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
+import 'package:jaanor/api/order/order_call.dart';
+import 'package:jaanor/api/product/product_call.dart';
 import 'package:jaanor/common/app_resources.dart';
+import 'package:jaanor/model/api_request.dart';
+import 'package:jaanor/model/order_item.dart';
+import 'package:jaanor/model/product_item.dart';
 import 'package:jaanor/model/user_item.dart';
 import 'package:jaanor/model/user_item_provider.dart';
+import 'package:jaanor/ui/common/app_popup_dialog.dart';
 import 'package:jaanor/ui/common/app_progress_indicator.dart';
 import 'package:line_icons/line_icons.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  final Function(int pos) updatePosition;
+  const HomePage({super.key, required this.updatePosition});
 
   @override
   State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
-  List<String> items = ["Try", "Two"];
+  List<OrderItem> upcomingItems = [];
+  List<OrderItem> historyItems = [];
+  List<ProductItem> popularProducts = [];
   final UserItemProvider userItemProvider =
       GetIt.instance.get<UserItemProvider>();
   late UserItem? userItem;
   bool isLoading = false;
+  var orderCall = GetIt.instance.get<OrderCall>();
+  var productCall = GetIt.instance.get<ProductCall>();
 
   @override
   void initState() {
@@ -33,7 +45,60 @@ class _HomePageState extends State<HomePage> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _uiReady(context));
   }
 
-  Future<void> _uiReady(BuildContext buildContext) async {}
+  Future<void> _uiReady(BuildContext buildContext) async {
+    _getUpcomings(AppResourses.appStrings.ordersUrl);
+    _getHistory(AppResourses.appStrings.orderHistoryUrl);
+    _getPopularProducts(AppResourses.appStrings.productsUrl);
+  }
+
+  void _getPopularProducts(String url) {
+    setState(() {
+      isLoading = true;
+    });
+    var authRequest = ApiRequest(url: url, data: {"search_text": ""});
+    productCall.products(authRequest).whenComplete(() {
+      setState(() {
+        isLoading = false;
+      });
+    }).then((result) {
+      setState(() {
+        popularProducts = result.list!;
+      });
+    }).onError((error, stackTrace) {});
+  }
+
+  void _getUpcomings(String url) {
+    setState(() {
+      isLoading = true;
+    });
+    var authRequest = ApiRequest(url: url, data: {"search_text": ""});
+    orderCall.upcomings(authRequest).whenComplete(() {
+      setState(() {
+        isLoading = false;
+      });
+    }).then((result) {
+      setState(() {
+        upcomingItems = result.list!;
+      });
+    }).onError((error, stackTrace) {});
+  }
+
+  void _getHistory(String url) {
+    setState(() {
+      isLoading = true;
+    });
+    var authRequest =
+        ApiRequest(url: url, data: {"search_text": "", "order_id": ""});
+    orderCall.history(authRequest).whenComplete(() {
+      setState(() {
+        isLoading = false;
+      });
+    }).then((result) {
+      setState(() {
+        historyItems = result.list!;
+      });
+    }).onError((error, stackTrace) {});
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,9 +119,8 @@ class _HomePageState extends State<HomePage> {
           _welcomeView(),
           _basketTitleView(),
           _basketsView(),
-          _deliveryAddressView(),
           _inviteFriendsView(),
-          _invoiceTitleView(),
+          historyItems.isNotEmpty ? _invoiceTitleView() : Container(),
           _invoiceView(),
           _popularTitleView(),
           _popularItemsListView(),
@@ -171,7 +235,9 @@ class _HomePageState extends State<HomePage> {
                   elevation: 0.1,
                   shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.zero)),
-              onPressed: () {},
+              onPressed: () {
+                widget.updatePosition(1);
+              },
               child: Text(
                 "+ Add New",
                 style: GoogleFonts.roboto(
@@ -193,7 +259,7 @@ class _HomePageState extends State<HomePage> {
           primary: false,
           physics: const NeverScrollableScrollPhysics(),
           itemBuilder: (BuildContext context, int index) {
-            return _basketItemView();
+            return _basketItemView(index);
           },
           separatorBuilder: (BuildContext context, int index) {
             return const Divider(
@@ -201,72 +267,14 @@ class _HomePageState extends State<HomePage> {
               color: Colors.transparent,
             );
           },
-          itemCount: items.length,
+          itemCount: upcomingItems.length,
         ));
   }
 
-  Widget _deliveryAddressView() {
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-      child: Column(
-        children: [
-          Container(
-            height: 0.5,
-            margin: const EdgeInsets.only(left: 8),
-            color: Colors.grey.withAlpha(100),
-          ),
-          ListTile(
-            onTap: () {},
-            contentPadding:
-                const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
-            leading: ClipOval(
-              child: Container(
-                height: 32,
-                width: 32,
-                color: AppResourses.appColors.secondaryColor,
-                child: const Icon(
-                  LineIcons.addressBookAlt,
-                  size: 24,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-            title: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
-              child: Text(
-                "Delivery Address",
-                style: GoogleFonts.roboto(
-                    fontSize: 16,
-                    color: AppResourses.appColors.darkColor,
-                    fontWeight: FontWeight.bold),
-              ),
-            ),
-            subtitle: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
-              child: Text.rich(
-                TextSpan(
-                  text: '19 Banana Street East Legon \n',
-                  style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
-                  children: <TextSpan>[
-                    TextSpan(
-                        text: 'Tap to edit',
-                        style: GoogleFonts.roboto(
-                          fontSize: 14,
-                          color: AppResourses.appColors.grayColor,
-                        )),
-                  ],
-                ),
-              ),
-            ),
-            trailing: Icon(
-              Icons.arrow_forward_ios,
-              size: 16,
-              color: AppResourses.appColors.grayColor,
-            ),
-          ),
-        ],
-      ),
-    );
+  void _orderOptions(OrderItem orderItem) {
+    AppPopupDialog(buildContext: context).presentOrderOptionsView(
+        context, orderItem,
+        actionTaken: (String item) {});
   }
 
   Widget _inviteFriendsView() {
@@ -345,12 +353,19 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  Widget _basketItemView() {
+  Widget _basketItemView(int index) {
+    OrderItem orderItem = upcomingItems[index];
+    DateTime parsedDate = DateTime.parse(orderItem.deliveryDate ?? "");
+    String formattedDate =
+        "${DateFormat.yMMMEd().format(parsedDate)} at ${DateFormat.j().format(parsedDate)}";
+
     return ListTile(
-      onTap: () {},
+      onTap: () {
+        _orderOptions(orderItem);
+      },
       contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
       leading: Image.network(
-        "https://cdn.thewirecutter.com/wp-content/media/2020/10/waterbottles-2048px-01162-2x1-1.jpg",
+        orderItem.items.first.imageUrl ?? "",
         fit: BoxFit.cover,
         width: 80,
         height: 80,
@@ -358,7 +373,7 @@ class _HomePageState extends State<HomePage> {
       title: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
         child: Text(
-          "Dad's Basket",
+          orderItem.name ?? "",
           style: GoogleFonts.roboto(
               fontSize: 16,
               color: AppResourses.appColors.darkColor,
@@ -369,11 +384,17 @@ class _HomePageState extends State<HomePage> {
         padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
         child: Text.rich(
           TextSpan(
-            text: 'Next Delivery Date: ',
+            text: 'Next Delivery: ',
             style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
             children: <TextSpan>[
               TextSpan(
-                  text: '12th May, 2024',
+                  text: formattedDate,
+                  style: GoogleFonts.roboto(
+                    fontSize: 14,
+                    color: AppResourses.appColors.grayColor,
+                  )),
+              TextSpan(
+                  text: "\n${orderItem.deliveryAddress}",
                   style: GoogleFonts.roboto(
                     fontSize: 14,
                     color: AppResourses.appColors.grayColor,
@@ -407,7 +428,7 @@ class _HomePageState extends State<HomePage> {
               color: Colors.transparent,
             );
           },
-          itemCount: items.length,
+          itemCount: historyItems.length,
         ));
   }
 
@@ -490,17 +511,18 @@ class _HomePageState extends State<HomePage> {
         primary: false,
         physics: const NeverScrollableScrollPhysics(),
         padding: const EdgeInsets.symmetric(vertical: 2.0, horizontal: 2.0),
-        gridDelegate:
-            const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2),
-        itemCount: items.length,
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2, mainAxisExtent: 200),
+        itemCount: popularProducts.length,
         itemBuilder: (context, index) {
-          return _basketItemWidget();
+          return _basketItemWidget(index);
         },
       ),
     );
   }
 
-  Widget _basketItemWidget() {
+  Widget _basketItemWidget(int pos) {
+    ProductItem item = popularProducts[pos];
     return Container(
       margin: const EdgeInsets.all(2),
       child: Column(
@@ -509,8 +531,9 @@ class _HomePageState extends State<HomePage> {
         children: [
           Expanded(
             child: Image.network(
-              "https://cdn.thewirecutter.com/wp-content/media/2020/10/waterbottles-2048px-01162-2x1-1.jpg",
+              item.imageUrl ?? "",
               fit: BoxFit.cover,
+              width: double.infinity,
             ),
           ),
           ElevatedButton(
@@ -521,7 +544,9 @@ class _HomePageState extends State<HomePage> {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(0),
                 )),
-            onPressed: () {},
+            onPressed: () {
+              widget.updatePosition(1);
+            },
             child: Text(
               " + Add to Basket",
               style:
@@ -554,7 +579,9 @@ class _HomePageState extends State<HomePage> {
                   elevation: 0.1,
                   shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.zero)),
-              onPressed: () {},
+              onPressed: () {
+                widget.updatePosition(1);
+              },
               child: Text(
                 "View All",
                 style: GoogleFonts.roboto(

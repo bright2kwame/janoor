@@ -9,7 +9,7 @@ import 'package:jaanor/model/api_request.dart';
 import 'package:jaanor/model/user_item.dart';
 import 'package:jaanor/model/user_item_provider.dart';
 import 'package:jaanor/persistence/shared_preference_module.dart';
-import 'package:jaanor/ui/basket/setup_basket_page.dart';
+import 'package:jaanor/ui/basket/onboard_mall_page.dart';
 import 'package:jaanor/ui/common/app_fullscreen_progree_view.dart';
 import 'package:jaanor/ui/common/app_input_decorator.dart';
 import 'package:jaanor/ui/common/app_popup_dialog.dart';
@@ -116,7 +116,7 @@ class _PhoneNumberPageState extends State<PhoneNumberPage> {
   Future<void> _progressToBasket(UserItem userItem) async {
     await userItemProvider.insert(userItem);
     // ignore: use_build_context_synchronously
-    AppNavigate(context).navigateAndDismissAll(const SetupBasketPage());
+    AppNavigate(context).navigateAndDismissAll(const OnboardMallPage());
   }
 
   Widget _mainView() {

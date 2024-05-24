@@ -77,13 +77,17 @@ class AppInputDecorator {
   }
 
   static InputDecoration pickerInputDecoration(String hint, Function actionDone,
-      {IconData? pickerIcon}) {
+      {IconData? pickerIcon,
+      EdgeInsets? contentPadding = const EdgeInsets.all(16.0),
+      TextStyle? textStyle,
+      bool? alignHintLeft = true}) {
     return InputDecoration(
       contentPadding: contentPadding,
       labelStyle: helperTextStyle,
       helperStyle: helperTextStyle,
       counterText: "",
       alignLabelWithHint: true,
+      fillColor: Colors.transparent,
       suffixIcon: ClipRRect(
         borderRadius: BorderRadius.circular(4),
         child: InkWell(
@@ -96,17 +100,23 @@ class AppInputDecorator {
       ),
       hintStyle: textStyle,
       labelText: hint,
+      floatingLabelAlignment: alignHintLeft!
+          ? FloatingLabelAlignment.start
+          : FloatingLabelAlignment.center,
+      filled: true,
+      isCollapsed: true,
+      isDense: true,
       focusedBorder: const OutlineInputBorder(
-        borderRadius: BorderRadius.all(Radius.circular(4)),
-        borderSide: BorderSide(color: Colors.black, width: 1.0),
+        borderRadius: BorderRadius.all(Radius.circular(0)),
+        borderSide: BorderSide(color: Colors.black, width: 1.2),
       ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: const BorderRadius.all(Radius.circular(4)),
-        borderSide: BorderSide(color: Colors.grey.withOpacity(0.5)),
+      enabledBorder: const OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(0)),
+        borderSide: BorderSide(color: Colors.grey),
       ),
-      border: OutlineInputBorder(
-        borderRadius: const BorderRadius.all(Radius.circular(4)),
-        borderSide: BorderSide(color: Colors.grey.withOpacity(0.5)),
+      border: const OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(0)),
+        borderSide: BorderSide(color: Colors.grey),
       ),
     );
   }

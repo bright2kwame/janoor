@@ -137,4 +137,43 @@ class ApiResponseHandler {
           message: e.response?.statusMessage ?? "");
     }
   }
+
+  static OrderResult handleOrderResult(Response<dynamic> response) {
+    try {
+      String code =
+          ReponseDataParser.getJsonKey(response.data, "response_code");
+      if (code == "100") {
+        return OrderResult.fromJson(response.data);
+      } else {
+        throw ApiException(
+            code: int.parse(code),
+            message: ReponseDataParser.getJsonKey(response.data, "detail")
+                .toString());
+      }
+    } on DioException catch (e) {
+      throw ApiException(
+          code: e.response?.statusCode ?? 0,
+          message: e.response?.statusMessage ?? "");
+    }
+  }
+
+  static OrderChargeResult handleOrderChargesResult(
+      Response<dynamic> response) {
+    try {
+      String code =
+          ReponseDataParser.getJsonKey(response.data, "response_code");
+      if (code == "100") {
+        return OrderChargeResult.fromJson(response.data);
+      } else {
+        throw ApiException(
+            code: int.parse(code),
+            message: ReponseDataParser.getJsonKey(response.data, "detail")
+                .toString());
+      }
+    } on DioException catch (e) {
+      throw ApiException(
+          code: e.response?.statusCode ?? 0,
+          message: e.response?.statusMessage ?? "");
+    }
+  }
 }

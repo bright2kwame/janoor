@@ -78,8 +78,8 @@ class _BasketCartPageState extends State<BasketCartPage> {
   }
 
   void _savePhoneNumber() {
-    AppNavigate(context).navigateWidgetPush(OrderPreviewPage(
-      name: widget.name,
+    AppNavigate(context).navigateWidgetPush(const OrderPreviewPage(
+      items: [],
     ));
   }
 

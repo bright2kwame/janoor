@@ -23,4 +23,6 @@ class AppStrings {
   String get brandsUrl => "products/filter_brands/";
   String get ordersUrl => "orders/filter_orders/";
   String get orderHistoryUrl => "orders/filter_order_history/";
+  String get orderChargesUrl => "orders/get_service_charges/";
+  String get orderCreateUrl => "orders/create_order/";
 }

@@ -1,0 +1,136 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:jaanor/common/app_resources.dart';
+import 'package:jaanor/ui/common/custom_app_bar.dart';
+import 'package:jaanor/ui/common/primary_button.dart';
+import 'package:jaanor/ui/common/size_config.dart';
+
+class OrderCreatedPage extends StatefulWidget {
+  final Map<String, dynamic> payload;
+  const OrderCreatedPage({super.key, required this.payload});
+
+  @override
+  State<OrderCreatedPage> createState() => _OrderCreatedPageState();
+}
+
+class _OrderCreatedPageState extends State<OrderCreatedPage> {
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => _uiReady(context));
+  }
+
+  Future<void> _uiReady(BuildContext buildContext) async {}
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppBar.onBoardBar(
+          backgroundColor: Colors.white,
+          title: "Order Placed",
+          closingAction: () {
+            Navigator.of(context).pop();
+          }),
+      backgroundColor: AppResourses.appColors.whiteColor,
+      body: Column(
+        children: [
+          Expanded(child: _mainView()),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+              child: PrimaryButton(
+                text: "Ok, Great!",
+                onClick: _proceedNow,
+                size: Size((SizeConfig(context).screenW!) - 32, 50),
+                color: AppResourses.appColors.primaryColor,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _proceedNow() {
+    Navigator.of(context)
+      ..pop(true)
+      ..pop(true);
+  }
+
+  Widget _mainView() {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+          child: SvgPicture.asset(
+            AppResourses.appImages.whiteIcon,
+            height: 100,
+            width: 100,
+            colorFilter: ColorFilter.mode(
+                AppResourses.appColors.primaryColor, BlendMode.srcIn),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(16),
+          child: Text(
+            "Order Placed Successfully",
+            style: GoogleFonts.roboto(
+                fontSize: 18,
+                color: AppResourses.appColors.primaryColor,
+                fontWeight: FontWeight.bold),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 32),
+          child: Text.rich(
+            textAlign: TextAlign.center,
+            TextSpan(
+              text: 'Your order named',
+              style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+              children: <TextSpan>[
+                TextSpan(
+                    text: ' ${widget.payload["basket_name"]} ',
+                    style: GoogleFonts.roboto(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: AppResourses.appColors.darkColor,
+                    )),
+                TextSpan(
+                    text:
+                        'has been created successfully and scheduled to be processed every',
+                    style: GoogleFonts.roboto(
+                      fontSize: 14,
+                      color: AppResourses.appColors.darkColor,
+                    )),
+                TextSpan(
+                    text:
+                        ' ${widget.payload["delivery_frequency_value"]} days ',
+                    style: GoogleFonts.roboto(
+                      fontSize: 14,
+                      color: AppResourses.appColors.darkColor,
+                    )),
+                TextSpan(
+                    text: 'to the address ',
+                    style: GoogleFonts.roboto(
+                      fontSize: 14,
+                      color: AppResourses.appColors.darkColor,
+                    )),
+                TextSpan(
+                    text: '${widget.payload["address"]}.',
+                    style: GoogleFonts.roboto(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: AppResourses.appColors.darkColor,
+                    )),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

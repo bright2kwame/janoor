@@ -2,19 +2,26 @@ import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:jaanor/api/product/product_call.dart';
+import 'package:jaanor/common/app_navigate.dart';
 import 'package:jaanor/common/app_resources.dart';
 import 'package:jaanor/model/api_request.dart';
 import 'package:jaanor/model/product_brand_item.dart';
 import 'package:jaanor/model/product_category_item.dart';
 import 'package:jaanor/model/product_item.dart';
 import 'package:jaanor/model/product_variant_item.dart';
+import 'package:jaanor/model/selected_order_item.dart';
+import 'package:jaanor/ui/basket/order_preview_page.dart';
 import 'package:jaanor/ui/common/app_input_decorator.dart';
 import 'package:jaanor/ui/common/app_popup_dialog.dart';
 import 'package:jaanor/ui/common/app_progress_indicator.dart';
+import 'package:jaanor/ui/common/custom_app_bar.dart';
+import 'package:jaanor/ui/common/debouncer.dart';
 import 'package:line_icons/line_icons.dart';
+import 'package:simple_toast_message/simple_toast.dart';
 
 class MallListPage extends StatefulWidget {
-  const MallListPage({super.key});
+  final bool includeAppBar;
+  const MallListPage({super.key, required this.includeAppBar});
 
   @override
   State<MallListPage> createState() => _MallListPageState();
@@ -28,6 +35,7 @@ class _MallListPageState extends State<MallListPage> {
   int currentCategory = 0;
   bool isLoading = false;
   var productCall = GetIt.instance.get<ProductCall>();
+  List<SelectedOrderItem> selectedItems = [];
 
   @override
   void initState() {
@@ -45,25 +53,48 @@ class _MallListPageState extends State<MallListPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: widget.includeAppBar
+          ? CustomAppBar.onBoardBar(
+              title: "First Order",
+              backgroundColor: Colors.white,
+              closingAction: () {
+                Navigator.of(context).pop();
+              })
+          : null,
       backgroundColor: AppResourses.appColors.whiteColor,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: isLoading
+      floatingActionButton: selectedItems.isEmpty
           ? Container()
           : ElevatedButton(
+              onPressed: _previewOrder,
               style: ElevatedButton.styleFrom(
                   shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.all(Radius.zero)),
                   backgroundColor: AppResourses.appColors.secondaryColor),
               child: Text(
-                "Create Basket",
+                "Create Basket (${selectedItems.length})",
                 style: GoogleFonts.roboto(
                     color: AppResourses.appColors.whiteColor),
               ),
-              onPressed: () {},
             ),
       body: _mainView(),
     );
   }
+
+  void _previewOrder() {
+    AppNavigate(context).navigateWidgetPush(
+      OrderPreviewPage(items: selectedItems),
+      callback: (isDone) {
+        if (isDone) {
+          setState(() {
+            selectedItems.clear();
+          });
+        }
+      },
+    );
+  }
+
+  final _debouncer = Debouncer(milliseconds: 300);
 
   Widget _mainView() {
     return SingleChildScrollView(
@@ -80,8 +111,13 @@ class _MallListPageState extends State<MallListPage> {
               controller: _searchController,
               keyboardType: TextInputType.text,
               style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+              onChanged: (value) {
+                _debouncer.run(() {
+                  _startSearching();
+                });
+              },
               decoration: AppInputDecorator.searchInputDecoration(
-                  "Search Name", () {},
+                  "Search Name", _startSearching,
                   trailingIcon: Icons.done),
             ),
           ),
@@ -90,6 +126,13 @@ class _MallListPageState extends State<MallListPage> {
         ],
       ),
     );
+  }
+
+  void _startSearching() {
+    String text = _searchController.text.trim();
+    if (text.isNotEmpty) {
+      _getProducts(AppResourses.appStrings.productsUrl, text);
+    }
   }
 
   void _getCategory(String url, String text) {
@@ -220,7 +263,30 @@ class _MallListPageState extends State<MallListPage> {
 
   void _displayVariants(ProductItem item) {
     AppPopupDialog(buildContext: context).presentVariantsView(context, item,
-        actionTaken: (ProductVariantItem item) {});
+        actionTaken: (ProductVariantItem variant) {
+      _handleSelection(item, variant);
+    });
+  }
+
+  void _handleSelection(ProductItem item, ProductVariantItem variant) {
+    List<SelectedOrderItem> itemsFound = selectedItems
+        .where((product) =>
+            product.product.id == item.id && product.variant.id == variant.id)
+        .toList();
+    if (itemsFound.isEmpty) {
+      SelectedOrderItem selectedOrderItem =
+          SelectedOrderItem(product: item, variant: variant, quantity: 1.0);
+      setState(() {
+        selectedItems.add(selectedOrderItem);
+      });
+    } else {
+      double existingItemCount = itemsFound.first.quantity;
+      int existingItemPosition = selectedItems.indexOf(itemsFound.first);
+      selectedItems[existingItemPosition].quantity =
+          selectedItems[existingItemPosition].quantity + existingItemCount;
+    }
+
+    SimpleToast.showSuccessToast(context, "Jaanor", "Added to basket");
   }
 
   Widget _itemListView() {
@@ -248,7 +314,8 @@ class _MallListPageState extends State<MallListPage> {
     ProductBrandItem brandItem = items[pos].brand;
     return Container(
       margin: const EdgeInsets.all(2),
-      color: Colors.grey.withAlpha(40),
+      decoration:
+          BoxDecoration(border: Border.all(color: Colors.grey.withAlpha(40))),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,

@@ -3,6 +3,8 @@ import 'package:get_it/get_it.dart';
 import 'package:jaanor/api/auth/auth_call.dart';
 import 'package:jaanor/api/auth/auth_call_impl.dart';
 import 'package:jaanor/api/network_module.dart';
+import 'package:jaanor/api/order/order_call.dart';
+import 'package:jaanor/api/order/order_call_impl.dart';
 import 'package:jaanor/api/product/product_call.dart';
 import 'package:jaanor/api/product/product_call_impl.dart';
 import 'package:jaanor/api/request_interceptor.dart';
@@ -39,4 +41,5 @@ Future<void> init() async {
   //api datasource
   sl.registerLazySingleton<AuthCall>(() => AuthCallImpl(sl()));
   sl.registerLazySingleton<ProductCall>(() => ProductCallImpl(sl()));
+  sl.registerLazySingleton<OrderCall>(() => OrderCallImpl(sl()));
 }
