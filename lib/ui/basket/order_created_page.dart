@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:jaanor/common/app_navigate.dart';
 import 'package:jaanor/common/app_resources.dart';
 import 'package:jaanor/ui/common/custom_app_bar.dart';
 import 'package:jaanor/ui/common/primary_button.dart';
 import 'package:jaanor/ui/common/size_config.dart';
+import 'package:jaanor/ui/main/home_tab_page.dart';
 
 class OrderCreatedPage extends StatefulWidget {
   final Map<String, dynamic> payload;
-  const OrderCreatedPage({super.key, required this.payload});
+  final bool isOnboarding;
+  const OrderCreatedPage(
+      {super.key, required this.payload, required this.isOnboarding});
 
   @override
   State<OrderCreatedPage> createState() => _OrderCreatedPageState();
@@ -54,9 +58,13 @@ class _OrderCreatedPageState extends State<OrderCreatedPage> {
   }
 
   void _proceedNow() {
-    Navigator.of(context)
-      ..pop(true)
-      ..pop(true);
+    if (widget.isOnboarding) {
+      AppNavigate(context).navigateAndDismissAll(const HomeTabPage());
+    } else {
+      Navigator.of(context)
+        ..pop(true)
+        ..pop(true);
+    }
   }
 
   Widget _mainView() {

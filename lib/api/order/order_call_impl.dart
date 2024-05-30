@@ -39,11 +39,11 @@ class OrderCallImpl extends OrderCall {
   }
 
   @override
-  Future<OrderResult> history(ApiRequest request) async {
+  Future<OrderHistoryItemResult> history(ApiRequest request) async {
     try {
       final response = await dio.post(request.url, data: request.data);
       print("History: " + response.data.toString());
-      return ApiResponseHandler.handleOrderResult(response);
+      return ApiResponseHandler.handleOrderHistoryResult(response);
     } on DioException catch (e) {
       var detail = ReponseDataParser.getJsonKey(e.response!.data, "detail");
       throw ApiException(message: detail, code: e.hashCode);
@@ -64,7 +64,7 @@ class OrderCallImpl extends OrderCall {
   @override
   Future<DetailItem> update(ApiRequest request) async {
     try {
-      final response = await dio.put(request.url, data: request.data);
+      final response = await dio.post(request.url, data: request.data);
       return ApiResponseHandler.handleMessageResult(response);
     } on DioException catch (e) {
       var detail = ReponseDataParser.getJsonKey(e.response!.data, "detail");
@@ -75,7 +75,7 @@ class OrderCallImpl extends OrderCall {
   @override
   Future<DetailItem> cancel(ApiRequest request) async {
     try {
-      final response = await dio.post(request.url, data: request.data);
+      final response = await dio.delete(request.url, data: request.data);
       return ApiResponseHandler.handleMessageResult(response);
     } on DioException catch (e) {
       var detail = ReponseDataParser.getJsonKey(e.response!.data, "detail");

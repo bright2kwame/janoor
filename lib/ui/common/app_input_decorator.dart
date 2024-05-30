@@ -185,7 +185,7 @@ class AppInputDecorator {
         onTap: () => {toggle()},
         child: Icon(
           showPassword ? LineIcons.eyeSlash : LineIcons.eye,
-          color: Colors.white,
+          color: Colors.grey,
         ),
       ),
       hintStyle: textStyle,

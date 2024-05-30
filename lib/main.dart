@@ -6,6 +6,8 @@ import 'package:jaanor/di/injection.dart';
 import 'package:jaanor/jaanor_app.dart';
 import 'package:jaanor/model/user_item.dart';
 import 'package:jaanor/model/user_item_provider.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
 Future<void> main() async {
   final sl = GetIt.instance;
@@ -18,6 +20,9 @@ Future<void> main() async {
     statusBarIconBrightness: Brightness.dark,
     statusBarBrightness: Brightness.dark,
   ));
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   await init();
   await sl.allReady();
   var userItemProvider = sl.get<UserItemProvider>();

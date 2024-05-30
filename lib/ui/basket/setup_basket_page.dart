@@ -14,6 +14,7 @@ import 'package:jaanor/ui/common/app_fullscreen_progree_view.dart';
 import 'package:jaanor/ui/common/app_input_decorator.dart';
 import 'package:jaanor/ui/common/app_popup_dialog.dart';
 import 'package:jaanor/ui/common/custom_app_bar.dart';
+import 'package:jaanor/ui/common/location_picker_page.dart';
 import 'package:jaanor/ui/common/primary_button.dart';
 import 'package:jaanor/ui/common/size_config.dart';
 import 'package:line_icons/line_icons.dart';
@@ -21,7 +22,9 @@ import 'package:simple_toast_message/simple_toast.dart';
 
 class SetupBasketPage extends StatefulWidget {
   final Map<String, dynamic> payload;
-  const SetupBasketPage({super.key, required this.payload});
+  final bool isOnboarding;
+  const SetupBasketPage(
+      {super.key, required this.payload, required this.isOnboarding});
 
   @override
   State<SetupBasketPage> createState() => _SetupBasketPageState();
@@ -80,11 +83,10 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
     dataIn.putIfAbsent("delivery_date_and_time", () => deliveryDateTime);
     dataIn.putIfAbsent("delivery_frequency_value", () => deliveryFrequency);
     dataIn.putIfAbsent("contact_number", () => userItem?.phoneNumber);
-    dataIn.putIfAbsent("latitude", () => "1.22");
-    dataIn.putIfAbsent("longitude", () => "0.566");
-    dataIn.putIfAbsent("gps_address", () => "GP-98");
-    dataIn.putIfAbsent("address", () => "Ho School Park");
-    print("Data: " + dataIn.toString());
+    dataIn.putIfAbsent("latitude", () => deliveryLat);
+    dataIn.putIfAbsent("longitude", () => deliveryLon);
+    dataIn.putIfAbsent("gps_address", () => "");
+    dataIn.putIfAbsent("address", () => deliveryAddress);
     var authRequest =
         ApiRequest(url: AppResourses.appStrings.orderCreateUrl, data: dataIn);
     orderCall.create(authRequest).whenComplete(() {
@@ -100,7 +102,10 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
 
   void _showSuccessMessage(Map<String, dynamic> dataIn) {
     AppNavigate(context).navigateWidgetPush(
-      OrderCreatedPage(payload: dataIn),
+      OrderCreatedPage(
+        payload: dataIn,
+        isOnboarding: widget.isOnboarding,
+      ),
       callback: (p0) {},
     );
   }
@@ -146,7 +151,10 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
 
   void _addBasketItem() {
     String basketName = _basketNameController.text.trim();
-    if (basketName.isEmpty) {
+    if (basketName.isEmpty ||
+        deliveryAddress.isEmpty ||
+        deliveryLat.isEmpty ||
+        deliveryLon.isEmpty) {
       SimpleToast.showInfoToast(
           context, "Order", "Provide required fields and continue");
       return;
@@ -175,7 +183,16 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
     });
   }
 
-  void _startAddressPicker() {}
+  void _startAddressPicker() {
+    AppNavigate(context).navigateWidgetPush(LocationPickerPage(
+      locationData: (data) {
+        deliveryAddress = data.address;
+        deliveryLat = data.latLong.latitude.toString();
+        deliveryLon = data.latLong.longitude.toString();
+        _deliveryLocationController.text = deliveryAddress;
+      },
+    ));
+  }
 
   Widget _mainView() {
     return SingleChildScrollView(

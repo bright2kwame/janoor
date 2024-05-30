@@ -157,6 +157,26 @@ class ApiResponseHandler {
     }
   }
 
+  static OrderHistoryItemResult handleOrderHistoryResult(
+      Response<dynamic> response) {
+    try {
+      String code =
+          ReponseDataParser.getJsonKey(response.data, "response_code");
+      if (code == "100") {
+        return OrderHistoryItemResult.fromJson(response.data);
+      } else {
+        throw ApiException(
+            code: int.parse(code),
+            message: ReponseDataParser.getJsonKey(response.data, "detail")
+                .toString());
+      }
+    } on DioException catch (e) {
+      throw ApiException(
+          code: e.response?.statusCode ?? 0,
+          message: e.response?.statusMessage ?? "");
+    }
+  }
+
   static OrderChargeResult handleOrderChargesResult(
       Response<dynamic> response) {
     try {
@@ -164,6 +184,45 @@ class ApiResponseHandler {
           ReponseDataParser.getJsonKey(response.data, "response_code");
       if (code == "100") {
         return OrderChargeResult.fromJson(response.data);
+      } else {
+        throw ApiException(
+            code: int.parse(code),
+            message: ReponseDataParser.getJsonKey(response.data, "detail")
+                .toString());
+      }
+    } on DioException catch (e) {
+      throw ApiException(
+          code: e.response?.statusCode ?? 0,
+          message: e.response?.statusMessage ?? "");
+    }
+  }
+
+  static UserResult handleUsersResult(Response<dynamic> response) {
+    try {
+      String code =
+          ReponseDataParser.getJsonKey(response.data, "response_code");
+      if (code == "100") {
+        return UserResult.fromJson(response.data);
+      } else {
+        throw ApiException(
+            code: int.parse(code),
+            message: ReponseDataParser.getJsonKey(response.data, "detail")
+                .toString());
+      }
+    } on DioException catch (e) {
+      throw ApiException(
+          code: e.response?.statusCode ?? 0,
+          message: e.response?.statusMessage ?? "");
+    }
+  }
+
+  static NotificationResult handleNotificationsResult(
+      Response<dynamic> response) {
+    try {
+      String code =
+          ReponseDataParser.getJsonKey(response.data, "response_code");
+      if (code == "100") {
+        return NotificationResult.fromJson(response.data);
       } else {
         throw ApiException(
             code: int.parse(code),

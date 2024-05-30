@@ -4,7 +4,7 @@ import 'package:jaanor/model/detail_item.dart';
 
 abstract class OrderCall {
   Future<OrderResult> upcomings(ApiRequest request);
-  Future<OrderResult> history(ApiRequest request);
+  Future<OrderHistoryItemResult> history(ApiRequest request);
   Future<DetailItem> create(ApiRequest request);
   Future<DetailItem> update(ApiRequest request);
   Future<DetailItem> cancel(ApiRequest request);

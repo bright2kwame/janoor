@@ -9,13 +9,13 @@ import 'package:jaanor/model/api_request.dart';
 import 'package:jaanor/model/user_item.dart';
 import 'package:jaanor/model/user_item_provider.dart';
 import 'package:jaanor/persistence/shared_preference_module.dart';
-import 'package:jaanor/ui/basket/onboard_mall_page.dart';
 import 'package:jaanor/ui/common/app_fullscreen_progree_view.dart';
 import 'package:jaanor/ui/common/app_input_decorator.dart';
 import 'package:jaanor/ui/common/app_popup_dialog.dart';
 import 'package:jaanor/ui/common/custom_app_bar.dart';
 import 'package:jaanor/ui/common/primary_button.dart';
 import 'package:jaanor/ui/common/size_config.dart';
+import 'package:jaanor/ui/onboard/invitation_code_page.dart';
 import 'package:simple_toast_message/simple_toast.dart';
 
 class PhoneNumberPage extends StatefulWidget {
@@ -116,7 +116,7 @@ class _PhoneNumberPageState extends State<PhoneNumberPage> {
   Future<void> _progressToBasket(UserItem userItem) async {
     await userItemProvider.insert(userItem);
     // ignore: use_build_context_synchronously
-    AppNavigate(context).navigateAndDismissAll(const OnboardMallPage());
+    AppNavigate(context).navigateAndDismissAll(const InvitationCodePage());
   }
 
   Widget _mainView() {

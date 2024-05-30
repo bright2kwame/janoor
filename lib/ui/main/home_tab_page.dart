@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:jaanor/api/auth/auth_call.dart';
+import 'package:jaanor/common/app_navigate.dart';
 import 'package:jaanor/common/app_resources.dart';
+import 'package:jaanor/model/api_request.dart';
 import 'package:jaanor/model/user_item.dart';
 import 'package:jaanor/model/user_item_provider.dart';
 import 'package:jaanor/ui/common/custom_app_bar.dart';
 import 'package:jaanor/ui/main/home_page.dart';
 import 'package:jaanor/ui/mall/mall_list_page.dart';
 import 'package:jaanor/ui/profile/main_profile_page.dart';
+import 'package:jaanor/ui/profile/notification_page.dart';
 import 'package:line_icons/line_icons.dart';
 
 class HomeTabPage extends StatefulWidget {
@@ -21,6 +25,7 @@ class _HomeTabPageState extends State<HomeTabPage> {
   final UserItemProvider userItemProvider =
       GetIt.instance.get<UserItemProvider>();
   late UserItem? userItem;
+  var authCall = GetIt.instance.get<AuthCall>();
 
   int _selectedTab = 0;
 
@@ -64,53 +69,42 @@ class _HomeTabPageState extends State<HomeTabPage> {
     super.initState();
   }
 
-  void _uiReady(BuildContext buildContext) {}
+  void _uiReady(BuildContext buildContext) {
+    _getProfileUpdate();
+  }
 
-  List<List<Widget>> buildMenuActions() {
+  void _getProfileUpdate() {
+    var authRequest =
+        ApiRequest(url: AppResourses.appStrings.userProfileUrl, data: {});
+    authCall.getUser(authRequest).whenComplete(() {}).then((result) {
+      _updateUser(result);
+    }).onError((error, stackTrace) {});
+  }
+
+  void _updateUser(UserItem userItem) {
+    userItemProvider.updatePartial(userItem.toMap());
+  }
+
+  List<Widget> buildMenuActions() {
     return [
-      [
-        IconButton(
-            onPressed: _startNotificationPage,
-            icon: const Icon(
-              LineIcons.bell,
-              size: 18,
-            ))
-      ],
-      [
-        IconButton(
-            onPressed: _startNotificationPage,
-            icon: const Icon(
-              LineIcons.bell,
-              size: 18,
-            ))
-      ],
-      [
-        IconButton(
-            onPressed: () {},
-            icon: const Icon(
-              LineIcons.bell,
-              size: 18,
-            ))
-      ],
-      [
-        IconButton(
-            onPressed: _startNotificationPage,
-            icon: const Icon(
-              LineIcons.bell,
-              size: 18,
-            ))
-      ],
+      IconButton(
+          onPressed: _startNotificationPage,
+          icon: const Icon(
+            LineIcons.bell,
+            size: 18,
+          ))
     ];
   }
 
-  void _startNotificationPage() {}
+  void _startNotificationPage() {
+    AppNavigate(context).navigateWidgetPush(const NotificationPage());
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: CustomAppBar.mainBar(
-            title: _titles[_selectedTab],
-            actions: buildMenuActions()[_selectedTab]),
+            title: _titles[_selectedTab], actions: buildMenuActions()),
         backgroundColor: AppResourses.appColors.whiteColor,
         bottomNavigationBar: Container(
             decoration: BoxDecoration(

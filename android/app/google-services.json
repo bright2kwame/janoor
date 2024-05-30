@@ -1,36 +1,26 @@
 {
   "project_info": {
-    "project_number": "37954818198",
-    "project_id": "jaanor-6b292",
-    "storage_bucket": "jaanor-6b292.appspot.com"
+    "project_number": "546303875903",
+    "project_id": "jaanor-f200c",
+    "storage_bucket": "jaanor-f200c.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:37954818198:android:c9866071465f46488472b7",
+        "mobilesdk_app_id": "1:546303875903:android:7431d75e5df5145d42d18a",
         "android_client_info": {
           "package_name": "shop.jaanor.app"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "37954818198-o06c7jmj7qdk5qalibd97n7ta1nfebed.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCg_wuN_ZG9Sl5uXbN63ivZANN8CU52MpE"
+          "current_key": "AIzaSyDKcSpBFVw0C58KGVh5kaikOzXjVJE7JBA"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "37954818198-o06c7jmj7qdk5qalibd97n7ta1nfebed.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

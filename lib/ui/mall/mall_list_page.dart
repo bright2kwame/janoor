@@ -54,12 +54,10 @@ class _MallListPageState extends State<MallListPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: widget.includeAppBar
-          ? CustomAppBar.onBoardBar(
-              title: "First Order",
+          ? CustomAppBar.blankBar(
+              title: "Place Order",
               backgroundColor: Colors.white,
-              closingAction: () {
-                Navigator.of(context).pop();
-              })
+            )
           : null,
       backgroundColor: AppResourses.appColors.whiteColor,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
@@ -83,7 +81,10 @@ class _MallListPageState extends State<MallListPage> {
 
   void _previewOrder() {
     AppNavigate(context).navigateWidgetPush(
-      OrderPreviewPage(items: selectedItems),
+      OrderPreviewPage(
+        items: selectedItems,
+        isOnboarding: widget.includeAppBar,
+      ),
       callback: (isDone) {
         if (isDone) {
           setState(() {

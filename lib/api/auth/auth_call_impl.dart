@@ -4,6 +4,7 @@ import 'package:jaanor/api/api_response_handler.dart';
 import 'package:jaanor/api/auth/auth_call.dart';
 import 'package:jaanor/api/reponse_data_parser.dart';
 import 'package:jaanor/model/api_request.dart';
+import 'package:jaanor/model/api_result.dart';
 import 'package:jaanor/model/detail_item.dart';
 import 'package:jaanor/model/user_item.dart';
 
@@ -51,6 +52,17 @@ class AuthCallImpl extends AuthCall {
   Future<UserItem> updateUser(ApiRequest request) async {
     try {
       final response = await dio.put(request.url, data: request.data);
+      return ApiResponseHandler.handleUserResult(response);
+    } on DioException catch (e) {
+      var detail = ReponseDataParser.getJsonKey(e.response!.data, "detail");
+      throw ApiException(message: detail, code: e.hashCode);
+    }
+  }
+
+  @override
+  Future<UserItem> getUser(ApiRequest request) async {
+    try {
+      final response = await dio.get(request.url, data: request.data);
       return ApiResponseHandler.handleUserResult(response);
     } on DioException catch (e) {
       var detail = ReponseDataParser.getJsonKey(e.response!.data, "detail");
@@ -124,6 +136,39 @@ class AuthCallImpl extends AuthCall {
     try {
       final response = await dio.post(request.url, data: request.data);
       return ApiResponseHandler.handleMessageResult(response);
+    } on DioException catch (e) {
+      var detail = ReponseDataParser.getJsonKey(e.response!.data, "detail");
+      throw ApiException(message: detail, code: e.hashCode);
+    }
+  }
+
+  @override
+  Future<DetailItem> validateReferralCode(ApiRequest request) async {
+    try {
+      final response = await dio.post(request.url, data: request.data);
+      return ApiResponseHandler.handleMessageResult(response);
+    } on DioException catch (e) {
+      var detail = ReponseDataParser.getJsonKey(e.response!.data, "detail");
+      throw ApiException(message: detail, code: e.hashCode);
+    }
+  }
+
+  @override
+  Future<UserResult> myReferrals(ApiRequest request) async {
+    try {
+      final response = await dio.post(request.url, data: request.data);
+      return ApiResponseHandler.handleUsersResult(response);
+    } on DioException catch (e) {
+      var detail = ReponseDataParser.getJsonKey(e.response!.data, "detail");
+      throw ApiException(message: detail, code: e.hashCode);
+    }
+  }
+
+  @override
+  Future<NotificationResult> notifications(ApiRequest request) async {
+    try {
+      final response = await dio.post(request.url, data: request.data);
+      return ApiResponseHandler.handleNotificationsResult(response);
     } on DioException catch (e) {
       var detail = ReponseDataParser.getJsonKey(e.response!.data, "detail");
       throw ApiException(message: detail, code: e.hashCode);

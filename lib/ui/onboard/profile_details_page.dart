@@ -141,7 +141,7 @@ class _ProfileDetailsPageState extends State<ProfileDetailsPage> {
             child: TextFormField(
               controller: _passwordController,
               keyboardType: TextInputType.text,
-              obscureText: true,
+              obscureText: showPassword,
               style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
               decoration:
                   AppInputDecorator.passwordInputDecoration("Password", () {
@@ -156,7 +156,7 @@ class _ProfileDetailsPageState extends State<ProfileDetailsPage> {
             child: TextFormField(
               controller: _passwordAgainController,
               keyboardType: TextInputType.text,
-              obscureText: true,
+              obscureText: showPassword,
               style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
               decoration: AppInputDecorator.passwordInputDecoration(
                   "Password Again", () {

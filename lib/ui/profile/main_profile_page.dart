@@ -9,6 +9,9 @@ import 'package:jaanor/persistence/shared_preference_module.dart';
 import 'package:jaanor/ui/common/app_popup_dialog.dart';
 import 'package:jaanor/ui/common/app_views.dart';
 import 'package:jaanor/ui/onboard/splash_page.dart';
+import 'package:jaanor/ui/profile/account_profile_page.dart';
+import 'package:jaanor/ui/profile/all_orders_page.dart';
+import 'package:jaanor/ui/profile/my_referrals_page.dart';
 import 'package:line_icons/line_icons.dart';
 
 class MainProfilePage extends StatefulWidget {
@@ -54,7 +57,6 @@ class _MainProfilePageState extends State<MainProfilePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _profileView(),
-          _addressView(),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Text(
@@ -68,7 +70,9 @@ class _MainProfilePageState extends State<MainProfilePage> {
           }),
           _profileItem("Invoices", LineIcons.fileInvoice, onTap: () {}),
           _profileItem("Payments", LineIcons.wallet, onTap: () {}),
-          _profileItem("Invites", LineIcons.userFriends),
+          _profileItem("Invites", LineIcons.userFriends, onTap: () {
+            _gotoReferralsPage();
+          }),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Text(
@@ -77,10 +81,11 @@ class _MainProfilePageState extends State<MainProfilePage> {
                   fontSize: 20, color: AppResourses.appColors.darkColor),
             ),
           ),
-          _profileSubItem("Refer family & friends", "Earn 1 free delivery",
-              LineIcons.userFriends),
-          _profileSubItem("Invite your partner", "Earn 1 free delivery",
-              LineIcons.userCheck),
+          _profileSubItem(
+              "Refer family & friends", "Earn 1 free delivery", LineIcons.award,
+              onTap: () {
+            _inviteUser();
+          }),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Text(
@@ -89,9 +94,15 @@ class _MainProfilePageState extends State<MainProfilePage> {
                   fontSize: 20, color: AppResourses.appColors.darkColor),
             ),
           ),
-          _profileItem("Help center", LineIcons.link),
-          _profileItem("How Jaanor works", LineIcons.wiredNetwork),
-          _profileItem("Give feedback", LineIcons.heart),
+          _profileItem("Help center", LineIcons.link, onTap: () {
+            _openUrl(AppResourses.appStrings.helpUrl);
+          }),
+          _profileItem("How Jaanor works", LineIcons.wiredNetwork, onTap: () {
+            _openUrl(AppResourses.appStrings.howItWorksUrl);
+          }),
+          _profileItem("Give feedback", LineIcons.heart, onTap: () {
+            _openUrl(AppResourses.appStrings.feedBackUrl);
+          }),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Text(
@@ -100,8 +111,12 @@ class _MainProfilePageState extends State<MainProfilePage> {
                   fontSize: 20, color: AppResourses.appColors.darkColor),
             ),
           ),
-          _profileItem("Terms of service", LineIcons.trademark),
-          _profileItem("Privacy policy", LineIcons.userSecret),
+          _profileItem("Terms of service", LineIcons.trademark, onTap: () {
+            _openUrl(AppResourses.appStrings.termsUrl);
+          }),
+          _profileItem("Privacy policy", LineIcons.userSecret, onTap: () {
+            _openUrl(AppResourses.appStrings.privacyUrl);
+          }),
           Container(
             padding: const EdgeInsets.all(16.0),
             width: double.infinity,
@@ -137,7 +152,11 @@ class _MainProfilePageState extends State<MainProfilePage> {
     return Column(
       children: [
         ListTile(
-          onTap: onTap != null ? onTap() : null,
+          onTap: onTap != null
+              ? () {
+                  onTap();
+                }
+              : null,
           leading: Icon(
             iconData,
             color: Colors.black,
@@ -145,7 +164,8 @@ class _MainProfilePageState extends State<MainProfilePage> {
           title: Text(
             title,
             style: GoogleFonts.roboto(
-                fontSize: 12, color: AppResourses.appColors.darkColor),
+                fontSize: 12,
+                color: AppResourses.appColors.darkColor.withAlpha(100)),
           ),
           subtitle: Text(
             subTitle,
@@ -202,42 +222,27 @@ class _MainProfilePageState extends State<MainProfilePage> {
     );
   }
 
-  Widget _addressView() {
-    return AppViews().borderredView(ListTile(
-      onTap: () {},
-      contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-      title: Text.rich(
-        TextSpan(
-          text: 'Delivery Address:',
-          style: GoogleFonts.roboto(fontSize: 14, color: Colors.grey),
-          children: <TextSpan>[
-            TextSpan(
-                text: '19 Banana Street, East Legon',
-                style: GoogleFonts.roboto(
-                  fontSize: 14,
-                  color: AppResourses.appColors.darkColor,
-                )),
-          ],
-        ),
-      ),
-      subtitle: Text(
-        "Tap to make edit",
-        style: GoogleFonts.roboto(
-            fontSize: 12, color: AppResourses.appColors.darkColor),
-      ),
-      trailing: const Icon(
-        Icons.arrow_forward_ios,
-        size: 16,
-      ),
-    ));
+  void _gotoDeliveryPage() {
+    AppNavigate(context).navigateWidgetPush(const AllOrderPage());
   }
 
-  void _gotoDeliveryPage() {
-    AppNavigate(context).navigateWidgetPush(Container());
+  void _gotoReferralsPage() {
+    AppNavigate(context).navigateWidgetPush(const MyReferralsPage());
   }
 
   void _gotoProfilePage() {
-    AppNavigate(context).navigateWidgetPush(Container());
+    AppNavigate(context).navigateWidgetPush(const AccountProfilePage());
+  }
+
+  void _openUrl(String urlString) {
+    Uri url = Uri.parse(urlString);
+    AppPopupDialog(buildContext: context).startlaunchUrl(url);
+  }
+
+  void _inviteUser() {
+    String code = userItem?.inviteCode ?? "";
+    AppPopupDialog(buildContext: context).startSharingContent(
+        "I use JAANOR to manage all my recurring orders and purchases. Download here and use my invite code: $code");
   }
 
   Widget _profileView() {
@@ -263,6 +268,11 @@ class _MainProfilePageState extends State<MainProfilePage> {
       subtitle: Text("Show Profile",
           style: GoogleFonts.roboto(
               fontSize: 14, color: AppResourses.appColors.grayColor)),
+      trailing: const Icon(
+        Icons.arrow_forward_ios,
+        color: Colors.black,
+        size: 16,
+      ),
     ));
   }
 }

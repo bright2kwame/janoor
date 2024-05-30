@@ -81,6 +81,27 @@ class CustomAppBar {
     );
   }
 
+  static AppBar blankBar({
+    String? title,
+    Color? backgroundColor,
+    Color? textColor = Colors.black,
+  }) {
+    return AppBar(
+      title: title != null
+          ? Text(
+              title,
+              style: GoogleFonts.roboto(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: AppResourses.appColors.darkColor),
+            )
+          : null,
+      surfaceTintColor: backgroundColor ?? AppResourses.appColors.whiteColor,
+      backgroundColor: backgroundColor ?? AppResourses.appColors.whiteColor,
+      centerTitle: true,
+    );
+  }
+
   static AppBar subBar(
       {String? title,
       List<Widget>? actions,

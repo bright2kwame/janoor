@@ -10,7 +10,9 @@ class UserItem {
   String? userType;
   bool? isActive;
   String? email;
+  String? inviteCode;
   String? authToken;
+  String? referralCount;
 
   UserItem({
     required this.id,
@@ -22,6 +24,8 @@ class UserItem {
     this.avatar,
     this.userType,
     this.fullName,
+    this.inviteCode,
+    this.referralCount,
     this.isActive,
   });
 
@@ -36,6 +40,8 @@ class UserItem {
       "user_type": userType,
       "auth_token": authToken,
       "full_name": fullName,
+      "invite_code": inviteCode,
+      "referral_count": referralCount,
       "is_active": isActive == true ? 1 : 0,
     };
   }
@@ -51,6 +57,8 @@ class UserItem {
       avatar: map['avatar'],
       fullName: map['full_name'],
       userType: map['user_type'],
+      inviteCode: map['invite_code'],
+      referralCount: map['referral_count'].toString(),
       isActive: map['is_active'] == 1,
     );
     return user;
@@ -67,6 +75,13 @@ class UserItem {
         userType: ReponseDataParser.getJsonKey(map, "user_role"),
         isActive: ReponseDataParser.getJsonKey(map, "is_account_activated"),
         fullName: ReponseDataParser.getJsonKey(map, "full_name"),
+        inviteCode: ReponseDataParser.getJsonKey(map, "referral_code"),
+        referralCount:
+            ReponseDataParser.getJsonKey(map, "referral_count").toString(),
         avatar: ReponseDataParser.getJsonKey(map, "user_avatar_url"),
       );
+
+  static List<UserItem> toListJson(dynamic map) {
+    return (map as List).map((item) => UserItem.fromJson(item)).toList();
+  }
 }

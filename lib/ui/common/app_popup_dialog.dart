@@ -1,12 +1,17 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:jaanor/common/app_enums.dart';
 import 'package:jaanor/common/app_resources.dart';
 import 'package:jaanor/model/order_item.dart';
 import 'package:jaanor/model/product_brand_item.dart';
 import 'package:jaanor/model/product_item.dart';
 import 'package:jaanor/model/product_variant_item.dart';
+import 'package:jaanor/ui/common/app_input_decorator.dart';
 import 'package:jaanor/ui/common/primary_button.dart';
+import 'package:jaanor/ui/common/size_config.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class AppPopupDialog {
   BuildContext buildContext;
@@ -330,7 +335,7 @@ class AppPopupDialog {
   void presentOrderOptionsView(
     BuildContext context,
     OrderItem item, {
-    Function(String item)? actionTaken,
+    Function(OrderAction item)? actionTaken,
   }) {
     List<String> options = [
       "Make Payment",
@@ -338,6 +343,20 @@ class AppPopupDialog {
       "Share Order",
       "Cancel Order",
     ];
+    List<OrderAction> optionsKeys = [
+      OrderAction.payment,
+      OrderAction.updateAddress,
+      OrderAction.share,
+      OrderAction.cancel,
+    ];
+    //payment made already
+    if (item.paymentStatus == PaymentStatus.success.name) {
+      options.remove("Make Payment");
+      optionsKeys.remove(OrderAction.payment);
+
+      options.remove("Cancel Order");
+      optionsKeys.remove(OrderAction.cancel);
+    }
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -375,8 +394,8 @@ class AppPopupDialog {
                   String option = options[index];
                   return ListTile(
                     onTap: () {
-                      actionTaken!(option);
                       Navigator.of(context).pop();
+                      actionTaken!(optionsKeys[index]);
                     },
                     title: Text(
                       option,
@@ -476,5 +495,183 @@ class AppPopupDialog {
         );
       },
     );
+  }
+
+  void singleInputBottomView(
+    BuildContext context,
+    String title,
+    String hint,
+    Function(String item) actionTaken,
+  ) {
+    final TextEditingController inputController = TextEditingController();
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      isDismissible: true,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(2),
+      ),
+      builder: (BuildContext context) {
+        return Container(
+          padding: const EdgeInsets.all(16.0),
+          color: Colors.white,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Text(
+                  title,
+                  textAlign: TextAlign.start,
+                  style: GoogleFonts.roboto(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: AppResourses.appColors.darkColor),
+                ),
+              ),
+              Container(
+                height: 0.5,
+                margin: const EdgeInsets.only(left: 0, right: 0, bottom: 16),
+                color: Colors.grey.withAlpha(100),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 0),
+                child: TextFormField(
+                  controller: inputController,
+                  keyboardType: TextInputType.text,
+                  style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+                  decoration: AppInputDecorator.outlinedDecoration(hint),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 64),
+                child: PrimaryButton(
+                  text: "Save Changes",
+                  onClick: () {
+                    Navigator.of(context).pop();
+                    String name = inputController.text.trim();
+                    if (name.isNotEmpty) {
+                      actionTaken(name);
+                    }
+                  },
+                  size: Size((SizeConfig(context).screenW!) - 16, 50),
+                  color: AppResourses.appColors.primaryColor,
+                ),
+              ),
+              const SafeArea(
+                child: SizedBox(height: 32.0),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void orderCancelPromptView(
+    Function(String item) actionTaken,
+  ) {
+    final TextEditingController inputController = TextEditingController();
+    List<String> reasons = ["Items not right quality", "Late delivery"];
+    showModalBottomSheet(
+      context: buildContext,
+      isScrollControlled: true,
+      isDismissible: true,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(2),
+      ),
+      builder: (BuildContext context) {
+        return Container(
+          color: Colors.white,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(
+                    left: 16, right: 16, bottom: 8, top: 16),
+                child: Text(
+                  "Before you cancel",
+                  textAlign: TextAlign.start,
+                  style: GoogleFonts.roboto(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: AppResourses.appColors.darkColor),
+                ),
+              ),
+              Container(
+                height: 0.5,
+                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                color: Colors.grey.withAlpha(100),
+              ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: List.generate(reasons.length, (index) {
+                  String reason = reasons[index];
+                  return ListTile(
+                    onTap: () {
+                      actionTaken(reason);
+                      Navigator.of(context).pop();
+                    },
+                    title: Text(
+                      textAlign: TextAlign.start,
+                      reason,
+                      style: GoogleFonts.roboto(
+                          fontSize: 16,
+                          color: AppResourses.appColors.darkColor),
+                    ),
+                  );
+                }),
+              ),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                child: TextFormField(
+                  controller: inputController,
+                  keyboardType: TextInputType.text,
+                  style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+                  decoration:
+                      AppInputDecorator.outlinedDecoration("Other Reason"),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 32, left: 16, right: 16),
+                child: PrimaryButton(
+                  text: "Cancel Order",
+                  onClick: () {
+                    Navigator.of(context).pop();
+                    String name = inputController.text.trim();
+                    if (name.isNotEmpty) {
+                      actionTaken(name);
+                    }
+                  },
+                  size: Size((SizeConfig(context).screenW!) - 16, 50),
+                  color: AppResourses.appColors.primaryColor,
+                ),
+              ),
+              const SafeArea(
+                child: SizedBox(height: 32.0),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> startlaunchUrl(Uri url) async {
+    if (await canLaunchUrl(url)) {
+      await launchUrl(url, mode: LaunchMode.externalApplication);
+    }
+  }
+
+  Future<void> startSharingContent(String content,
+      {String? title = "JAANOR - Modern way to do recurring shopping"}) async {
+    await Share.share(content, subject: title);
   }
 }

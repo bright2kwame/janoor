@@ -16,7 +16,9 @@ import 'package:line_icons/line_icons.dart';
 
 class OrderPreviewPage extends StatefulWidget {
   final List<SelectedOrderItem> items;
-  const OrderPreviewPage({super.key, required this.items});
+  final bool isOnboarding;
+  const OrderPreviewPage(
+      {super.key, required this.items, required this.isOnboarding});
 
   @override
   State<OrderPreviewPage> createState() => _OrderPreviewPageState();
@@ -127,6 +129,7 @@ class _OrderPreviewPageState extends State<OrderPreviewPage> {
     AppNavigate(context).navigateWidgetPush(
       SetupBasketPage(
         payload: orderPayload,
+        isOnboarding: widget.isOnboarding,
       ),
       callback: (done) {
         if (done) {

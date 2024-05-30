@@ -1,18 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:intl/intl.dart';
 import 'package:jaanor/api/order/order_call.dart';
 import 'package:jaanor/api/product/product_call.dart';
+import 'package:jaanor/common/app_enums.dart';
+import 'package:jaanor/common/app_navigate.dart';
 import 'package:jaanor/common/app_resources.dart';
 import 'package:jaanor/model/api_request.dart';
 import 'package:jaanor/model/order_item.dart';
 import 'package:jaanor/model/product_item.dart';
 import 'package:jaanor/model/user_item.dart';
 import 'package:jaanor/model/user_item_provider.dart';
+import 'package:jaanor/ui/basket/order_util.dart';
 import 'package:jaanor/ui/common/app_popup_dialog.dart';
 import 'package:jaanor/ui/common/app_progress_indicator.dart';
+import 'package:jaanor/ui/common/location_picker_page.dart';
 import 'package:line_icons/line_icons.dart';
+import 'package:location_picker_flutter_map/location_picker_flutter_map.dart';
+import 'package:simple_toast_message/simple_toast.dart';
 
 class HomePage extends StatefulWidget {
   final Function(int pos) updatePosition;
@@ -24,7 +29,6 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   List<OrderItem> upcomingItems = [];
-  List<OrderItem> historyItems = [];
   List<ProductItem> popularProducts = [];
   final UserItemProvider userItemProvider =
       GetIt.instance.get<UserItemProvider>();
@@ -47,7 +51,6 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _uiReady(BuildContext buildContext) async {
     _getUpcomings(AppResourses.appStrings.ordersUrl);
-    _getHistory(AppResourses.appStrings.orderHistoryUrl);
     _getPopularProducts(AppResourses.appStrings.productsUrl);
   }
 
@@ -83,29 +86,33 @@ class _HomePageState extends State<HomePage> {
     }).onError((error, stackTrace) {});
   }
 
-  void _getHistory(String url) {
-    setState(() {
-      isLoading = true;
-    });
-    var authRequest =
-        ApiRequest(url: url, data: {"search_text": "", "order_id": ""});
-    orderCall.history(authRequest).whenComplete(() {
-      setState(() {
-        isLoading = false;
-      });
-    }).then((result) {
-      setState(() {
-        historyItems = result.list!;
-      });
-    }).onError((error, stackTrace) {});
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppResourses.appColors.whiteColor,
       body: _mainView(),
     );
+  }
+
+  void _cancelOrder(int pos) {
+    OrderItem order = upcomingItems[pos];
+    setState(() {
+      isLoading = true;
+    });
+    var authRequest = ApiRequest(
+        url: AppResourses.appStrings.orderDeleteUrl,
+        data: {"order_id": order.id});
+    orderCall.cancel(authRequest).whenComplete(() {
+      setState(() {
+        isLoading = false;
+      });
+    }).then((result) {
+      setState(() {
+        upcomingItems.removeAt(pos);
+      });
+      SimpleToast.showSuccessToast(
+          context, "Jaanor", "Order cancelled successfully");
+    }).onError((error, stackTrace) {});
   }
 
   Widget _mainView() {
@@ -119,9 +126,7 @@ class _HomePageState extends State<HomePage> {
           _welcomeView(),
           _basketTitleView(),
           _basketsView(),
-          _inviteFriendsView(),
-          historyItems.isNotEmpty ? _invoiceTitleView() : Container(),
-          _invoiceView(),
+          userItem != null ? _inviteFriendsView() : Container(),
           _popularTitleView(),
           _popularItemsListView(),
         ],
@@ -187,33 +192,6 @@ class _HomePageState extends State<HomePage> {
         ));
   }
 
-  Widget _invoiceTitleView() {
-    return Container(
-      padding: const EdgeInsets.all(8.0),
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Text(
-            "Recent Invoices",
-            style: GoogleFonts.roboto(
-                fontSize: 16,
-                color: AppResourses.appColors.darkColor,
-                fontWeight: FontWeight.normal),
-          ),
-          Expanded(
-            child: Container(
-              height: 0.5,
-              margin: const EdgeInsets.only(left: 8),
-              color: Colors.grey.withAlpha(100),
-            ),
-          )
-        ],
-      ),
-    );
-  }
-
   Widget _basketTitleView() {
     return Container(
       padding: const EdgeInsets.all(8.0),
@@ -259,7 +237,12 @@ class _HomePageState extends State<HomePage> {
           primary: false,
           physics: const NeverScrollableScrollPhysics(),
           itemBuilder: (BuildContext context, int index) {
-            return _basketItemView(index);
+            return OrderUtil.upcomingOrderItemView(upcomingItems[index],
+                (OrderAction action) {
+              if (action == OrderAction.selected) {
+                _orderOptions(index);
+              }
+            });
           },
           separatorBuilder: (BuildContext context, int index) {
             return const Divider(
@@ -271,10 +254,62 @@ class _HomePageState extends State<HomePage> {
         ));
   }
 
-  void _orderOptions(OrderItem orderItem) {
+  void _orderOptions(int index) {
+    OrderItem orderItem = upcomingItems[index];
     AppPopupDialog(buildContext: context).presentOrderOptionsView(
-        context, orderItem,
-        actionTaken: (String item) {});
+        context, orderItem, actionTaken: (OrderAction item) {
+      if (item == OrderAction.cancel) {
+        _promptToCancelOrder(index);
+      } else if (item == OrderAction.share) {
+        String message =
+            "I use Jaanor to shop easily, use my code when onboarding: ${userItem?.inviteCode}";
+        _inviteUser(message);
+      } else if (item == OrderAction.updateAddress) {
+        AppNavigate(context).navigateWidgetPush(LocationPickerPage(
+          locationData: (data) {
+            _updateDeliveryAddress(index, data);
+          },
+        ));
+      }
+    });
+  }
+
+  void _updateDeliveryAddress(int pos, PickedData data) {
+    setState(() {
+      isLoading = true;
+    });
+    var authRequest =
+        ApiRequest(url: AppResourses.appStrings.orderDeliveryAddressUrl, data: {
+      "address": data.address,
+      "latitude": data.latLong.latitude,
+      "longitude": data.latLong.longitude,
+      "contact_number": "",
+      "gps_address": "",
+      "order_id": upcomingItems[pos].id,
+      "is_primary": false
+    });
+    orderCall.update(authRequest).whenComplete(() {
+      setState(() {
+        isLoading = false;
+      });
+    }).then((result) {
+      setState(() {
+        upcomingItems[pos].deliveryAddress = data.address;
+      });
+      SimpleToast.showSuccessToast(
+          context, "Jaanor", "Order updated successfully");
+    }).onError((error, stackTrace) {});
+  }
+
+  void _promptToCancelOrder(int itemPosition) {
+    AppPopupDialog(buildContext: context)
+        .orderCancelPromptView((String reason) {
+      _cancelOrder(itemPosition);
+    });
+  }
+
+  void _inviteUser(String message) {
+    AppPopupDialog(buildContext: context).startSharingContent(message);
   }
 
   Widget _inviteFriendsView() {
@@ -288,7 +323,11 @@ class _HomePageState extends State<HomePage> {
             color: Colors.grey.withAlpha(100),
           ),
           ListTile(
-            onTap: () {},
+            onTap: () {
+              String message =
+                  "I use JAANOR to manage all my recurring orders and purchases. Download here and use my invite code: ${userItem?.inviteCode}";
+              _inviteUser(message);
+            },
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
             leading: ClipOval(
@@ -306,7 +345,7 @@ class _HomePageState extends State<HomePage> {
             title: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
               child: Text(
-                "Invite Partner or Friends",
+                "Invite Others - ${userItem?.inviteCode}",
                 style: GoogleFonts.roboto(
                     fontSize: 16,
                     color: AppResourses.appColors.darkColor,
@@ -317,7 +356,7 @@ class _HomePageState extends State<HomePage> {
               padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
               child: Text.rich(
                 TextSpan(
-                  text: 'Get 1 free delivery when you invite someone \n',
+                  text: 'Get a free delivery when you invite someone\n',
                   style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
                   children: <TextSpan>[
                     TextSpan(
@@ -353,155 +392,6 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  Widget _basketItemView(int index) {
-    OrderItem orderItem = upcomingItems[index];
-    DateTime parsedDate = DateTime.parse(orderItem.deliveryDate ?? "");
-    String formattedDate =
-        "${DateFormat.yMMMEd().format(parsedDate)} at ${DateFormat.j().format(parsedDate)}";
-
-    return ListTile(
-      onTap: () {
-        _orderOptions(orderItem);
-      },
-      contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
-      leading: Image.network(
-        orderItem.items.first.imageUrl ?? "",
-        fit: BoxFit.cover,
-        width: 80,
-        height: 80,
-      ),
-      title: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
-        child: Text(
-          orderItem.name ?? "",
-          style: GoogleFonts.roboto(
-              fontSize: 16,
-              color: AppResourses.appColors.darkColor,
-              fontWeight: FontWeight.bold),
-        ),
-      ),
-      subtitle: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
-        child: Text.rich(
-          TextSpan(
-            text: 'Next Delivery: ',
-            style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
-            children: <TextSpan>[
-              TextSpan(
-                  text: formattedDate,
-                  style: GoogleFonts.roboto(
-                    fontSize: 14,
-                    color: AppResourses.appColors.grayColor,
-                  )),
-              TextSpan(
-                  text: "\n${orderItem.deliveryAddress}",
-                  style: GoogleFonts.roboto(
-                    fontSize: 14,
-                    color: AppResourses.appColors.grayColor,
-                  )),
-            ],
-          ),
-        ),
-      ),
-      trailing: Icon(
-        Icons.arrow_forward_ios,
-        size: 16,
-        color: AppResourses.appColors.grayColor,
-      ),
-    );
-  }
-
-  Widget _invoiceView() {
-    return Container(
-        margin: const EdgeInsets.symmetric(vertical: 0, horizontal: 12),
-        child: ListView.separated(
-          scrollDirection: Axis.vertical,
-          shrinkWrap: true,
-          primary: false,
-          physics: const NeverScrollableScrollPhysics(),
-          itemBuilder: (BuildContext context, int index) {
-            return _invoiceItemView();
-          },
-          separatorBuilder: (BuildContext context, int index) {
-            return const Divider(
-              height: 16,
-              color: Colors.transparent,
-            );
-          },
-          itemCount: historyItems.length,
-        ));
-  }
-
-  Widget _invoiceItemView() {
-    return ListTile(
-      onTap: () {},
-      contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
-      leading: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
-        child: Container(
-          height: 50,
-          width: 50,
-          color: AppResourses.appColors.secondaryColor,
-          child: Center(
-            child: Image.asset(
-              AppResourses.appImages.iconBill,
-              width: 32,
-              height: 32,
-              fit: BoxFit.contain,
-            ),
-          ),
-        ),
-      ),
-      title: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
-        child: Text.rich(
-          TextSpan(
-            text: 'GHS ',
-            style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
-            children: <TextSpan>[
-              TextSpan(
-                text: '1,050',
-                style: GoogleFonts.roboto(
-                  fontSize: 14,
-                  color: AppResourses.appColors.grayColor,
-                ),
-              ),
-              TextSpan(
-                text: '.00',
-                style: GoogleFonts.roboto(
-                  fontSize: 12,
-                  color: AppResourses.appColors.grayColor,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-      subtitle: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
-        child: Text.rich(
-          TextSpan(
-            text: 'Date: ',
-            style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
-            children: <TextSpan>[
-              TextSpan(
-                  text: '12th May, 2024',
-                  style: GoogleFonts.roboto(
-                    fontSize: 14,
-                    color: AppResourses.appColors.grayColor,
-                  )),
-            ],
-          ),
-        ),
-      ),
-      trailing: Icon(
-        Icons.arrow_forward_ios,
-        size: 16,
-        color: AppResourses.appColors.grayColor,
-      ),
-    );
-  }
-
   Widget _popularItemsListView() {
     return Container(
       margin: const EdgeInsets.only(top: 0, left: 12, right: 12),
@@ -515,45 +405,11 @@ class _HomePageState extends State<HomePage> {
             crossAxisCount: 2, mainAxisExtent: 200),
         itemCount: popularProducts.length,
         itemBuilder: (context, index) {
-          return _basketItemWidget(index);
+          return OrderUtil.basicProductWidget(popularProducts[index],
+              (ProductAction action) {
+            widget.updatePosition(1);
+          });
         },
-      ),
-    );
-  }
-
-  Widget _basketItemWidget(int pos) {
-    ProductItem item = popularProducts[pos];
-    return Container(
-      margin: const EdgeInsets.all(2),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(
-            child: Image.network(
-              item.imageUrl ?? "",
-              fit: BoxFit.cover,
-              width: double.infinity,
-            ),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-                minimumSize: const Size.fromHeight(44),
-                elevation: 0,
-                backgroundColor: AppResourses.appColors.grayColor,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(0),
-                )),
-            onPressed: () {
-              widget.updatePosition(1);
-            },
-            child: Text(
-              " + Add to Basket",
-              style:
-                  GoogleFonts.roboto(color: AppResourses.appColors.whiteColor),
-            ),
-          )
-        ],
       ),
     );
   }
