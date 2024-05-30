@@ -345,7 +345,7 @@ class _HomePageState extends State<HomePage> {
             title: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
               child: Text(
-                "Invite Others - ${userItem?.inviteCode}",
+                "Referral Code: ${userItem?.inviteCode}",
                 style: GoogleFonts.roboto(
                     fontSize: 16,
                     color: AppResourses.appColors.darkColor,

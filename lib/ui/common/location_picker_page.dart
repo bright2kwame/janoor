@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:jaanor/api/auth/auth_call.dart';
+import 'package:jaanor/common/app_resources.dart';
 import 'package:jaanor/model/user_item.dart';
 import 'package:jaanor/model/user_item_provider.dart';
 import 'package:jaanor/persistence/shared_preference_module.dart';
@@ -56,10 +57,18 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
   Widget _parentView() {
     return FlutterLocationPicker(
         initPosition: const LatLong(5.5593, 0.1974),
-        selectLocationButtonStyle: ElevatedButton.styleFrom(),
-        selectedLocationButtonTextstyle: GoogleFonts.roboto(fontSize: 18),
-        selectLocationButtonText: 'Set Current Location',
-        selectLocationButtonLeadingIcon: const Icon(Icons.check),
+        selectLocationButtonStyle: ElevatedButton.styleFrom(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(0),
+            ),
+            backgroundColor: AppResourses.appColors.primaryColor),
+        selectedLocationButtonTextstyle:
+            GoogleFonts.roboto(fontSize: 18, color: Colors.white),
+        selectLocationButtonText: 'Select Location',
+        selectLocationButtonLeadingIcon: const Icon(
+          Icons.check,
+          color: Colors.white,
+        ),
         searchBarHintColor: Colors.grey,
         searchBarTextColor: Colors.black,
         initZoom: 11,

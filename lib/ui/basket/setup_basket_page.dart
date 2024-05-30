@@ -167,10 +167,20 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
     DateTime? dateTime =
         await AppPopupDialog(buildContext: context).presentDatePicker(context);
     if (dateTime != null) {
-      deliveryDateTime = DateFormat("yyyy-MM-dd'T'HH:mm").format(dateTime);
+      _startTimePicker(dateTime);
+    }
+  }
+
+  Future<void> _startTimePicker(DateTime dateTime) async {
+    TimeOfDay? timeOfDay =
+        await AppPopupDialog(buildContext: context).presentTimePicker(context);
+    if (timeOfDay != null) {
+      deliveryDateTime =
+          "${DateFormat("yyyy-MM-dd").format(dateTime)}'T'${timeOfDay.hour}:${timeOfDay.minute}";
+
       setState(() {
         _deliveryDateController.text =
-            "${DateFormat.yMMMEd().format(dateTime)} at ${DateFormat.j().format(dateTime)}";
+            "${DateFormat.yMMMEd().format(dateTime)} at ${timeOfDay.hour}:${timeOfDay.minute}";
       });
     }
   }
@@ -319,7 +329,7 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
               decoration: AppInputDecorator.pickerInputDecoration(
                   "Delivery Address", () {
                 _startAddressPicker();
-              }, pickerIcon: LineIcons.locationArrow),
+              }, pickerIcon: LineIcons.searchLocation),
             ),
           ),
         ],
