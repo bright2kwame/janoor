@@ -6,6 +6,7 @@ import 'package:jaanor/api/reponse_data_parser.dart';
 import 'package:jaanor/model/api_request.dart';
 import 'package:jaanor/model/api_result.dart';
 import 'package:jaanor/model/detail_item.dart';
+import 'package:jaanor/model/order_payment_item.dart';
 
 class OrderCallImpl extends OrderCall {
   late Dio dio;
@@ -51,10 +52,34 @@ class OrderCallImpl extends OrderCall {
   }
 
   @override
-  Future<DetailItem> create(ApiRequest request) async {
+  Future<TransactionItemResult> transactions(ApiRequest request) async {
     try {
       final response = await dio.post(request.url, data: request.data);
-      return ApiResponseHandler.handleMessageResult(response);
+      print("Transactions: " + response.data.toString());
+      return ApiResponseHandler.handleTransactionResult(response);
+    } on DioException catch (e) {
+      var detail = ReponseDataParser.getJsonKey(e.response!.data, "detail");
+      throw ApiException(message: detail, code: e.hashCode);
+    }
+  }
+
+  @override
+  Future<InvoiceItemResult> invoices(ApiRequest request) async {
+    try {
+      final response = await dio.post(request.url, data: request.data);
+      print("Invoices: " + response.data.toString());
+      return ApiResponseHandler.handleOrderInvoiceResult(response);
+    } on DioException catch (e) {
+      var detail = ReponseDataParser.getJsonKey(e.response!.data, "detail");
+      throw ApiException(message: detail, code: e.hashCode);
+    }
+  }
+
+  @override
+  Future<OrderPaymentItem> create(ApiRequest request) async {
+    try {
+      final response = await dio.post(request.url, data: request.data);
+      return ApiResponseHandler.handleOrderPayment(response);
     } on DioException catch (e) {
       var detail = ReponseDataParser.getJsonKey(e.response!.data, "detail");
       throw ApiException(message: detail, code: e.hashCode);
@@ -66,6 +91,19 @@ class OrderCallImpl extends OrderCall {
     try {
       final response = await dio.post(request.url, data: request.data);
       return ApiResponseHandler.handleMessageResult(response);
+    } on DioException catch (e) {
+      var detail = ReponseDataParser.getJsonKey(e.response!.data, "detail");
+      throw ApiException(message: detail, code: e.hashCode);
+    }
+  }
+
+  @override
+  Future<DetailItem> checkPaymentStatus(ApiRequest request) async {
+    try {
+      final response = await dio.post(request.url, data: request.data);
+      String status = ReponseDataParser.getJsonKey(
+          response.data["results"], "transaction_status");
+      return DetailItem(result: status);
     } on DioException catch (e) {
       var detail = ReponseDataParser.getJsonKey(e.response!.data, "detail");
       throw ApiException(message: detail, code: e.hashCode);

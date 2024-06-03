@@ -3,10 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:jaanor/common/app_enums.dart';
 import 'package:jaanor/common/app_resources.dart';
+import 'package:jaanor/model/invoice_item.dart';
 import 'package:jaanor/model/order_item.dart';
 import 'package:jaanor/model/product_brand_item.dart';
 import 'package:jaanor/model/product_item.dart';
 import 'package:jaanor/model/product_variant_item.dart';
+import 'package:jaanor/model/transaction_item.dart';
+import 'package:jaanor/ui/basket/order_util.dart';
 import 'package:jaanor/ui/common/app_input_decorator.dart';
 import 'package:jaanor/ui/common/primary_button.dart';
 import 'package:jaanor/ui/common/size_config.dart';
@@ -115,10 +118,14 @@ class AppPopupDialog {
   Future<TimeOfDay?> presentTimePicker(BuildContext context) async {
     TimeOfDay? pickedDate = await showTimePicker(
       initialTime: TimeOfDay.now(),
+      initialEntryMode: TimePickerEntryMode.input,
       context: context,
       builder: (BuildContext context, Widget? child) {
         return Theme(
           data: ThemeData.light().copyWith(
+              dialogTheme: const DialogTheme(
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.all(Radius.circular(2)))),
               colorScheme: ColorScheme.light(
                   primary: AppResourses.appColors.primaryColor),
               primaryColor: AppResourses.appColors.primaryColor,
@@ -656,6 +663,353 @@ class AppPopupDialog {
               ),
               const SafeArea(
                 child: SizedBox(height: 32.0),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void presentInvoiceDetailView(
+    InvoiceItem invoice,
+    Function()? actionTaken,
+  ) {
+    showModalBottomSheet(
+      context: buildContext,
+      builder: (BuildContext context) {
+        return Container(
+          color: Colors.white,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                child: Text(
+                  "Invoice Detail",
+                  style: GoogleFonts.roboto(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black),
+                ),
+              ),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                child: Image.asset(
+                  AppResourses.appImages.iconInvoice,
+                  height: 64,
+                  width: 64,
+                ),
+              ),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                child: Text(
+                  "${invoice.totalAmount} ${invoice.currency}",
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.roboto(
+                      fontSize: 24,
+                      color: AppResourses.appColors.primaryColor,
+                      fontWeight: FontWeight.bold),
+                ),
+              ),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+                child: Text(
+                  "No. ${invoice.invoiceNumber}",
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.roboto(
+                    fontSize: 20,
+                    color: AppResourses.appColors.grayColor,
+                  ),
+                ),
+              ),
+              Container(
+                height: 0.5,
+                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                color: Colors.grey.withAlpha(100),
+              ),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Ref.",
+                      textAlign: TextAlign.left,
+                      style: GoogleFonts.roboto(
+                        fontSize: 16,
+                        color: AppResourses.appColors.grayColor,
+                      ),
+                    ),
+                    Text(
+                      invoice.transactionId ?? "",
+                      textAlign: TextAlign.right,
+                      style: GoogleFonts.roboto(
+                        fontSize: 16,
+                        color: AppResourses.appColors.grayColor,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Status",
+                      textAlign: TextAlign.left,
+                      style: GoogleFonts.roboto(
+                        fontSize: 16,
+                        color: AppResourses.appColors.grayColor,
+                      ),
+                    ),
+                    Text(
+                      invoice.status ?? "",
+                      textAlign: TextAlign.right,
+                      style: GoogleFonts.roboto(
+                        fontSize: 16,
+                        color: AppResourses.appColors.grayColor,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Date",
+                      textAlign: TextAlign.left,
+                      style: GoogleFonts.roboto(
+                        fontSize: 16,
+                        color: AppResourses.appColors.grayColor,
+                      ),
+                    ),
+                    Text(
+                      OrderUtil.parseOrderDate(
+                          invoice.orderItem?.createdDate ?? ""),
+                      textAlign: TextAlign.right,
+                      style: GoogleFonts.roboto(
+                        fontSize: 16,
+                        color: AppResourses.appColors.grayColor,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              const SizedBox(height: 32.0),
+              SafeArea(
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                  child: PrimaryButton(
+                    text: "Share Invoice",
+                    onClick: () {},
+                    size: Size((SizeConfig(context).screenW!) - 16, 50),
+                    color: AppResourses.appColors.primaryColor,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void presentTransactionDetailView(
+    TransactionItem item,
+    Function()? actionTaken,
+  ) {
+    showModalBottomSheet(
+      context: buildContext,
+      builder: (BuildContext context) {
+        return Container(
+          color: Colors.white,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                child: Image.asset(
+                  AppResourses.appImages.iconInvoice,
+                  height: 64,
+                  width: 64,
+                ),
+              ),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                child: Text(
+                  "${item.debitAmount} ${item.currency}",
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.roboto(
+                      fontSize: 24,
+                      color: AppResourses.appColors.primaryColor,
+                      fontWeight: FontWeight.bold),
+                ),
+              ),
+              Container(
+                height: 0.5,
+                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                color: Colors.grey.withAlpha(100),
+              ),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Ref.",
+                      textAlign: TextAlign.left,
+                      style: GoogleFonts.roboto(
+                        fontSize: 16,
+                        color: AppResourses.appColors.grayColor,
+                      ),
+                    ),
+                    Text(
+                      item.invoiceItem?.transactionId ?? "",
+                      textAlign: TextAlign.right,
+                      style: GoogleFonts.roboto(
+                        fontSize: 16,
+                        color: AppResourses.appColors.grayColor,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Status",
+                      textAlign: TextAlign.left,
+                      style: GoogleFonts.roboto(
+                        fontSize: 16,
+                        color: AppResourses.appColors.grayColor,
+                      ),
+                    ),
+                    Text(
+                      item.status ?? "",
+                      textAlign: TextAlign.right,
+                      style: GoogleFonts.roboto(
+                        fontSize: 16,
+                        color: AppResourses.appColors.grayColor,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Date",
+                      textAlign: TextAlign.left,
+                      style: GoogleFonts.roboto(
+                        fontSize: 16,
+                        color: AppResourses.appColors.grayColor,
+                      ),
+                    ),
+                    Text(
+                      OrderUtil.parseFullOrderDate(
+                          item.invoiceItem?.orderItem?.createdDate ?? ""),
+                      textAlign: TextAlign.right,
+                      style: GoogleFonts.roboto(
+                        fontSize: 16,
+                        color: AppResourses.appColors.grayColor,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Method",
+                      textAlign: TextAlign.left,
+                      style: GoogleFonts.roboto(
+                        fontSize: 16,
+                        color: AppResourses.appColors.grayColor,
+                      ),
+                    ),
+                    Text(
+                      item.paymentMethod ?? "n/a",
+                      textAlign: TextAlign.right,
+                      style: GoogleFonts.roboto(
+                        fontSize: 16,
+                        color: AppResourses.appColors.grayColor,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Wallet",
+                      textAlign: TextAlign.left,
+                      style: GoogleFonts.roboto(
+                        fontSize: 16,
+                        color: AppResourses.appColors.grayColor,
+                      ),
+                    ),
+                    Text(
+                      item.senderCardType!.isNotEmpty
+                          ? "${item.senderCardType} ${item.senderWallet}"
+                          : "${item.senderWalletNetwork} ${item.senderWallet}",
+                      textAlign: TextAlign.right,
+                      style: GoogleFonts.roboto(
+                        fontSize: 16,
+                        color: AppResourses.appColors.grayColor,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              const SizedBox(height: 32.0),
+              SafeArea(
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                  child: PrimaryButton(
+                    text: "Got It",
+                    onClick: () {
+                      Navigator.pop(context);
+                    },
+                    size: Size((SizeConfig(context).screenW!) - 16, 50),
+                    color: AppResourses.appColors.primaryColor,
+                  ),
+                ),
               ),
             ],
           ),

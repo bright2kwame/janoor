@@ -3,15 +3,52 @@ import 'package:jaanor/api/api_exception.dart';
 import 'package:jaanor/api/reponse_data_parser.dart';
 import 'package:jaanor/model/api_result.dart';
 import 'package:jaanor/model/detail_item.dart';
+import 'package:jaanor/model/order_payment_item.dart';
 import 'package:jaanor/model/user_item.dart';
 
 class ApiResponseHandler {
+  static DetailItem handleResultOfKey(Response<dynamic> response, String key) {
+    try {
+      String code =
+          ReponseDataParser.getJsonKey(response.data, "response_code");
+      if (code == "100") {
+        return DetailItem.fromCustomJson(response.data, key);
+      } else {
+        throw ApiException(
+            code: int.parse(code),
+            message: ReponseDataParser.getJsonKey(response.data, "detail"));
+      }
+    } on DioException catch (e) {
+      throw ApiException(
+          code: e.response?.statusCode ?? 0,
+          message: e.response?.statusMessage ?? "");
+    }
+  }
+
   static DetailItem handleMessageResult(Response<dynamic> response) {
     try {
       String code =
           ReponseDataParser.getJsonKey(response.data, "response_code");
       if (code == "100") {
-        return DetailItem.fromMessageJson(response.data);
+        return DetailItem.fromCustomJson(response.data, "message");
+      } else {
+        throw ApiException(
+            code: int.parse(code),
+            message: ReponseDataParser.getJsonKey(response.data, "detail"));
+      }
+    } on DioException catch (e) {
+      throw ApiException(
+          code: e.response?.statusCode ?? 0,
+          message: e.response?.statusMessage ?? "");
+    }
+  }
+
+  static OrderPaymentItem handleOrderPayment(Response<dynamic> response) {
+    try {
+      String code =
+          ReponseDataParser.getJsonKey(response.data, "response_code");
+      if (code == "100") {
+        return OrderPaymentItem.fromJson(response.data["results"]);
       } else {
         throw ApiException(
             code: int.parse(code),
@@ -29,7 +66,7 @@ class ApiResponseHandler {
       String code =
           ReponseDataParser.getJsonKey(response.data, "response_code");
       if (code == "100") {
-        return DetailItem.fromJson(response.data);
+        return DetailItem.fromCustomJson(response.data, "detail");
       } else {
         throw ApiException(
             code: int.parse(code),
@@ -164,6 +201,46 @@ class ApiResponseHandler {
           ReponseDataParser.getJsonKey(response.data, "response_code");
       if (code == "100") {
         return OrderHistoryItemResult.fromJson(response.data);
+      } else {
+        throw ApiException(
+            code: int.parse(code),
+            message: ReponseDataParser.getJsonKey(response.data, "detail")
+                .toString());
+      }
+    } on DioException catch (e) {
+      throw ApiException(
+          code: e.response?.statusCode ?? 0,
+          message: e.response?.statusMessage ?? "");
+    }
+  }
+
+  static TransactionItemResult handleTransactionResult(
+      Response<dynamic> response) {
+    try {
+      String code =
+          ReponseDataParser.getJsonKey(response.data, "response_code");
+      if (code == "100") {
+        return TransactionItemResult.fromJson(response.data);
+      } else {
+        throw ApiException(
+            code: int.parse(code),
+            message: ReponseDataParser.getJsonKey(response.data, "detail")
+                .toString());
+      }
+    } on DioException catch (e) {
+      throw ApiException(
+          code: e.response?.statusCode ?? 0,
+          message: e.response?.statusMessage ?? "");
+    }
+  }
+
+  static InvoiceItemResult handleOrderInvoiceResult(
+      Response<dynamic> response) {
+    try {
+      String code =
+          ReponseDataParser.getJsonKey(response.data, "response_code");
+      if (code == "100") {
+        return InvoiceItemResult.fromJson(response.data);
       } else {
         throw ApiException(
             code: int.parse(code),

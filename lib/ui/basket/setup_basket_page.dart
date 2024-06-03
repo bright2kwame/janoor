@@ -64,7 +64,9 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
   }
 
   Future<void> _uiReady(BuildContext buildContext) async {
-    DateTime dateTime = DateTime.now().add(const Duration(days: 7));
+    DateTime dateTime = DateTime.now()
+        .add(const Duration(days: 7))
+        .copyWith(hour: 12, minute: 0);
     deliveryDateTime = DateFormat("yyyy-MM-dd'T'HH:mm").format(dateTime);
 
     _deliveryDateController.text =
@@ -94,6 +96,9 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
         isLoading = false;
       });
     }).then((result) {
+      dataIn.putIfAbsent("transaction_id", () => result.transactionId);
+      dataIn.putIfAbsent(
+          "payment_link", () => result.orderItem?.paymentLink ?? "");
       _showSuccessMessage(dataIn);
     }).onError((error, stackTrace) {
       _showErrorMessage((error as ApiException).message);
@@ -297,15 +302,19 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-            child: TextFormField(
-              controller: _deliveryFrequencyController,
-              readOnly: true,
-              keyboardType: TextInputType.text,
-              style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
-              decoration: AppInputDecorator.pickerInputDecoration(
-                  "Delivery Frequency", () {
-                _startFrequencyPicker();
-              }, pickerIcon: LineIcons.arrowDown),
+            child: GestureDetector(
+              onTap: _startFrequencyPicker,
+              child: TextFormField(
+                controller: _deliveryFrequencyController,
+                readOnly: true,
+                enabled: false,
+                keyboardType: TextInputType.text,
+                style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+                decoration: AppInputDecorator.pickerInputDecoration(
+                    "Delivery Frequency", () {
+                  _startFrequencyPicker();
+                }, pickerIcon: LineIcons.arrowDown),
+              ),
             ),
           ),
           Padding(
@@ -321,15 +330,19 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-            child: TextFormField(
-              controller: _deliveryLocationController,
-              readOnly: true,
-              keyboardType: TextInputType.text,
-              style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
-              decoration: AppInputDecorator.pickerInputDecoration(
-                  "Delivery Address", () {
-                _startAddressPicker();
-              }, pickerIcon: LineIcons.searchLocation),
+            child: GestureDetector(
+              onTap: _startAddressPicker,
+              child: TextFormField(
+                controller: _deliveryLocationController,
+                readOnly: true,
+                enabled: false,
+                keyboardType: TextInputType.text,
+                style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+                decoration: AppInputDecorator.pickerInputDecoration(
+                    "Delivery Address", () {
+                  _startAddressPicker();
+                }, pickerIcon: LineIcons.searchLocation),
+              ),
             ),
           ),
         ],

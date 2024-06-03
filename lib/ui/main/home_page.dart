@@ -15,6 +15,7 @@ import 'package:jaanor/ui/basket/order_util.dart';
 import 'package:jaanor/ui/common/app_popup_dialog.dart';
 import 'package:jaanor/ui/common/app_progress_indicator.dart';
 import 'package:jaanor/ui/common/location_picker_page.dart';
+import 'package:jaanor/ui/payment/make_payment_page.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:location_picker_flutter_map/location_picker_flutter_map.dart';
 import 'package:simple_toast_message/simple_toast.dart';
@@ -270,6 +271,14 @@ class _HomePageState extends State<HomePage> {
             _updateDeliveryAddress(index, data);
           },
         ));
+      } else if (item == OrderAction.payment) {
+        if (orderItem.transactionId!.isNotEmpty &&
+            orderItem.paymentLink!.isNotEmpty) {
+          AppNavigate(context).navigateWidgetPush(MakePaymentPage(
+            transactionId: orderItem.transactionId!,
+            url: orderItem.paymentLink!,
+          ));
+        }
       }
     });
   }
@@ -360,7 +369,7 @@ class _HomePageState extends State<HomePage> {
                   style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
                   children: <TextSpan>[
                     TextSpan(
-                        text: 'Start here',
+                        text: 'Tap to invite others',
                         style: GoogleFonts.roboto(
                           fontSize: 14,
                           color: AppResourses.appColors.grayColor,

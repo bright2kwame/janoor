@@ -10,7 +10,7 @@ enum OrderAction {
   payment("PAYMENT"),
   updateAddress("ADDRESS"),
   cancel("CANCEL"),
-  selected("selected"),
+  selected("SELECTED"),
   share("SHARE");
 
   const OrderAction(this.name);
@@ -50,5 +50,18 @@ enum PaymentStatus {
   failed("FAILED");
 
   const PaymentStatus(this.name);
+  final String name;
+}
+
+enum InvoiceStatus {
+  draft("DRAFT"),
+  pending("PENDING"),
+  issued("ISSUED"),
+  partiallyPaid("PARTIALLY_PAID"),
+  overDue("OVERDUE"),
+  cancelled("CANCELLED"),
+  paid("PAID");
+
+  const InvoiceStatus(this.name);
   final String name;
 }

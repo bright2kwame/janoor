@@ -29,10 +29,13 @@ class MallListPage extends StatefulWidget {
 
 class _MallListPageState extends State<MallListPage> {
   final TextEditingController _searchController = TextEditingController();
-  List<ProductCategoryItem> categories = [];
+  List<ProductCategoryItem> categories = [
+    ProductCategoryItem(id: "", name: "All")
+  ];
   List<ProductItem> items = [];
   List<ProductBrandItem> brands = [];
   int currentCategory = 0;
+  ProductBrandItem? currentBrand;
   bool isLoading = false;
   var productCall = GetIt.instance.get<ProductCall>();
   List<SelectedOrderItem> selectedItems = [];
@@ -40,14 +43,14 @@ class _MallListPageState extends State<MallListPage> {
   @override
   void initState() {
     super.initState();
-
+    currentBrand = null;
     WidgetsBinding.instance.addPostFrameCallback((_) => _uiReady(context));
   }
 
   Future<void> _uiReady(BuildContext buildContext) async {
     _getCategory(AppResourses.appStrings.categoryUrl, "");
     _getBrands(AppResourses.appStrings.brandsUrl, "");
-    _getProducts(AppResourses.appStrings.productsUrl, "");
+    _getProducts(AppResourses.appStrings.productsUrl, "", false);
   }
 
   @override
@@ -132,7 +135,7 @@ class _MallListPageState extends State<MallListPage> {
   void _startSearching() {
     String text = _searchController.text.trim();
     if (text.isNotEmpty) {
-      _getProducts(AppResourses.appStrings.productsUrl, text);
+      _getProducts(AppResourses.appStrings.productsUrl, text, false);
     }
   }
 
@@ -147,19 +150,19 @@ class _MallListPageState extends State<MallListPage> {
       });
     }).then((result) {
       setState(() {
-        categories = result.list!;
+        categories.addAll(result.list!);
       });
     }).onError((error, stackTrace) {});
   }
 
-  void _getProducts(String url, String text) {
+  void _getProducts(String url, String text, bool isMore) {
     setState(() {
       isLoading = true;
     });
     var authRequest = ApiRequest(url: url, data: {
       "search_text": text,
-      "brand_id": "",
-      "category_id": "",
+      "brand_id": currentBrand?.id ?? "",
+      "category_id": categories[currentCategory].id,
       "shop_id": ""
     });
     productCall.products(authRequest).whenComplete(() {
@@ -168,7 +171,11 @@ class _MallListPageState extends State<MallListPage> {
       });
     }).then((result) {
       setState(() {
-        items = result.list!;
+        if (isMore) {
+          items.addAll(result.list ?? []);
+        } else {
+          items = result.list!;
+        }
       });
     }).onError((error, stackTrace) {});
   }
@@ -205,29 +212,7 @@ class _MallListPageState extends State<MallListPage> {
                   primary: false,
                   physics: const BouncingScrollPhysics(),
                   itemBuilder: (BuildContext context, int index) {
-                    return ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                          elevation: 0,
-                          backgroundColor: currentCategory == index
-                              ? AppResourses.appColors.secondaryColor
-                              : AppResourses.appColors.secondaryColor
-                                  .withAlpha(100),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(0),
-                          )),
-                      onPressed: () {
-                        setState(() {
-                          currentCategory = index;
-                        });
-                      },
-                      child: Text(
-                        categories[index].name!,
-                        style: GoogleFonts.roboto(
-                            color: currentCategory == index
-                                ? AppResourses.appColors.whiteColor
-                                : Colors.black),
-                      ),
-                    );
+                    return _categoryItemView(index);
                   },
                   separatorBuilder: (BuildContext context, int index) {
                     return const SizedBox(
@@ -256,10 +241,39 @@ class _MallListPageState extends State<MallListPage> {
     );
   }
 
+  Widget _categoryItemView(int index) {
+    return ElevatedButton(
+      style: ElevatedButton.styleFrom(
+          elevation: 0,
+          backgroundColor: currentCategory == index
+              ? AppResourses.appColors.secondaryColor
+              : AppResourses.appColors.secondaryColor.withAlpha(100),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(0),
+          )),
+      onPressed: () {
+        setState(() {
+          currentCategory = index;
+        });
+        _getProducts(AppResourses.appStrings.productsUrl, "", false);
+      },
+      child: Text(
+        categories[index].name!,
+        style: GoogleFonts.roboto(
+            color: currentCategory == index
+                ? AppResourses.appColors.whiteColor
+                : Colors.black),
+      ),
+    );
+  }
+
   void _displayBrands() {
     AppPopupDialog(buildContext: context).presentBrandsFilterView(
-        context, brands,
-        actionTaken: (ProductBrandItem item) {});
+        context, brands, actionTaken: (ProductBrandItem item) {
+      setState(() {
+        currentBrand = item;
+      });
+    });
   }
 
   void _displayVariants(ProductItem item) {

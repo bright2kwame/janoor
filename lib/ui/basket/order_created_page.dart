@@ -7,6 +7,7 @@ import 'package:jaanor/ui/common/custom_app_bar.dart';
 import 'package:jaanor/ui/common/primary_button.dart';
 import 'package:jaanor/ui/common/size_config.dart';
 import 'package:jaanor/ui/main/home_tab_page.dart';
+import 'package:jaanor/ui/payment/make_payment_page.dart';
 
 class OrderCreatedPage extends StatefulWidget {
   final Map<String, dynamic> payload;
@@ -41,19 +42,54 @@ class _OrderCreatedPageState extends State<OrderCreatedPage> {
       body: Column(
         children: [
           Expanded(child: _mainView()),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+            child: PrimaryButton(
+              text: "Make Payment",
+              onClick: _proceedToPayment,
+              size: Size((SizeConfig(context).screenW!) - 32, 50),
+              color: AppResourses.appColors.primaryColor,
+            ),
+          ),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-              child: PrimaryButton(
-                text: "Ok, Great!",
-                onClick: _proceedNow,
-                size: Size((SizeConfig(context).screenW!) - 32, 50),
-                color: AppResourses.appColors.primaryColor,
+              child: GestureDetector(
+                onTap: _proceedNow,
+                child: Text.rich(
+                  TextSpan(
+                    text: "Not ready now? ",
+                    style:
+                        GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+                    children: <TextSpan>[
+                      TextSpan(
+                          text: "Pay Later",
+                          style: GoogleFonts.roboto(
+                            fontSize: 14,
+                            color: AppResourses.appColors.primaryColor,
+                          )),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
         ],
       ),
+    );
+  }
+
+  void _proceedToPayment() {
+    String paymentLink = widget.payload["payment_link"];
+    String transactionId = widget.payload["transaction_id"];
+    AppNavigate(context).navigateWidgetPush(
+      MakePaymentPage(
+        url: paymentLink,
+        transactionId: transactionId,
+      ),
+      callback: (p0) {
+        _proceedNow();
+      },
     );
   }
 

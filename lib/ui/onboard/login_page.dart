@@ -200,7 +200,7 @@ class _LoginPageState extends State<LoginPage> {
             child: TextFormField(
               controller: _passwordController,
               keyboardType: TextInputType.text,
-              obscureText: showPassword,
+              obscureText: !showPassword,
               style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
               decoration:
                   AppInputDecorator.passwordInputDecoration("Password", () {
@@ -213,11 +213,5 @@ class _LoginPageState extends State<LoginPage> {
         ],
       ),
     );
-  }
-
-  void _proceedToVerification() {
-    String _ = _emailAddressController.text.trim();
-    String __ = _passwordController.text.trim();
-    AppNavigate(context).navigateWidgetPush(HomeTabPage());
   }
 }

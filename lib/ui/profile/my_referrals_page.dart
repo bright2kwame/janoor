@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:jaanor/api/auth/auth_call.dart';
 import 'package:jaanor/common/app_resources.dart';
 import 'package:jaanor/model/api_request.dart';
@@ -73,9 +74,36 @@ class _MyReferralsPageState extends State<MyReferralsPage> {
           primary: false,
           physics: const NeverScrollableScrollPhysics(),
           itemBuilder: (BuildContext context, int index) {
+            UserItem userItem = referrals[index];
             return Container(
-              color: Colors.red,
-              height: 20,
+              padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+              decoration: BoxDecoration(
+                  border: Border.all(color: Colors.grey.withAlpha(40))),
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: ClipOval(
+                  child: Container(
+                    width: 50,
+                    height: 50,
+                    color: AppResourses.appColors.secondaryColor,
+                    child: Center(
+                      child: Text(userItem.fullName.toString().characters.first,
+                          style: GoogleFonts.roboto(
+                              fontSize: 24,
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold)),
+                    ),
+                  ),
+                ),
+                title: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Text(
+                    userItem.fullName ?? "",
+                    style: GoogleFonts.roboto(
+                        color: AppResourses.appColors.darkColor, fontSize: 16),
+                  ),
+                ),
+              ),
             );
           },
           separatorBuilder: (BuildContext context, int index) {

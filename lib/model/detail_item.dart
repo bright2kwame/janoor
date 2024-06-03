@@ -5,23 +5,9 @@ class DetailItem {
     required this.result,
   });
 
-  static DetailItem fromJson(dynamic map) {
+  static DetailItem fromCustomJson(dynamic map, String key) {
     var detail = DetailItem(
-      result: map['detail'] != null ? map['detail'].toString() : "",
-    );
-    return detail;
-  }
-
-  static DetailItem fromMessageJson(dynamic map) {
-    var detail = DetailItem(
-      result: map['message'] != null ? map['message'].toString() : "",
-    );
-    return detail;
-  }
-
-  static DetailItem fromPaymentJson(dynamic map) {
-    var detail = DetailItem(
-      result: map['payment_link'] != null ? map['payment_link'].toString() : "",
+      result: map[key] != null ? map[key].toString() : "",
     );
     return detail;
   }

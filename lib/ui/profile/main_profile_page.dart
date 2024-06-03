@@ -9,8 +9,10 @@ import 'package:jaanor/persistence/shared_preference_module.dart';
 import 'package:jaanor/ui/common/app_popup_dialog.dart';
 import 'package:jaanor/ui/common/app_views.dart';
 import 'package:jaanor/ui/onboard/splash_page.dart';
+import 'package:jaanor/ui/payment/transactions_page.dart';
 import 'package:jaanor/ui/profile/account_profile_page.dart';
 import 'package:jaanor/ui/profile/all_orders_page.dart';
+import 'package:jaanor/ui/invoice/invoices_page.dart';
 import 'package:jaanor/ui/profile/my_referrals_page.dart';
 import 'package:line_icons/line_icons.dart';
 
@@ -68,8 +70,12 @@ class _MainProfilePageState extends State<MainProfilePage> {
           _profileItem("Deliveries", LineIcons.car, onTap: () {
             _gotoDeliveryPage();
           }),
-          _profileItem("Invoices", LineIcons.fileInvoice, onTap: () {}),
-          _profileItem("Payments", LineIcons.wallet, onTap: () {}),
+          _profileItem("Invoices", LineIcons.fileInvoice, onTap: () {
+            _gotoInvoicesPage();
+          }),
+          _profileItem("Transactions", LineIcons.wallet, onTap: () {
+            _gotoTransactionsPage();
+          }),
           _profileItem("Invites", LineIcons.userFriends, onTap: () {
             _gotoReferralsPage();
           }),
@@ -228,6 +234,14 @@ class _MainProfilePageState extends State<MainProfilePage> {
 
   void _gotoReferralsPage() {
     AppNavigate(context).navigateWidgetPush(const MyReferralsPage());
+  }
+
+  void _gotoInvoicesPage() {
+    AppNavigate(context).navigateWidgetPush(const InvoicesPage());
+  }
+
+  void _gotoTransactionsPage() {
+    AppNavigate(context).navigateWidgetPush(const TransactionsPage());
   }
 
   void _gotoProfilePage() {

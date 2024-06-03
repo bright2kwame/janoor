@@ -242,15 +242,9 @@ class OrderUtil {
           maxLines: 3,
           overflow: TextOverflow.ellipsis,
           TextSpan(
-            text: 'Next Delivery: ',
-            style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+            text: formattedDate,
+            style: GoogleFonts.roboto(fontSize: 15, color: Colors.black),
             children: <TextSpan>[
-              TextSpan(
-                  text: formattedDate,
-                  style: GoogleFonts.roboto(
-                    fontSize: 14,
-                    color: AppResourses.appColors.grayColor,
-                  )),
               TextSpan(
                   text: "\n${orderItem.deliveryAddress}",
                   style: GoogleFonts.roboto(
@@ -274,5 +268,18 @@ class OrderUtil {
     String formattedDate =
         "${DateFormat.yMMMEd().format(parsedDate)} at ${DateFormat.j().format(parsedDate)}";
     return formattedDate;
+  }
+
+  static String parseOrderDate(String rawDate) {
+    DateTime parsedDate = DateTime.parse(rawDate);
+    String formattedDate = DateFormat.yMMMEd().format(parsedDate);
+    return formattedDate;
+  }
+
+  static String parseFullOrderDate(String rawDate) {
+    DateTime parsedDate = DateTime.parse(rawDate);
+    String formattedDate = DateFormat.yMMMEd().format(parsedDate);
+    String formattedTime = DateFormat.jm().format(parsedDate);
+    return "$formattedDate • $formattedTime";
   }
 }

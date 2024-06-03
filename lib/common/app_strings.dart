@@ -33,6 +33,10 @@ class AppStrings {
   String get orderFilterDeliveryAddressUrl =>
       "orders/filter_delivery_addresses/";
   String get orderDeliveryAddressUrl => "orders/update_delivery_address/";
+  String get orderTransactionUrl => "transactions/filter_transactions/";
+  String get orderInvoicesUrl => "orders/filter_invoices/";
+  String get transactionStatusUrl => "transactions/status_check/";
+
   //mark privacy links
   String get termsUrl => "privacy/terms_page/";
   String get privacyUrl => "privacy/terms_page/";

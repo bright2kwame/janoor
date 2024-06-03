@@ -19,7 +19,7 @@ class OrderChargeItem {
   factory OrderChargeItem.fromJson(dynamic map) => OrderChargeItem(
         id: ReponseDataParser.getJsonKey(map, "id").toString(),
         name: ReponseDataParser.getJsonKey(map, "name"),
-        amount: ReponseDataParser.getJsonKey(map, "amount"),
+        amount: ReponseDataParser.getJsonKey(map, "amount").toString(),
         type: ReponseDataParser.getJsonKey(map, "charge_type"),
         currency: ReponseDataParser.getJsonKey(map, "currency"),
       );

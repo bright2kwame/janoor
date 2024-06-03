@@ -50,6 +50,7 @@ dependencies:
   sqflite:
   path:
   firebase_core: ^2.32.0
+  webview_flutter: ^4.8.0
 
 dependency_overrides:
   flutter_svg: ^2.0.10+1
