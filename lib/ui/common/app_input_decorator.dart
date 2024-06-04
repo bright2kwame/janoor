@@ -154,17 +154,20 @@ class AppInputDecorator {
       labelStyle: helperTextStyle,
       helperStyle: helperTextStyle,
       enabledBorder: const OutlineInputBorder(
+          borderRadius: BorderRadius.zero,
           borderSide: BorderSide(
-        color: Colors.grey,
-        width: 0.5,
-      )),
+            color: Colors.grey,
+            width: 0.5,
+          )),
       focusedBorder: const OutlineInputBorder(
+        borderRadius: BorderRadius.zero,
         borderSide: BorderSide(
           color: Colors.grey,
           width: 0.6,
         ),
       ),
       border: const OutlineInputBorder(
+        borderRadius: BorderRadius.zero,
         borderSide: BorderSide(
           color: Colors.grey,
           width: 0.2,

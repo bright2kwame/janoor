@@ -16,7 +16,6 @@ import 'package:jaanor/ui/common/app_popup_dialog.dart';
 import 'package:jaanor/ui/common/app_progress_indicator.dart';
 import 'package:jaanor/ui/common/custom_app_bar.dart';
 import 'package:jaanor/ui/common/debouncer.dart';
-import 'package:line_icons/line_icons.dart';
 import 'package:simple_toast_message/simple_toast.dart';
 
 class MallListPage extends StatefulWidget {
@@ -50,7 +49,7 @@ class _MallListPageState extends State<MallListPage> {
   Future<void> _uiReady(BuildContext buildContext) async {
     _getCategory(AppResourses.appStrings.categoryUrl, "");
     _getBrands(AppResourses.appStrings.brandsUrl, "");
-    _getProducts(AppResourses.appStrings.productsUrl, "", false);
+    _getProducts(AppResourses.appStrings.productsUrl, false);
   }
 
   @override
@@ -108,22 +107,44 @@ class _MallListPageState extends State<MallListPage> {
         children: [
           AppProgressIndicator().inderminateProgress(isLoading,
               color: AppResourses.appColors.secondaryColor),
-          Padding(
-            padding:
-                const EdgeInsets.only(top: 16, bottom: 16, left: 12, right: 12),
-            child: TextFormField(
-              controller: _searchController,
-              keyboardType: TextInputType.text,
-              style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
-              onChanged: (value) {
-                _debouncer.run(() {
-                  _startSearching();
-                });
-              },
-              decoration: AppInputDecorator.searchInputDecoration(
-                  "Search Name", _startSearching,
-                  trailingIcon: Icons.done),
-            ),
+          Row(
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                      top: 12, bottom: 12, left: 12, right: 4),
+                  child: TextFormField(
+                    controller: _searchController,
+                    keyboardType: TextInputType.text,
+                    style:
+                        GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+                    onChanged: (value) {
+                      _debouncer.run(() {
+                        _startSearching();
+                      });
+                    },
+                    decoration: AppInputDecorator.searchInputDecoration(
+                        "Search Name", _startSearching,
+                        trailingIcon: Icons.done),
+                  ),
+                ),
+              ),
+              Container(
+                height: 48,
+                decoration: BoxDecoration(
+                    border: Border.all(
+                        color: AppResourses.appColors.secondaryColor)),
+                margin: const EdgeInsets.only(right: 12),
+                child: IconButton(
+                    padding: EdgeInsets.zero,
+                    onPressed: brands.isNotEmpty ? _displayBrands : null,
+                    icon: Image.asset(
+                      AppResourses.appImages.iconMixer,
+                      width: 24,
+                      color: AppResourses.appColors.secondaryColor,
+                    )),
+              )
+            ],
           ),
           _categoryListView(),
           _itemListView()
@@ -135,7 +156,7 @@ class _MallListPageState extends State<MallListPage> {
   void _startSearching() {
     String text = _searchController.text.trim();
     if (text.isNotEmpty) {
-      _getProducts(AppResourses.appStrings.productsUrl, text, false);
+      _getProducts(AppResourses.appStrings.productsUrl, false);
     }
   }
 
@@ -155,12 +176,12 @@ class _MallListPageState extends State<MallListPage> {
     }).onError((error, stackTrace) {});
   }
 
-  void _getProducts(String url, String text, bool isMore) {
+  void _getProducts(String url, bool isMore) {
     setState(() {
       isLoading = true;
     });
     var authRequest = ApiRequest(url: url, data: {
-      "search_text": text,
+      "search_text": _searchController.text.toString(),
       "brand_id": currentBrand?.id ?? "",
       "category_id": categories[currentCategory].id,
       "shop_id": ""
@@ -197,48 +218,24 @@ class _MallListPageState extends State<MallListPage> {
   }
 
   Widget _categoryListView() {
-    return SizedBox(
-      height: 40,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(
-            child: Container(
-                margin: const EdgeInsets.only(top: 0, left: 12, right: 2),
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  shrinkWrap: true,
-                  primary: false,
-                  physics: const BouncingScrollPhysics(),
-                  itemBuilder: (BuildContext context, int index) {
-                    return _categoryItemView(index);
-                  },
-                  separatorBuilder: (BuildContext context, int index) {
-                    return const SizedBox(
-                      width: 2,
-                    );
-                  },
-                  itemCount: categories.length,
-                )),
-          ),
-          Container(
-            width: 40,
-            decoration: BoxDecoration(
-                border:
-                    Border.all(color: AppResourses.appColors.secondaryColor)),
-            margin: const EdgeInsets.only(right: 12),
-            child: IconButton(
-                onPressed: brands.isNotEmpty ? _displayBrands : null,
-                icon: Icon(
-                  LineIcons.filter,
-                  size: 24,
-                  color: AppResourses.appColors.secondaryColor,
-                )),
-          )
-        ],
-      ),
-    );
+    return Container(
+        height: 40,
+        margin: const EdgeInsets.only(top: 0, left: 12, right: 12),
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          shrinkWrap: true,
+          primary: false,
+          physics: const BouncingScrollPhysics(),
+          itemBuilder: (BuildContext context, int index) {
+            return _categoryItemView(index);
+          },
+          separatorBuilder: (BuildContext context, int index) {
+            return const SizedBox(
+              width: 2,
+            );
+          },
+          itemCount: categories.length,
+        ));
   }
 
   Widget _categoryItemView(int index) {
@@ -255,7 +252,7 @@ class _MallListPageState extends State<MallListPage> {
         setState(() {
           currentCategory = index;
         });
-        _getProducts(AppResourses.appStrings.productsUrl, "", false);
+        _getProducts(AppResourses.appStrings.productsUrl, false);
       },
       child: Text(
         categories[index].name!,
@@ -273,6 +270,7 @@ class _MallListPageState extends State<MallListPage> {
       setState(() {
         currentBrand = item;
       });
+      _getProducts(AppResourses.appStrings.productsUrl, false);
     });
   }
 

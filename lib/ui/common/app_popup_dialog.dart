@@ -430,7 +430,7 @@ class AppPopupDialog {
     Function(String item)? actionTaken,
   }) {
     List<String> frequencies = ["Weekly", "Bi-Weekly", "Monthly"];
-    List<String> frequencyDays = ["7 Days", "14 Days", "28 Days"];
+    List<String> frequencyDays = ["7", "14", "28"];
 
     showModalBottomSheet(
       context: context,
@@ -481,7 +481,7 @@ class AppPopupDialog {
                             color: AppResourses.appColors.darkColor),
                         children: <TextSpan>[
                           TextSpan(
-                              text: frequencyDay,
+                              text: "$frequencyDay Days",
                               style: GoogleFonts.roboto(
                                 fontSize: 15,
                                 color: AppResourses.appColors.secondaryColor,

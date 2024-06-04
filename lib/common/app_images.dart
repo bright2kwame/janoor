@@ -23,4 +23,5 @@ class AppImages {
   String iconCare = "${basePath}icon_care.png";
   String iconGift = "${basePath}icon_gift.png";
   String iconInvoice = "${basePath}ic_invoice.png";
+  String iconMixer = "${basePath}icon_mixer.png";
 }

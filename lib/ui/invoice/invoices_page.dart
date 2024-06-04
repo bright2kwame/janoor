@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:image_collage/image_collage.dart';
 import 'package:jaanor/api/order/order_call.dart';
 import 'package:jaanor/common/app_enums.dart';
 import 'package:jaanor/common/app_resources.dart';
@@ -104,7 +105,7 @@ class _InvoicesPageState extends State<InvoicesPage> {
         _invoiceDetail(invoiceItem);
       },
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
         decoration:
             BoxDecoration(border: Border.all(color: Colors.grey.withAlpha(40))),
         child: Row(
@@ -113,16 +114,23 @@ class _InvoicesPageState extends State<InvoicesPage> {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: Image.network(
-                  invoiceItem.orderItem!.items.first.imageUrl ?? "",
-                  height: 50,
-                  width: 50,
-                  fit: BoxFit.cover,
-                ),
+                child: SizedBox(
+                    height: 50,
+                    width: 50,
+                    child: ImageCollage(
+                      showMoreTextStyle:
+                          GoogleFonts.roboto(color: Colors.white, fontSize: 12),
+                      noImageTextStyle:
+                          GoogleFonts.roboto(color: Colors.black, fontSize: 12),
+                      images: invoiceItem.orderItem!.items
+                          .map((item) => Img(image: item.imageUrl!))
+                          .toList(),
+                      onClick: (clickedImage, images) {},
+                    )),
               ),
               Expanded(
                   child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                 child: Text.rich(
                   TextSpan(
                     text: '${invoiceItem.orderItem!.name}\n',

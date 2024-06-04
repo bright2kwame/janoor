@@ -73,6 +73,7 @@ class _MakePaymentPageState extends State<MakePaymentPage> {
     orderCall.checkPaymentStatus(request).whenComplete(() {}).then((value) {
       if (value.result!.toLowerCase() ==
           PaymentStatus.success.name.toLowerCase()) {
+        _timer?.cancel();
         _showMessage();
       }
     }).onError((error, stackTrace) {});

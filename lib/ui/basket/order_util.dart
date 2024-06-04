@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:image_collage/image_collage.dart';
 import 'package:intl/intl.dart';
 import 'package:jaanor/common/app_enums.dart';
 import 'package:jaanor/common/app_resources.dart';
@@ -220,11 +221,19 @@ class OrderUtil {
         actionTaken(OrderAction.selected);
       },
       contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
-      leading: Image.network(
-        orderItem.items.first.imageUrl ?? "",
-        fit: BoxFit.cover,
-        width: 80,
+      leading: SizedBox(
         height: 80,
+        width: 80,
+        child: ImageCollage(
+          showMoreTextStyle:
+              GoogleFonts.roboto(color: Colors.white, fontSize: 12),
+          noImageTextStyle:
+              GoogleFonts.roboto(color: Colors.black, fontSize: 12),
+          images: orderItem.items
+              .map((item) => Img(image: item.imageUrl!))
+              .toList(),
+          onClick: (clickedImage, images) {},
+        ),
       ),
       title: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),

@@ -51,6 +51,7 @@ dependencies:
   path:
   firebase_core: ^2.32.0
   webview_flutter: ^4.8.0
+  image_collage: ^0.0.4
 
 dependency_overrides:
   flutter_svg: ^2.0.10+1

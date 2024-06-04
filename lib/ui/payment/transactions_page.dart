@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:image_collage/image_collage.dart';
 import 'package:jaanor/api/order/order_call.dart';
-import 'package:jaanor/common/app_enums.dart';
 import 'package:jaanor/common/app_resources.dart';
 import 'package:jaanor/model/api_request.dart';
 import 'package:jaanor/model/transaction_item.dart';
@@ -104,7 +104,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
         _transactionDetail(transactionItem);
       },
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration:
             BoxDecoration(border: Border.all(color: Colors.grey.withAlpha(40))),
         child: Row(
@@ -113,24 +113,23 @@ class _TransactionsPageState extends State<TransactionsPage> {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: Container(
-                  height: 40,
-                  width: 40,
-                  color: transactionItem.status! == PaymentStatus.success.name
-                      ? Colors.green
-                      : Colors.red,
-                  child: Center(
-                    child: Image.asset(
-                      AppResourses.appImages.iconGlocery,
-                      height: 24,
-                      width: 24,
-                    ),
-                  ),
-                ),
+                child: SizedBox(
+                    height: 50,
+                    width: 50,
+                    child: ImageCollage(
+                      showMoreTextStyle:
+                          GoogleFonts.roboto(color: Colors.white, fontSize: 12),
+                      noImageTextStyle:
+                          GoogleFonts.roboto(color: Colors.black, fontSize: 12),
+                      images: transactionItem.invoiceItem!.orderItem!.items
+                          .map((item) => Img(image: item.imageUrl!))
+                          .toList(),
+                      onClick: (clickedImage, images) {},
+                    )),
               ),
               Expanded(
                   child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
                 child: Text.rich(
                   TextSpan(
                     text: "${transactionItem.invoiceItem?.orderItem?.name}\n",

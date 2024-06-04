@@ -194,7 +194,7 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
     AppPopupDialog(buildContext: context).presentOrderFrequencyView(context,
         actionTaken: (String freq) {
       _deliveryFrequencyController.text = freq.split("@")[0];
-      deliveryFrequency = freq.split("1")[0].replaceAll("Days", "");
+      deliveryFrequency = freq.split("@")[1];
     });
   }
 
