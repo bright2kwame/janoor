@@ -73,7 +73,7 @@ class _MallListPageState extends State<MallListPage> {
                   backgroundColor: AppResourses.appColors.secondaryColor),
               child: Text(
                 "Create Basket (${selectedItems.length})",
-                style: GoogleFonts.roboto(
+                style: GoogleFonts.montserrat(
                     color: AppResourses.appColors.whiteColor),
               ),
             ),
@@ -116,8 +116,8 @@ class _MallListPageState extends State<MallListPage> {
                   child: TextFormField(
                     controller: _searchController,
                     keyboardType: TextInputType.text,
-                    style:
-                        GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+                    style: GoogleFonts.montserrat(
+                        fontSize: 16, color: Colors.black),
                     onChanged: (value) {
                       _debouncer.run(() {
                         _startSearching();
@@ -256,7 +256,7 @@ class _MallListPageState extends State<MallListPage> {
       },
       child: Text(
         categories[index].name!,
-        style: GoogleFonts.roboto(
+        style: GoogleFonts.montserrat(
             color: currentCategory == index
                 ? AppResourses.appColors.whiteColor
                 : Colors.black),
@@ -349,7 +349,7 @@ class _MallListPageState extends State<MallListPage> {
                 productItem.name ?? "",
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.roboto(
+                style: GoogleFonts.montserrat(
                     color: AppResourses.appColors.darkColor, fontSize: 18),
               ),
             ),
@@ -369,7 +369,7 @@ class _MallListPageState extends State<MallListPage> {
                 },
                 child: Text(
                   "+",
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                       color: AppResourses.appColors.whiteColor),
                 ),
               ),
@@ -380,18 +380,18 @@ class _MallListPageState extends State<MallListPage> {
                 TextSpan(
                   text:
                       '${productVariantItem.currency} ${productVariantItem.pricePerItem} / ',
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                       fontSize: 15, color: AppResourses.appColors.primaryColor),
                   children: <TextSpan>[
                     TextSpan(
                         text: '${productVariantItem.name}',
-                        style: GoogleFonts.roboto(
+                        style: GoogleFonts.montserrat(
                           fontSize: 15,
                           color: AppResourses.appColors.darkColor,
                         )),
                     TextSpan(
                         text: '\nBrand: ${brandItem.name}',
-                        style: GoogleFonts.roboto(
+                        style: GoogleFonts.montserrat(
                           fontSize: 14,
                           color: AppResourses.appColors.grayColor,
                         )),

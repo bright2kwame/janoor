@@ -63,7 +63,7 @@ class _MainProfilePageState extends State<MainProfilePage> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Text(
               "Settings",
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 20, color: AppResourses.appColors.darkColor),
             ),
           ),
@@ -83,7 +83,7 @@ class _MainProfilePageState extends State<MainProfilePage> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Text(
               "Referrals",
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 20, color: AppResourses.appColors.darkColor),
             ),
           ),
@@ -96,7 +96,7 @@ class _MainProfilePageState extends State<MainProfilePage> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Text(
               "Support",
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 20, color: AppResourses.appColors.darkColor),
             ),
           ),
@@ -113,7 +113,7 @@ class _MainProfilePageState extends State<MainProfilePage> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Text(
               "Legal",
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 20, color: AppResourses.appColors.darkColor),
             ),
           ),
@@ -130,7 +130,7 @@ class _MainProfilePageState extends State<MainProfilePage> {
                 onPressed: _logoutAccount,
                 child: Text(
                   "Log out",
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                       fontSize: 16, color: AppResourses.appColors.primaryColor),
                 )),
           )
@@ -169,13 +169,13 @@ class _MainProfilePageState extends State<MainProfilePage> {
           ),
           title: Text(
             title,
-            style: GoogleFonts.roboto(
+            style: GoogleFonts.montserrat(
                 fontSize: 12,
                 color: AppResourses.appColors.darkColor.withAlpha(100)),
           ),
           subtitle: Text(
             subTitle,
-            style: GoogleFonts.roboto(
+            style: GoogleFonts.montserrat(
                 fontSize: 16, color: AppResourses.appColors.darkColor),
           ),
           trailing: const Icon(
@@ -208,7 +208,7 @@ class _MainProfilePageState extends State<MainProfilePage> {
           ),
           title: Text(
             title,
-            style: GoogleFonts.roboto(
+            style: GoogleFonts.montserrat(
                 fontSize: 16, color: AppResourses.appColors.darkColor),
           ),
           trailing: const Icon(
@@ -229,7 +229,9 @@ class _MainProfilePageState extends State<MainProfilePage> {
   }
 
   void _gotoDeliveryPage() {
-    AppNavigate(context).navigateWidgetPush(const AllOrderPage());
+    AppNavigate(context).navigateWidgetPush(const AllOrderPage(
+      upcomingOrder: false,
+    ));
   }
 
   void _gotoReferralsPage() {
@@ -270,17 +272,17 @@ class _MainProfilePageState extends State<MainProfilePage> {
           child: Center(
             child: Text(
               userItem != null ? userItem!.fullName!.characters.first : "NA",
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 24, color: AppResourses.appColors.whiteColor),
             ),
           ),
         ),
       ),
       title: Text(userItem != null ? userItem!.fullName! : "N/A",
-          style: GoogleFonts.roboto(
+          style: GoogleFonts.montserrat(
               fontSize: 16, color: AppResourses.appColors.darkColor)),
       subtitle: Text("Show Profile",
-          style: GoogleFonts.roboto(
+          style: GoogleFonts.montserrat(
               fontSize: 14, color: AppResourses.appColors.grayColor)),
       trailing: const Icon(
         Icons.arrow_forward_ios,

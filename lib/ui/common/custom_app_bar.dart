@@ -23,7 +23,7 @@ class CustomAppBar {
           )),
       title: title != null
           ? Text(title,
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: AppResourses.appColors.darkColor))
@@ -45,7 +45,7 @@ class CustomAppBar {
           icon: const Icon(Icons.close)),
       title: Text(
         title,
-        style: GoogleFonts.roboto(
+        style: GoogleFonts.montserrat(
             fontSize: 14,
             fontWeight: FontWeight.bold,
             color: AppResourses.appColors.darkColor),
@@ -62,7 +62,7 @@ class CustomAppBar {
     return AppBar(
       title: Text(
         title,
-        style: GoogleFonts.roboto(
+        style: GoogleFonts.montserrat(
             fontSize: 14,
             fontWeight: FontWeight.bold,
             color: AppResourses.appColors.darkColor),
@@ -90,7 +90,7 @@ class CustomAppBar {
       title: title != null
           ? Text(
               title,
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: AppResourses.appColors.darkColor),
@@ -123,7 +123,7 @@ class CustomAppBar {
       title: title != null
           ? Text(
               title,
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: AppResourses.appColors.darkColor),
@@ -158,7 +158,7 @@ class CustomAppBar {
       shadowColor: AppResourses.appColors.darkColor,
       title: Text(
         (title ?? AppResourses.appStrings.appName).toUpperCase(),
-        style: GoogleFonts.roboto(
+        style: GoogleFonts.montserrat(
             fontSize: 18,
             fontWeight: FontWeight.normal,
             color: AppResourses.appColors.primaryColor),

@@ -59,12 +59,12 @@ class _OrderCreatedPageState extends State<OrderCreatedPage> {
                 child: Text.rich(
                   TextSpan(
                     text: "Not ready now? ",
-                    style:
-                        GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+                    style: GoogleFonts.montserrat(
+                        fontSize: 14, color: Colors.black),
                     children: <TextSpan>[
                       TextSpan(
                           text: "Pay Later",
-                          style: GoogleFonts.roboto(
+                          style: GoogleFonts.montserrat(
                             fontSize: 14,
                             color: AppResourses.appColors.primaryColor,
                           )),
@@ -122,7 +122,7 @@ class _OrderCreatedPageState extends State<OrderCreatedPage> {
           padding: const EdgeInsets.all(16),
           child: Text(
             "Order Placed Successfully",
-            style: GoogleFonts.roboto(
+            style: GoogleFonts.montserrat(
                 fontSize: 18,
                 color: AppResourses.appColors.primaryColor,
                 fontWeight: FontWeight.bold),
@@ -134,11 +134,11 @@ class _OrderCreatedPageState extends State<OrderCreatedPage> {
             textAlign: TextAlign.center,
             TextSpan(
               text: 'Your order named',
-              style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+              style: GoogleFonts.montserrat(fontSize: 14, color: Colors.black),
               children: <TextSpan>[
                 TextSpan(
                     text: ' ${widget.payload["basket_name"]} ',
-                    style: GoogleFonts.roboto(
+                    style: GoogleFonts.montserrat(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                       color: AppResourses.appColors.darkColor,
@@ -146,26 +146,26 @@ class _OrderCreatedPageState extends State<OrderCreatedPage> {
                 TextSpan(
                     text:
                         'has been created successfully and scheduled to be processed every',
-                    style: GoogleFonts.roboto(
+                    style: GoogleFonts.montserrat(
                       fontSize: 14,
                       color: AppResourses.appColors.darkColor,
                     )),
                 TextSpan(
                     text:
                         ' ${widget.payload["delivery_frequency_value"]} days ',
-                    style: GoogleFonts.roboto(
+                    style: GoogleFonts.montserrat(
                       fontSize: 14,
                       color: AppResourses.appColors.darkColor,
                     )),
                 TextSpan(
                     text: 'to the address ',
-                    style: GoogleFonts.roboto(
+                    style: GoogleFonts.montserrat(
                       fontSize: 14,
                       color: AppResourses.appColors.darkColor,
                     )),
                 TextSpan(
                     text: '${widget.payload["address"]}.',
-                    style: GoogleFonts.roboto(
+                    style: GoogleFonts.montserrat(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                       color: AppResourses.appColors.darkColor,

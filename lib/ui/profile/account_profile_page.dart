@@ -264,11 +264,11 @@ class _AccountProfilePageState extends State<AccountProfilePage> {
           ),
           title: Text(
             title,
-            style: GoogleFonts.roboto(fontSize: 16, color: Colors.grey),
+            style: GoogleFonts.montserrat(fontSize: 16, color: Colors.grey),
           ),
           subtitle: Text(
             subTitle,
-            style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+            style: GoogleFonts.montserrat(fontSize: 16, color: Colors.black),
           ),
           trailing: trailingIcon != null
               ? Icon(
@@ -295,7 +295,7 @@ class _AccountProfilePageState extends State<AccountProfilePage> {
         ListTile(
           title: Text(
             title,
-            style: GoogleFonts.roboto(fontSize: 16),
+            style: GoogleFonts.montserrat(fontSize: 16),
           ),
         ),
         Padding(
@@ -324,7 +324,7 @@ class _AccountProfilePageState extends State<AccountProfilePage> {
                   userItem != null
                       ? userItem!.fullName.toString().characters.first
                       : "n/a",
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                       fontSize: 24,
                       color: Colors.white,
                       fontWeight: FontWeight.bold)),
@@ -334,7 +334,7 @@ class _AccountProfilePageState extends State<AccountProfilePage> {
         Padding(
           padding: const EdgeInsets.all(8.0),
           child: Text("${userItem!.fullName}",
-              style: GoogleFonts.roboto(fontSize: 16, color: Colors.black)),
+              style: GoogleFonts.montserrat(fontSize: 16, color: Colors.black)),
         ),
       ],
     );

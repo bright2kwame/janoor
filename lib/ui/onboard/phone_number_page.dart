@@ -130,7 +130,7 @@ class _PhoneNumberPageState extends State<PhoneNumberPage> {
                 const EdgeInsets.only(left: 16, right: 16, bottom: 16, top: 32),
             child: Text(
               "Phone Number",
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 16,
                   color: Colors.black,
                   fontWeight: FontWeight.bold),
@@ -144,12 +144,13 @@ class _PhoneNumberPageState extends State<PhoneNumberPage> {
                 TextSpan(
                   text:
                       'Great job on your account setup, just so we can reach you easily please update your phone number. ',
-                  style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+                  style:
+                      GoogleFonts.montserrat(fontSize: 14, color: Colors.black),
                   children: <TextSpan>[
                     TextSpan(
                         text:
                             'We promise to only call you if it is really needed.',
-                        style: GoogleFonts.roboto(
+                        style: GoogleFonts.montserrat(
                           fontSize: 14,
                           color: AppResourses.appColors.grayColor,
                         )),
@@ -163,7 +164,7 @@ class _PhoneNumberPageState extends State<PhoneNumberPage> {
             child: TextFormField(
               controller: _phoneNumberController,
               keyboardType: TextInputType.phone,
-              style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+              style: GoogleFonts.montserrat(fontSize: 16, color: Colors.black),
               decoration: AppInputDecorator.outlinedDecoration("Phone number"),
             ),
           ),

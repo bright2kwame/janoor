@@ -88,7 +88,7 @@ class _MyReferralsPageState extends State<MyReferralsPage> {
                     color: AppResourses.appColors.secondaryColor,
                     child: Center(
                       child: Text(userItem.fullName.toString().characters.first,
-                          style: GoogleFonts.roboto(
+                          style: GoogleFonts.montserrat(
                               fontSize: 24,
                               color: Colors.white,
                               fontWeight: FontWeight.bold)),
@@ -99,7 +99,7 @@ class _MyReferralsPageState extends State<MyReferralsPage> {
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Text(
                     userItem.fullName ?? "",
-                    style: GoogleFonts.roboto(
+                    style: GoogleFonts.montserrat(
                         color: AppResourses.appColors.darkColor, fontSize: 16),
                   ),
                 ),

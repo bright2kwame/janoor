@@ -128,9 +128,9 @@ class _HomeTabPageState extends State<HomeTabPage> {
               unselectedItemColor: AppResourses.appColors.tabIconColor,
               showSelectedLabels: false,
               showUnselectedLabels: false,
-              selectedLabelStyle: GoogleFonts.roboto(
+              selectedLabelStyle: GoogleFonts.montserrat(
                   fontSize: 14, color: AppResourses.appColors.primaryColor),
-              unselectedLabelStyle: GoogleFonts.roboto(
+              unselectedLabelStyle: GoogleFonts.montserrat(
                   fontSize: 14, color: AppResourses.appColors.darkColor),
               items: [
                 BottomNavigationBarItem(

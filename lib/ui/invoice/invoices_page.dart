@@ -118,10 +118,10 @@ class _InvoicesPageState extends State<InvoicesPage> {
                     height: 50,
                     width: 50,
                     child: ImageCollage(
-                      showMoreTextStyle:
-                          GoogleFonts.roboto(color: Colors.white, fontSize: 12),
-                      noImageTextStyle:
-                          GoogleFonts.roboto(color: Colors.black, fontSize: 12),
+                      showMoreTextStyle: GoogleFonts.montserrat(
+                          color: Colors.white, fontSize: 12),
+                      noImageTextStyle: GoogleFonts.montserrat(
+                          color: Colors.black, fontSize: 12),
                       images: invoiceItem.orderItem!.items
                           .map((item) => Img(image: item.imageUrl!))
                           .toList(),
@@ -134,13 +134,13 @@ class _InvoicesPageState extends State<InvoicesPage> {
                 child: Text.rich(
                   TextSpan(
                     text: '${invoiceItem.orderItem!.name}\n',
-                    style:
-                        GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+                    style: GoogleFonts.montserrat(
+                        fontSize: 14, color: Colors.black),
                     children: <TextSpan>[
                       TextSpan(
                           text:
                               'Invoice #${invoiceItem.invoiceNumber} - ${OrderUtil.parseOrderDate(invoiceItem.orderItem!.createdDate!)}',
-                          style: GoogleFonts.roboto(
+                          style: GoogleFonts.montserrat(
                             fontSize: 14,
                             color: AppResourses.appColors.grayColor,
                           )),
@@ -154,12 +154,12 @@ class _InvoicesPageState extends State<InvoicesPage> {
                   TextSpan(
                     text:
                         '${invoiceItem.currency} ${invoiceItem.totalAmount}\n',
-                    style:
-                        GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+                    style: GoogleFonts.montserrat(
+                        fontSize: 14, color: Colors.black),
                     children: <TextSpan>[
                       TextSpan(
                           text: invoiceItem.status,
-                          style: GoogleFonts.roboto(
+                          style: GoogleFonts.montserrat(
                             fontSize: 14,
                             color: invoiceItem.status!.toLowerCase() ==
                                     InvoiceStatus.paid.name

@@ -5,6 +5,7 @@ import 'package:jaanor/common/app_enums.dart';
 import 'package:jaanor/common/app_resources.dart';
 import 'package:jaanor/model/api_request.dart';
 import 'package:jaanor/model/order_history_item.dart';
+import 'package:jaanor/model/order_item.dart';
 import 'package:jaanor/model/user_item.dart';
 import 'package:jaanor/model/user_item_provider.dart';
 import 'package:jaanor/ui/basket/order_util.dart';
@@ -12,7 +13,8 @@ import 'package:jaanor/ui/common/app_progress_indicator.dart';
 import 'package:jaanor/ui/common/custom_app_bar.dart';
 
 class AllOrderPage extends StatefulWidget {
-  const AllOrderPage({Key? key}) : super(key: key);
+  final bool upcomingOrder;
+  const AllOrderPage({Key? key, required this.upcomingOrder}) : super(key: key);
 
   @override
   State<AllOrderPage> createState() => _AllOrderPageState();
@@ -25,6 +27,7 @@ class _AllOrderPageState extends State<AllOrderPage> {
   late UserItem? userItem;
   bool isLoading = false;
   List<OrderHistoryItem> historyItems = [];
+  List<OrderItem> upcomingItems = [];
 
   @override
   void initState() {
@@ -39,7 +42,11 @@ class _AllOrderPageState extends State<AllOrderPage> {
   }
 
   void _uiReady(BuildContext buildContext) {
-    _allOrders(AppResourses.appStrings.orderHistoryUrl, true);
+    if (widget.upcomingOrder) {
+      _getUpcomings(AppResourses.appStrings.ordersUrl);
+    } else {
+      _allOrders(AppResourses.appStrings.orderHistoryUrl, true);
+    }
   }
 
   @override
@@ -49,7 +56,7 @@ class _AllOrderPageState extends State<AllOrderPage> {
         leadingAction: () {
           Navigator.of(context).pop();
         },
-        title: "Previous Orders",
+        title: widget.upcomingOrder ? "Upcoming Deliveries" : "Previous Orders",
       ),
       body: _parentView(),
     );
@@ -76,8 +83,11 @@ class _AllOrderPageState extends State<AllOrderPage> {
           primary: false,
           physics: const NeverScrollableScrollPhysics(),
           itemBuilder: (BuildContext context, int index) {
-            return OrderUtil.orderHistoryItemView(
-                historyItems[index], (OrderAction action) {});
+            return widget.upcomingOrder
+                ? OrderUtil.upcomingOrderItemView(
+                    upcomingItems[index], (OrderAction action) {})
+                : OrderUtil.orderHistoryItemView(
+                    historyItems[index], (OrderAction action) {});
           },
           separatorBuilder: (BuildContext context, int index) {
             return const Divider(
@@ -85,8 +95,25 @@ class _AllOrderPageState extends State<AllOrderPage> {
               color: Colors.transparent,
             );
           },
-          itemCount: historyItems.length,
+          itemCount:
+              widget.upcomingOrder ? upcomingItems.length : historyItems.length,
         ));
+  }
+
+  void _getUpcomings(String url) {
+    setState(() {
+      isLoading = true;
+    });
+    var authRequest = ApiRequest(url: url, data: {"search_text": ""});
+    orderCall.upcomings(authRequest).whenComplete(() {
+      setState(() {
+        isLoading = false;
+      });
+    }).then((value) {
+      setState(() {
+        upcomingItems.addAll(value.list ?? []);
+      });
+    }).onError((error, stackTrace) {});
   }
 
   void _allOrders(String url, bool isMore) {

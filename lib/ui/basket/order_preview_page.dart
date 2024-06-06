@@ -152,7 +152,7 @@ class _OrderPreviewPageState extends State<OrderPreviewPage> {
                 const EdgeInsets.only(left: 16, right: 16, bottom: 0, top: 8),
             child: Text(
               "Selected Items",
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 16,
                   color: Colors.black,
                   fontWeight: FontWeight.bold),
@@ -163,12 +163,13 @@ class _OrderPreviewPageState extends State<OrderPreviewPage> {
             child: Text.rich(
               TextSpan(
                 text: 'Review the order once again.\n',
-                style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+                style:
+                    GoogleFonts.montserrat(fontSize: 14, color: Colors.black),
                 children: <TextSpan>[
                   TextSpan(
                       text:
                           'Your order is very important to us and we want to be sure you haven\'t missed anything.',
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                         fontSize: 14,
                         color: AppResourses.appColors.grayColor,
                       )),
@@ -191,12 +192,12 @@ class _OrderPreviewPageState extends State<OrderPreviewPage> {
         children: [
           Text(
             '${chargeItem.name}\n',
-            style: GoogleFonts.roboto(
+            style: GoogleFonts.montserrat(
                 fontSize: 16, color: AppResourses.appColors.grayColor),
           ),
           Text(
             '${chargeItem.currency} ${chargeItem.amount}\n',
-            style: GoogleFonts.roboto(
+            style: GoogleFonts.montserrat(
                 fontSize: 16, color: AppResourses.appColors.darkColor),
           ),
         ],
@@ -219,12 +220,12 @@ class _OrderPreviewPageState extends State<OrderPreviewPage> {
                 children: [
                   Text(
                     'Sub total\n',
-                    style: GoogleFonts.roboto(
+                    style: GoogleFonts.montserrat(
                         fontSize: 16, color: AppResourses.appColors.grayColor),
                   ),
                   Text(
                     'GHS $subTotal\n',
-                    style: GoogleFonts.roboto(
+                    style: GoogleFonts.montserrat(
                         fontSize: 16, color: AppResourses.appColors.darkColor),
                   ),
                 ],
@@ -241,12 +242,12 @@ class _OrderPreviewPageState extends State<OrderPreviewPage> {
             children: [
               Text(
                 'Total',
-                style: GoogleFonts.roboto(
+                style: GoogleFonts.montserrat(
                     fontSize: 18, color: AppResourses.appColors.grayColor),
               ),
               Text(
                 'GHS $total',
-                style: GoogleFonts.roboto(
+                style: GoogleFonts.montserrat(
                     fontSize: 18, color: AppResourses.appColors.darkColor),
               )
             ],
@@ -335,7 +336,7 @@ class _OrderPreviewPageState extends State<OrderPreviewPage> {
                       item.product.name ?? "",
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                           fontSize: 18,
                           color: AppResourses.appColors.darkColor),
                     ),
@@ -347,7 +348,7 @@ class _OrderPreviewPageState extends State<OrderPreviewPage> {
                     "${item.product.brand.name}",
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.roboto(
+                    style: GoogleFonts.montserrat(
                         fontSize: 16, color: AppResourses.appColors.grayColor),
                   ),
                 ),
@@ -355,7 +356,7 @@ class _OrderPreviewPageState extends State<OrderPreviewPage> {
                   padding: const EdgeInsets.symmetric(vertical: 2),
                   child: Text(
                     "${item.variant.currency} ${item.quantity * double.parse(item.variant.pricePerItem!)}",
-                    style: GoogleFonts.roboto(
+                    style: GoogleFonts.montserrat(
                         fontSize: 16,
                         color: AppResourses.appColors.secondaryColor),
                   ),
@@ -401,7 +402,7 @@ class _OrderPreviewPageState extends State<OrderPreviewPage> {
                                   "${item.quantity} * ${item.variant.name}",
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: GoogleFonts.roboto(
+                                  style: GoogleFonts.montserrat(
                                       fontSize: 16,
                                       color: AppResourses.appColors.darkColor),
                                 ),

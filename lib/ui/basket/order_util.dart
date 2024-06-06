@@ -39,8 +39,8 @@ class OrderUtil {
             },
             child: Text(
               " + Add to Basket",
-              style:
-                  GoogleFonts.roboto(color: AppResourses.appColors.whiteColor),
+              style: GoogleFonts.montserrat(
+                  color: AppResourses.appColors.whiteColor),
             ),
           )
         ],
@@ -77,7 +77,7 @@ class OrderUtil {
                 productItem.name ?? "",
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.roboto(
+                style: GoogleFonts.montserrat(
                     color: AppResourses.appColors.darkColor, fontSize: 18),
               ),
             ),
@@ -97,7 +97,7 @@ class OrderUtil {
                 },
                 child: Text(
                   "+",
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                       color: AppResourses.appColors.whiteColor),
                 ),
               ),
@@ -108,18 +108,18 @@ class OrderUtil {
                 TextSpan(
                   text:
                       '${productVariantItem.currency} ${productVariantItem.pricePerItem} / ',
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                       fontSize: 15, color: AppResourses.appColors.primaryColor),
                   children: <TextSpan>[
                     TextSpan(
                         text: '${productVariantItem.name}',
-                        style: GoogleFonts.roboto(
+                        style: GoogleFonts.montserrat(
                           fontSize: 15,
                           color: AppResourses.appColors.darkColor,
                         )),
                     TextSpan(
                         text: '\nBrand: ${brandItem.name}',
-                        style: GoogleFonts.roboto(
+                        style: GoogleFonts.montserrat(
                           fontSize: 14,
                           color: AppResourses.appColors.grayColor,
                         )),
@@ -164,12 +164,12 @@ class OrderUtil {
           child: Text.rich(
             TextSpan(
               text: '${orderItem.order.currency} ',
-              style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+              style: GoogleFonts.montserrat(fontSize: 14, color: Colors.black),
               children: <TextSpan>[
                 TextSpan(
                   text:
                       orderItem.order.orderTotalAmount.toString().split(".")[0],
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                     fontSize: 14,
                     color: AppResourses.appColors.grayColor,
                   ),
@@ -177,7 +177,7 @@ class OrderUtil {
                 TextSpan(
                   text:
                       '.${orderItem.order.orderTotalAmount.toString().split(".")[1]}',
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                     fontSize: 12,
                     color: AppResourses.appColors.grayColor,
                   ),
@@ -191,11 +191,11 @@ class OrderUtil {
           child: Text.rich(
             TextSpan(
               text: 'Date: ',
-              style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+              style: GoogleFonts.montserrat(fontSize: 14, color: Colors.black),
               children: <TextSpan>[
                 TextSpan(
                     text: formattedDate,
-                    style: GoogleFonts.roboto(
+                    style: GoogleFonts.montserrat(
                       fontSize: 14,
                       color: AppResourses.appColors.grayColor,
                     )),
@@ -226,9 +226,9 @@ class OrderUtil {
         width: 80,
         child: ImageCollage(
           showMoreTextStyle:
-              GoogleFonts.roboto(color: Colors.white, fontSize: 12),
+              GoogleFonts.montserrat(color: Colors.white, fontSize: 12),
           noImageTextStyle:
-              GoogleFonts.roboto(color: Colors.black, fontSize: 12),
+              GoogleFonts.montserrat(color: Colors.black, fontSize: 12),
           images: orderItem.items
               .map((item) => Img(image: item.imageUrl!))
               .toList(),
@@ -239,7 +239,7 @@ class OrderUtil {
         padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
         child: Text(
           orderItem.name ?? "",
-          style: GoogleFonts.roboto(
+          style: GoogleFonts.montserrat(
               fontSize: 16,
               color: AppResourses.appColors.darkColor,
               fontWeight: FontWeight.bold),
@@ -252,11 +252,11 @@ class OrderUtil {
           overflow: TextOverflow.ellipsis,
           TextSpan(
             text: formattedDate,
-            style: GoogleFonts.roboto(fontSize: 15, color: Colors.black),
+            style: GoogleFonts.montserrat(fontSize: 15, color: Colors.black),
             children: <TextSpan>[
               TextSpan(
                   text: "\n${orderItem.deliveryAddress}",
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                     fontSize: 14,
                     color: AppResourses.appColors.grayColor,
                   )),

@@ -117,10 +117,10 @@ class _TransactionsPageState extends State<TransactionsPage> {
                     height: 50,
                     width: 50,
                     child: ImageCollage(
-                      showMoreTextStyle:
-                          GoogleFonts.roboto(color: Colors.white, fontSize: 12),
-                      noImageTextStyle:
-                          GoogleFonts.roboto(color: Colors.black, fontSize: 12),
+                      showMoreTextStyle: GoogleFonts.montserrat(
+                          color: Colors.white, fontSize: 12),
+                      noImageTextStyle: GoogleFonts.montserrat(
+                          color: Colors.black, fontSize: 12),
                       images: transactionItem.invoiceItem!.orderItem!.items
                           .map((item) => Img(image: item.imageUrl!))
                           .toList(),
@@ -133,13 +133,13 @@ class _TransactionsPageState extends State<TransactionsPage> {
                 child: Text.rich(
                   TextSpan(
                     text: "${transactionItem.invoiceItem?.orderItem?.name}\n",
-                    style:
-                        GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+                    style: GoogleFonts.montserrat(
+                        fontSize: 14, color: Colors.black),
                     children: <TextSpan>[
                       TextSpan(
                           text:
                               "INV#.${transactionItem.invoiceItem?.invoiceNumber}",
-                          style: GoogleFonts.roboto(
+                          style: GoogleFonts.montserrat(
                             fontSize: 12,
                             color: AppResourses.appColors.grayColor,
                           )),
@@ -154,13 +154,13 @@ class _TransactionsPageState extends State<TransactionsPage> {
                   TextSpan(
                     text:
                         "${transactionItem.currency} ${transactionItem.debitAmount}\n",
-                    style:
-                        GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+                    style: GoogleFonts.montserrat(
+                        fontSize: 14, color: Colors.black),
                     children: <TextSpan>[
                       TextSpan(
                           text: OrderUtil.parseFullOrderDate(
                               transactionItem.date ?? ""),
-                          style: GoogleFonts.roboto(
+                          style: GoogleFonts.montserrat(
                             fontSize: 12,
                             color: AppResourses.appColors.grayColor,
                           )),

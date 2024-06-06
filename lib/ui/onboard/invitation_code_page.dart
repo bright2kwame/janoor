@@ -62,11 +62,11 @@ class _InvitationCodePageState extends State<InvitationCodePage> {
               child: Text.rich(
                 TextSpan(
                   text: 'Don\'t have invitation code? ',
-                  style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+                  style: GoogleFonts.montserrat(fontSize: 14, color: Colors.black),
                   children: <TextSpan>[
                     TextSpan(
                         text: 'Skip Now',
-                        style: GoogleFonts.roboto(
+                        style: GoogleFonts.montserrat(
                           fontSize: 14,
                           color: AppResourses.appColors.primaryColor,
                         )),
@@ -130,7 +130,7 @@ class _InvitationCodePageState extends State<InvitationCodePage> {
                 const EdgeInsets.only(left: 16, right: 16, bottom: 16, top: 32),
             child: Text(
               "Invitation Code",
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 16,
                   color: Colors.black,
                   fontWeight: FontWeight.bold),
@@ -144,12 +144,13 @@ class _InvitationCodePageState extends State<InvitationCodePage> {
                 TextSpan(
                   text:
                       'A lot of people found value in using Jaanor and have invited others as well. ',
-                  style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+                  style:
+                      GoogleFonts.montserrat(fontSize: 14, color: Colors.black),
                   children: <TextSpan>[
                     TextSpan(
                         text:
                             'If you have been invited here by someone, enter the invitation code that they shared with you.',
-                        style: GoogleFonts.roboto(
+                        style: GoogleFonts.montserrat(
                           fontSize: 14,
                           color: AppResourses.appColors.grayColor,
                         )),
@@ -163,7 +164,7 @@ class _InvitationCodePageState extends State<InvitationCodePage> {
             child: TextFormField(
               controller: _inviteCodeController,
               keyboardType: TextInputType.text,
-              style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+              style: GoogleFonts.montserrat(fontSize: 16, color: Colors.black),
               decoration:
                   AppInputDecorator.outlinedDecoration("Invitation Code"),
             ),

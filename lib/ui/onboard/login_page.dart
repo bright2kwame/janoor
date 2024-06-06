@@ -128,11 +128,12 @@ class _LoginPageState extends State<LoginPage> {
               child: Text.rich(
                 TextSpan(
                   text: 'Unable to Sign In? ',
-                  style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+                  style:
+                      GoogleFonts.montserrat(fontSize: 14, color: Colors.black),
                   children: <TextSpan>[
                     TextSpan(
                         text: 'Reset Password',
-                        style: GoogleFonts.roboto(
+                        style: GoogleFonts.montserrat(
                             fontSize: 14,
                             color: AppResourses.appColors.primaryColor,
                             decoration: TextDecoration.underline)),
@@ -172,7 +173,7 @@ class _LoginPageState extends State<LoginPage> {
             padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
             child: Text(
               "Welcome Back",
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 16,
                   color: Colors.black,
                   fontWeight: FontWeight.bold),
@@ -183,7 +184,7 @@ class _LoginPageState extends State<LoginPage> {
             child: Text(
               "Access your Jaanor account with email address and password",
               textAlign: TextAlign.center,
-              style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+              style: GoogleFonts.montserrat(fontSize: 14, color: Colors.black),
             ),
           ),
           Padding(
@@ -191,7 +192,7 @@ class _LoginPageState extends State<LoginPage> {
             child: TextFormField(
               controller: _emailAddressController,
               keyboardType: TextInputType.emailAddress,
-              style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+              style: GoogleFonts.montserrat(fontSize: 16, color: Colors.black),
               decoration: AppInputDecorator.outlinedDecoration("Email Address"),
             ),
           ),
@@ -201,7 +202,7 @@ class _LoginPageState extends State<LoginPage> {
               controller: _passwordController,
               keyboardType: TextInputType.text,
               obscureText: !showPassword,
-              style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+              style: GoogleFonts.montserrat(fontSize: 16, color: Colors.black),
               decoration:
                   AppInputDecorator.passwordInputDecoration("Password", () {
                 setState(() {

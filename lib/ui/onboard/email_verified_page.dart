@@ -63,7 +63,7 @@ class _EmailVerifiedPageState extends State<EmailVerifiedPage> {
           padding: const EdgeInsets.all(16),
           child: Text(
             "Email Verified",
-            style: GoogleFonts.roboto(
+            style: GoogleFonts.montserrat(
                 fontSize: 18,
                 color: AppResourses.appColors.primaryColor,
                 fontWeight: FontWeight.bold),
@@ -74,7 +74,7 @@ class _EmailVerifiedPageState extends State<EmailVerifiedPage> {
           child: Text(
             "Your email has been verified.\nProceed to complete setup and enjoy the new shopping experience",
             textAlign: TextAlign.center,
-            style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+            style: GoogleFonts.montserrat(fontSize: 14, color: Colors.black),
           ),
         ),
       ],

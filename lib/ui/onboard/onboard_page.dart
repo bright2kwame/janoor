@@ -90,7 +90,7 @@ class _OnboardPageState extends State<OnboardPage> {
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.roboto(
+                style: GoogleFonts.montserrat(
                     fontSize: 18,
                     color: Colors.black,
                     fontWeight: FontWeight.bold),
@@ -100,7 +100,7 @@ class _OnboardPageState extends State<OnboardPage> {
                 contents[_currentPage].message,
                 maxLines: 4,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+                style: GoogleFonts.montserrat(fontSize: 16, color: Colors.black),
                 textAlign: TextAlign.center,
               ),
               Padding(
@@ -135,11 +135,11 @@ class _OnboardPageState extends State<OnboardPage> {
                     TextSpan(
                       text: 'Already have account? ',
                       style:
-                          GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+                          GoogleFonts.montserrat(fontSize: 14, color: Colors.black),
                       children: <TextSpan>[
                         TextSpan(
                             text: 'Sign In',
-                            style: GoogleFonts.roboto(
+                            style: GoogleFonts.montserrat(
                                 fontSize: 14,
                                 color: AppResourses.appColors.primaryColor,
                                 decoration: TextDecoration.underline)),

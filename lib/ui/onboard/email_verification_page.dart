@@ -73,14 +73,14 @@ class _EmailVerificationPageState extends State<EmailVerificationPage> {
                 textAlign: TextAlign.center,
                 TextSpan(
                   text: 'Didn’t get this code? ',
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                       fontSize: 16,
                       color: Colors.black,
                       fontWeight: FontWeight.normal),
                   children: <TextSpan>[
                     TextSpan(
                         text: 'Resend code',
-                        style: GoogleFonts.roboto(
+                        style: GoogleFonts.montserrat(
                             fontSize: 16,
                             color: AppResourses.appColors.primaryColor,
                             fontWeight: FontWeight.normal)),
@@ -114,7 +114,7 @@ class _EmailVerificationPageState extends State<EmailVerificationPage> {
             padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
             child: Text(
               "Verify Account",
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 18,
                   color: Colors.black,
                   fontWeight: FontWeight.bold),
@@ -126,14 +126,14 @@ class _EmailVerificationPageState extends State<EmailVerificationPage> {
                 textAlign: TextAlign.center,
                 TextSpan(
                   text: 'Add verification code sent to your email address: ',
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                       fontSize: 14,
                       color: Colors.black,
                       fontWeight: FontWeight.normal),
                   children: <TextSpan>[
                     TextSpan(
                         text: widget.emailAddress,
-                        style: GoogleFonts.roboto(
+                        style: GoogleFonts.montserrat(
                             fontSize: 14,
                             color: AppResourses.appColors.darkColor,
                             fontWeight: FontWeight.bold)),

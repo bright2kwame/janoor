@@ -220,7 +220,7 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
                 const EdgeInsets.only(left: 16, right: 16, bottom: 0, top: 32),
             child: Text(
               "Wait a minute",
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 16,
                   color: Colors.black,
                   fontWeight: FontWeight.bold),
@@ -232,12 +232,13 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
               TextSpan(
                 text:
                     'Help us identify this order by providing us some details. ',
-                style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+                style:
+                    GoogleFonts.montserrat(fontSize: 14, color: Colors.black),
                 children: <TextSpan>[
                   TextSpan(
                       text:
                           'The name should be something you can easily identify.',
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                         fontSize: 14,
                         color: AppResourses.appColors.grayColor,
                       )),
@@ -250,7 +251,7 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
                 const EdgeInsets.only(left: 16, right: 16, bottom: 4, top: 8),
             child: Text(
               "How do you want us to call this order?",
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 16,
                   color: Colors.black,
                   fontWeight: FontWeight.normal),
@@ -261,7 +262,7 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
             child: TextFormField(
               controller: _basketNameController,
               keyboardType: TextInputType.text,
-              style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+              style: GoogleFonts.montserrat(fontSize: 16, color: Colors.black),
               decoration: AppInputDecorator.outlinedDecoration("Order Name"),
             ),
           ),
@@ -270,7 +271,7 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
                 const EdgeInsets.only(left: 16, right: 16, bottom: 4, top: 32),
             child: Text(
               "What date in the month should we start delivering the items?",
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 16,
                   color: Colors.black,
                   fontWeight: FontWeight.normal),
@@ -282,7 +283,7 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
               controller: _deliveryDateController,
               readOnly: true,
               keyboardType: TextInputType.text,
-              style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+              style: GoogleFonts.montserrat(fontSize: 16, color: Colors.black),
               decoration:
                   AppInputDecorator.pickerInputDecoration("Delivery Date", () {
                 _startDatePicker();
@@ -294,7 +295,7 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
                 const EdgeInsets.only(left: 16, right: 16, bottom: 4, top: 32),
             child: Text(
               "How often should we deliver the items?",
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 16,
                   color: Colors.black,
                   fontWeight: FontWeight.normal),
@@ -309,7 +310,8 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
                 readOnly: true,
                 enabled: false,
                 keyboardType: TextInputType.text,
-                style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+                style:
+                    GoogleFonts.montserrat(fontSize: 16, color: Colors.black),
                 decoration: AppInputDecorator.pickerInputDecoration(
                     "Delivery Frequency", () {
                   _startFrequencyPicker();
@@ -322,7 +324,7 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
                 const EdgeInsets.only(left: 16, right: 16, bottom: 4, top: 32),
             child: Text(
               "Tell us the delivery location. Be precise as you can. We don't want to miss you",
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 16,
                   color: Colors.black,
                   fontWeight: FontWeight.normal),
@@ -337,7 +339,8 @@ class _SetupBasketPageState extends State<SetupBasketPage> {
                 readOnly: true,
                 enabled: false,
                 keyboardType: TextInputType.text,
-                style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+                style:
+                    GoogleFonts.montserrat(fontSize: 16, color: Colors.black),
                 decoration: AppInputDecorator.pickerInputDecoration(
                     "Delivery Address", () {
                   _startAddressPicker();

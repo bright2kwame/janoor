@@ -62,7 +62,7 @@ class _PasswordResetDonePageState extends State<PasswordResetDonePage>
           padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
           child: Text(
             "All Set Here!",
-            style: GoogleFonts.roboto(
+            style: GoogleFonts.montserrat(
                 fontSize: 18, color: AppResourses.appColors.darkColor),
           ),
         ),
@@ -71,7 +71,7 @@ class _PasswordResetDonePageState extends State<PasswordResetDonePage>
           child: Text(
             "You’ve successfully reset your account\nPassword and are good to go!\n\nYou can proceed to login now",
             textAlign: TextAlign.center,
-            style: GoogleFonts.roboto(
+            style: GoogleFonts.montserrat(
                 fontSize: 14, color: AppResourses.appColors.darkColor),
           ),
         ),

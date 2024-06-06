@@ -105,7 +105,7 @@ class _ProfileDetailsPageState extends State<ProfileDetailsPage> {
             padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
             child: Text(
               "Get Started",
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 16,
                   color: Colors.black,
                   fontWeight: FontWeight.bold),
@@ -115,7 +115,7 @@ class _ProfileDetailsPageState extends State<ProfileDetailsPage> {
             padding: const EdgeInsets.only(left: 16, right: 16, bottom: 32),
             child: Text(
               "Join Jaanor with your name and email address. Remember you will need your password again.",
-              style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+              style: GoogleFonts.montserrat(fontSize: 14, color: Colors.black),
             ),
           ),
           Padding(
@@ -123,7 +123,7 @@ class _ProfileDetailsPageState extends State<ProfileDetailsPage> {
             child: TextFormField(
               controller: _fullNameController,
               keyboardType: TextInputType.text,
-              style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+              style: GoogleFonts.montserrat(fontSize: 16, color: Colors.black),
               decoration: AppInputDecorator.outlinedDecoration("Full Name"),
             ),
           ),
@@ -132,7 +132,7 @@ class _ProfileDetailsPageState extends State<ProfileDetailsPage> {
             child: TextFormField(
               controller: _emailAddressController,
               keyboardType: TextInputType.emailAddress,
-              style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+              style: GoogleFonts.montserrat(fontSize: 16, color: Colors.black),
               decoration: AppInputDecorator.outlinedDecoration("Email Address"),
             ),
           ),
@@ -142,7 +142,7 @@ class _ProfileDetailsPageState extends State<ProfileDetailsPage> {
               controller: _passwordController,
               keyboardType: TextInputType.text,
               obscureText: showPassword,
-              style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+              style: GoogleFonts.montserrat(fontSize: 16, color: Colors.black),
               decoration:
                   AppInputDecorator.passwordInputDecoration("Password", () {
                 setState(() {
@@ -157,7 +157,7 @@ class _ProfileDetailsPageState extends State<ProfileDetailsPage> {
               controller: _passwordAgainController,
               keyboardType: TextInputType.text,
               obscureText: showPassword,
-              style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+              style: GoogleFonts.montserrat(fontSize: 16, color: Colors.black),
               decoration: AppInputDecorator.passwordInputDecoration(
                   "Password Again", () {
                 setState(() {

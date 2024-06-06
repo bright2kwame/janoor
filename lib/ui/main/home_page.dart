@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:jaanor/api/order/order_call.dart';
@@ -16,6 +17,7 @@ import 'package:jaanor/ui/common/app_popup_dialog.dart';
 import 'package:jaanor/ui/common/app_progress_indicator.dart';
 import 'package:jaanor/ui/common/location_picker_page.dart';
 import 'package:jaanor/ui/payment/make_payment_page.dart';
+import 'package:jaanor/ui/profile/all_orders_page.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:location_picker_flutter_map/location_picker_flutter_map.dart';
 import 'package:simple_toast_message/simple_toast.dart';
@@ -37,6 +39,7 @@ class _HomePageState extends State<HomePage> {
   bool isLoading = false;
   var orderCall = GetIt.instance.get<OrderCall>();
   var productCall = GetIt.instance.get<ProductCall>();
+  int maxNoOfItems = 3;
 
   @override
   void initState() {
@@ -127,12 +130,59 @@ class _HomePageState extends State<HomePage> {
           _welcomeView(),
           _basketTitleView(),
           _basketsView(),
+          upcomingItems.length > maxNoOfItems
+              ? _viewAllOrders()
+              : Container(
+                  height: 0.5,
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  color: Colors.grey.withAlpha(100),
+                ),
           userItem != null ? _inviteFriendsView() : Container(),
           _popularTitleView(),
           _popularItemsListView(),
         ],
       ),
     );
+  }
+
+  Widget _viewAllOrders() {
+    return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+        child: Row(
+          children: [
+            Expanded(
+              child: Container(
+                height: 0.5,
+                margin: const EdgeInsets.only(left: 8),
+                color: Colors.grey.withAlpha(100),
+              ),
+            ),
+            GestureDetector(
+              onTap: _proceedToAllOrders,
+              child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Text(
+                    "View All",
+                    style: GoogleFonts.montserrat(
+                        color: AppResourses.appColors.primaryColor),
+                  )),
+            ),
+            Expanded(
+              child: Container(
+                height: 0.5,
+                margin: const EdgeInsets.only(right: 8),
+                color: Colors.grey.withAlpha(100),
+              ),
+            ),
+          ],
+        ));
+  }
+
+  void _proceedToAllOrders() {
+    AppNavigate(context).navigateWidgetPush(const AllOrderPage(
+      upcomingOrder: true,
+    ));
   }
 
   Widget _welcomeView() {
@@ -154,8 +204,8 @@ class _HomePageState extends State<HomePage> {
                       const EdgeInsets.symmetric(vertical: 2, horizontal: 16),
                   child: Text(
                     "Good ${_greetUser()},",
-                    style:
-                        GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+                    style: GoogleFonts.montserrat(
+                        fontSize: 16, color: Colors.black),
                   ),
                 ),
                 Padding(
@@ -163,7 +213,7 @@ class _HomePageState extends State<HomePage> {
                       const EdgeInsets.symmetric(vertical: 2, horizontal: 16),
                   child: Text(
                     userItem != null ? userItem!.fullName.toString() : "n/a",
-                    style: GoogleFonts.roboto(
+                    style: GoogleFonts.montserrat(
                       fontWeight: FontWeight.bold,
                       color: Colors.black,
                       fontSize: 16,
@@ -182,7 +232,7 @@ class _HomePageState extends State<HomePage> {
                       userItem != null
                           ? userItem!.fullName.toString().characters.first
                           : "n/a",
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                           fontSize: 24,
                           color: Colors.white,
                           fontWeight: FontWeight.bold)),
@@ -203,7 +253,7 @@ class _HomePageState extends State<HomePage> {
         children: [
           Text(
             "Upcoming Deliveries",
-            style: GoogleFonts.roboto(
+            style: GoogleFonts.montserrat(
                 fontSize: 16,
                 color: AppResourses.appColors.darkColor,
                 fontWeight: FontWeight.normal),
@@ -219,7 +269,7 @@ class _HomePageState extends State<HomePage> {
               },
               child: Text(
                 "+ Add New",
-                style: GoogleFonts.roboto(
+                style: GoogleFonts.montserrat(
                     fontSize: 14,
                     color: AppResourses.appColors.secondaryColor,
                     fontWeight: FontWeight.bold),
@@ -251,7 +301,9 @@ class _HomePageState extends State<HomePage> {
               color: Colors.transparent,
             );
           },
-          itemCount: upcomingItems.length,
+          itemCount: upcomingItems.length > maxNoOfItems
+              ? maxNoOfItems
+              : upcomingItems.length,
         ));
   }
 
@@ -292,8 +344,6 @@ class _HomePageState extends State<HomePage> {
       "address": data.address,
       "latitude": data.latLong.latitude,
       "longitude": data.latLong.longitude,
-      "contact_number": "",
-      "gps_address": "",
       "order_id": upcomingItems[pos].id,
       "is_primary": false
     });
@@ -326,11 +376,6 @@ class _HomePageState extends State<HomePage> {
       margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
       child: Column(
         children: [
-          Container(
-            height: 0.5,
-            margin: const EdgeInsets.only(left: 8),
-            color: Colors.grey.withAlpha(100),
-          ),
           ListTile(
             onTap: () {
               String message =
@@ -355,7 +400,7 @@ class _HomePageState extends State<HomePage> {
               padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
               child: Text(
                 "Referral Code: ${userItem?.inviteCode}",
-                style: GoogleFonts.roboto(
+                style: GoogleFonts.montserrat(
                     fontSize: 16,
                     color: AppResourses.appColors.darkColor,
                     fontWeight: FontWeight.bold),
@@ -366,11 +411,12 @@ class _HomePageState extends State<HomePage> {
               child: Text.rich(
                 TextSpan(
                   text: 'Get a free delivery when you invite someone\n',
-                  style: GoogleFonts.roboto(fontSize: 14, color: Colors.black),
+                  style:
+                      GoogleFonts.montserrat(fontSize: 14, color: Colors.black),
                   children: <TextSpan>[
                     TextSpan(
                         text: 'Tap to invite others',
-                        style: GoogleFonts.roboto(
+                        style: GoogleFonts.montserrat(
                           fontSize: 14,
                           color: AppResourses.appColors.grayColor,
                         )),
@@ -433,7 +479,7 @@ class _HomePageState extends State<HomePage> {
         children: [
           Text(
             "Popular Purchases",
-            style: GoogleFonts.roboto(
+            style: GoogleFonts.montserrat(
                 fontSize: 16,
                 color: AppResourses.appColors.darkColor,
                 fontWeight: FontWeight.normal),
@@ -449,7 +495,7 @@ class _HomePageState extends State<HomePage> {
               },
               child: Text(
                 "View All",
-                style: GoogleFonts.roboto(
+                style: GoogleFonts.montserrat(
                     fontSize: 14,
                     color: AppResourses.appColors.secondaryColor,
                     fontWeight: FontWeight.bold),
