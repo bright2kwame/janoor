@@ -24,7 +24,6 @@ class _VerificationPinViewState extends State<VerificationPinView> {
 
     String fullCode = codeOne + codeTwo + codeThree + codeFour;
     widget.textChange(fullCode);
-    print("FULL CODE: " + fullCode);
   }
 
   @override

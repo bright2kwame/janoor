@@ -25,7 +25,7 @@ class AppFullScreenProgressView extends StatelessWidget {
         Text(
           message,
           textAlign: TextAlign.center,
-          style: GoogleFonts.roboto(
+          style: GoogleFonts.montserrat(
               fontSize: 16, color: AppResourses.appColors.darkColor),
         ),
       ],

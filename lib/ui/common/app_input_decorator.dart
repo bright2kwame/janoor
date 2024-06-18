@@ -3,13 +3,13 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:line_icons/line_icons.dart';
 
 class AppInputDecorator {
-  static TextStyle textStyle = GoogleFonts.roboto(
+  static TextStyle textStyle = GoogleFonts.montserrat(
       color: Colors.grey, fontWeight: FontWeight.normal, fontSize: 16);
 
-  static TextStyle helperTextStyle = GoogleFonts.roboto(
+  static TextStyle helperTextStyle = GoogleFonts.montserrat(
       color: Colors.grey, fontWeight: FontWeight.normal, fontSize: 16);
 
-  static TextStyle darkHelperTextStyle = GoogleFonts.roboto(
+  static TextStyle darkHelperTextStyle = GoogleFonts.montserrat(
       color: Colors.black, fontWeight: FontWeight.normal, fontSize: 16);
 
   static EdgeInsets contentPadding = const EdgeInsets.all(12.0);

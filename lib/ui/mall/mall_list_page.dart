@@ -65,16 +65,20 @@ class _MallListPageState extends State<MallListPage> {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       floatingActionButton: selectedItems.isEmpty
           ? Container()
-          : ElevatedButton(
-              onPressed: _previewOrder,
-              style: ElevatedButton.styleFrom(
-                  shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.all(Radius.zero)),
-                  backgroundColor: AppResourses.appColors.secondaryColor),
-              child: Text(
-                "Create Basket (${selectedItems.length})",
-                style: GoogleFonts.montserrat(
-                    color: AppResourses.appColors.whiteColor),
+          : Container(
+              margin: const EdgeInsets.symmetric(horizontal: 12),
+              child: ElevatedButton(
+                onPressed: _previewOrder,
+                style: ElevatedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(44),
+                    shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.all(Radius.zero)),
+                    backgroundColor: AppResourses.appColors.secondaryColor),
+                child: Text(
+                  "Create Basket (${selectedItems.length})",
+                  style: GoogleFonts.montserrat(
+                      color: AppResourses.appColors.whiteColor),
+                ),
               ),
             ),
       body: _mainView(),

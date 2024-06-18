@@ -63,7 +63,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
             ),
             backgroundColor: AppResourses.appColors.primaryColor),
         selectedLocationButtonTextstyle:
-            GoogleFonts.roboto(fontSize: 18, color: Colors.white),
+            GoogleFonts.montserrat(fontSize: 18, color: Colors.white),
         selectLocationButtonText: 'Select Location',
         selectLocationButtonLeadingIcon: const Icon(
           Icons.check,

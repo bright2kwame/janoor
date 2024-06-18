@@ -136,7 +136,7 @@ class OrderUtil {
   //view for the the history item
   static Widget orderHistoryItemView(
       OrderHistoryItem orderItem, Function(OrderAction action) actionTaken) {
-    String formattedDate = _parseOrderDate(orderItem.order.deliveryDate ?? "");
+    String formattedDate = parseAtOrderDate(orderItem.order.deliveryDate ?? "");
 
     return Container(
       decoration:
@@ -215,7 +215,7 @@ class OrderUtil {
   //upcoming items
   static Widget upcomingOrderItemView(
       OrderItem orderItem, Function(OrderAction action) actionTaken) {
-    String formattedDate = _parseOrderDate(orderItem.deliveryDate ?? "");
+    String formattedDate = parseAtOrderDate(orderItem.deliveryDate ?? "");
     return ListTile(
       onTap: () {
         actionTaken(OrderAction.selected);
@@ -272,7 +272,7 @@ class OrderUtil {
     );
   }
 
-  static String _parseOrderDate(String rawDate) {
+  static String parseAtOrderDate(String rawDate) {
     DateTime parsedDate = DateTime.parse(rawDate);
     String formattedDate =
         "${DateFormat.yMMMEd().format(parsedDate)} at ${DateFormat.j().format(parsedDate)}";

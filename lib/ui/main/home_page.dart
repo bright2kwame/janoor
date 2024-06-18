@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:jaanor/api/order/order_call.dart';
@@ -13,6 +12,7 @@ import 'package:jaanor/model/product_item.dart';
 import 'package:jaanor/model/user_item.dart';
 import 'package:jaanor/model/user_item_provider.dart';
 import 'package:jaanor/ui/basket/order_util.dart';
+import 'package:jaanor/ui/basket/track_order_page.dart';
 import 'package:jaanor/ui/common/app_popup_dialog.dart';
 import 'package:jaanor/ui/common/app_progress_indicator.dart';
 import 'package:jaanor/ui/common/location_picker_page.dart';
@@ -331,6 +331,10 @@ class _HomePageState extends State<HomePage> {
             url: orderItem.paymentLink!,
           ));
         }
+      } else if (item == OrderAction.track) {
+        AppNavigate(context).navigateWidgetPush(TrackOrderPage(
+          orderItem: orderItem,
+        ));
       }
     });
   }

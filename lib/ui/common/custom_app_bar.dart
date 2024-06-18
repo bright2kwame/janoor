@@ -142,8 +142,8 @@ class CustomAppBar {
       Color? textColor = Colors.black,
       String? title = "JANOR"}) {
     return AppBar(
-      scrolledUnderElevation: 0.0,
-      elevation: 0.0,
+      scrolledUnderElevation: 1.0,
+      elevation: 0.5,
       leadingWidth: 50,
       leading: Padding(
         padding: const EdgeInsets.only(left: 16),

@@ -43,14 +43,15 @@ class AppPopupDialog {
             title: Text(
               title,
               textAlign: TextAlign.center,
-              style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+              style: GoogleFonts.montserrat(fontSize: 16, color: Colors.black),
             ),
             content: Padding(
               padding: const EdgeInsets.symmetric(vertical: 16),
               child: Text(
                 message,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+                style:
+                    GoogleFonts.montserrat(fontSize: 16, color: Colors.black),
               ),
             ),
             actions: [
@@ -66,7 +67,7 @@ class AppPopupDialog {
                       },
                       child: Text(
                         action,
-                        style: GoogleFonts.roboto(),
+                        style: GoogleFonts.montserrat(),
                       )),
                   TextButton(
                       onPressed: () {
@@ -77,7 +78,7 @@ class AppPopupDialog {
                       },
                       child: Text(
                         cancelAction,
-                        style: GoogleFonts.roboto(color: Colors.grey),
+                        style: GoogleFonts.montserrat(color: Colors.grey),
                       ))
                 ],
               )
@@ -158,7 +159,7 @@ class AppPopupDialog {
                     const EdgeInsets.symmetric(vertical: 16, horizontal: 32),
                 child: Text(
                   title,
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                       fontSize: 16, fontWeight: FontWeight.bold),
                 ),
               ),
@@ -169,7 +170,7 @@ class AppPopupDialog {
                 child: Text(
                   message!,
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.roboto(fontSize: 16),
+                  style: GoogleFonts.montserrat(fontSize: 16),
                 ),
               ),
               const SizedBox(height: 32.0),
@@ -221,7 +222,7 @@ class AppPopupDialog {
                 child: Text(
                   "Filter by Brands",
                   textAlign: TextAlign.start,
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: AppResourses.appColors.darkColor),
@@ -242,7 +243,7 @@ class AppPopupDialog {
                     },
                     title: Text(
                       brand.name ?? "",
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                           fontSize: 16,
                           color: AppResourses.appColors.darkColor),
                     ),
@@ -288,7 +289,7 @@ class AppPopupDialog {
                 child: Text(
                   "Select Item Variant: ${item.name}",
                   textAlign: TextAlign.start,
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: AppResourses.appColors.darkColor),
@@ -310,14 +311,14 @@ class AppPopupDialog {
                     title: Text.rich(
                       TextSpan(
                         text: '${variantItem.name}  / ',
-                        style: GoogleFonts.roboto(
+                        style: GoogleFonts.montserrat(
                             fontSize: 16,
                             color: AppResourses.appColors.darkColor),
                         children: <TextSpan>[
                           TextSpan(
                               text:
                                   '${variantItem.currency} ${variantItem.pricePerItem}',
-                              style: GoogleFonts.roboto(
+                              style: GoogleFonts.montserrat(
                                 fontSize: 15,
                                 color: AppResourses.appColors.secondaryColor,
                               )),
@@ -346,12 +347,14 @@ class AppPopupDialog {
   }) {
     List<String> options = [
       "Make Payment",
+      "Track Order",
       "Update Delivery Address",
       "Share Order",
       "Cancel Order",
     ];
     List<OrderAction> optionsKeys = [
       OrderAction.payment,
+      OrderAction.track,
       OrderAction.updateAddress,
       OrderAction.share,
       OrderAction.cancel,
@@ -363,6 +366,9 @@ class AppPopupDialog {
 
       options.remove("Cancel Order");
       optionsKeys.remove(OrderAction.cancel);
+    } else {
+      // options.remove("Track Order");
+      // optionsKeys.remove(OrderAction.track);
     }
     showModalBottomSheet(
       context: context,
@@ -385,7 +391,7 @@ class AppPopupDialog {
                 child: Text(
                   "Order: ${item.name}",
                   textAlign: TextAlign.start,
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: AppResourses.appColors.darkColor),
@@ -406,7 +412,7 @@ class AppPopupDialog {
                     },
                     title: Text(
                       option,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                           fontSize: 16,
                           color: AppResourses.appColors.darkColor),
                     ),
@@ -453,7 +459,7 @@ class AppPopupDialog {
                 child: Text(
                   "Select Order Frequency",
                   textAlign: TextAlign.start,
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: AppResourses.appColors.darkColor),
@@ -476,13 +482,13 @@ class AppPopupDialog {
                     title: Text.rich(
                       TextSpan(
                         text: '$frequency  / ',
-                        style: GoogleFonts.roboto(
+                        style: GoogleFonts.montserrat(
                             fontSize: 16,
                             color: AppResourses.appColors.darkColor),
                         children: <TextSpan>[
                           TextSpan(
                               text: "$frequencyDay Days",
-                              style: GoogleFonts.roboto(
+                              style: GoogleFonts.montserrat(
                                 fontSize: 15,
                                 color: AppResourses.appColors.secondaryColor,
                               )),
@@ -533,7 +539,7 @@ class AppPopupDialog {
                 child: Text(
                   title,
                   textAlign: TextAlign.start,
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: AppResourses.appColors.darkColor),
@@ -549,7 +555,8 @@ class AppPopupDialog {
                 child: TextFormField(
                   controller: inputController,
                   keyboardType: TextInputType.text,
-                  style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+                  style:
+                      GoogleFonts.montserrat(fontSize: 16, color: Colors.black),
                   decoration: AppInputDecorator.outlinedDecoration(hint),
                 ),
               ),
@@ -604,7 +611,7 @@ class AppPopupDialog {
                 child: Text(
                   "Before you cancel",
                   textAlign: TextAlign.start,
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: AppResourses.appColors.darkColor),
@@ -628,7 +635,7 @@ class AppPopupDialog {
                     title: Text(
                       textAlign: TextAlign.start,
                       reason,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                           fontSize: 16,
                           color: AppResourses.appColors.darkColor),
                     ),
@@ -641,7 +648,8 @@ class AppPopupDialog {
                 child: TextFormField(
                   controller: inputController,
                   keyboardType: TextInputType.text,
-                  style: GoogleFonts.roboto(fontSize: 16, color: Colors.black),
+                  style:
+                      GoogleFonts.montserrat(fontSize: 16, color: Colors.black),
                   decoration:
                       AppInputDecorator.outlinedDecoration("Other Reason"),
                 ),
@@ -689,7 +697,7 @@ class AppPopupDialog {
                     const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
                 child: Text(
                   "Invoice Detail",
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: Colors.black),
@@ -710,7 +718,7 @@ class AppPopupDialog {
                 child: Text(
                   "${invoice.totalAmount} ${invoice.currency}",
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                       fontSize: 24,
                       color: AppResourses.appColors.primaryColor,
                       fontWeight: FontWeight.bold),
@@ -722,7 +730,7 @@ class AppPopupDialog {
                 child: Text(
                   "No. ${invoice.invoiceNumber}",
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                     fontSize: 20,
                     color: AppResourses.appColors.grayColor,
                   ),
@@ -742,7 +750,7 @@ class AppPopupDialog {
                     Text(
                       "Ref.",
                       textAlign: TextAlign.left,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                         fontSize: 16,
                         color: AppResourses.appColors.grayColor,
                       ),
@@ -750,7 +758,7 @@ class AppPopupDialog {
                     Text(
                       invoice.transactionId ?? "",
                       textAlign: TextAlign.right,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                         fontSize: 16,
                         color: AppResourses.appColors.grayColor,
                       ),
@@ -767,7 +775,7 @@ class AppPopupDialog {
                     Text(
                       "Status",
                       textAlign: TextAlign.left,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                         fontSize: 16,
                         color: AppResourses.appColors.grayColor,
                       ),
@@ -775,7 +783,7 @@ class AppPopupDialog {
                     Text(
                       invoice.status ?? "",
                       textAlign: TextAlign.right,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                         fontSize: 16,
                         color: AppResourses.appColors.grayColor,
                       ),
@@ -792,7 +800,7 @@ class AppPopupDialog {
                     Text(
                       "Date",
                       textAlign: TextAlign.left,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                         fontSize: 16,
                         color: AppResourses.appColors.grayColor,
                       ),
@@ -801,7 +809,7 @@ class AppPopupDialog {
                       OrderUtil.parseOrderDate(
                           invoice.orderItem?.createdDate ?? ""),
                       textAlign: TextAlign.right,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                         fontSize: 16,
                         color: AppResourses.appColors.grayColor,
                       ),
@@ -857,7 +865,7 @@ class AppPopupDialog {
                 child: Text(
                   "${item.debitAmount} ${item.currency}",
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.roboto(
+                  style: GoogleFonts.montserrat(
                       fontSize: 24,
                       color: AppResourses.appColors.primaryColor,
                       fontWeight: FontWeight.bold),
@@ -877,7 +885,7 @@ class AppPopupDialog {
                     Text(
                       "Ref.",
                       textAlign: TextAlign.left,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                         fontSize: 16,
                         color: AppResourses.appColors.grayColor,
                       ),
@@ -885,7 +893,7 @@ class AppPopupDialog {
                     Text(
                       item.invoiceItem?.transactionId ?? "",
                       textAlign: TextAlign.right,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                         fontSize: 16,
                         color: AppResourses.appColors.grayColor,
                       ),
@@ -902,7 +910,7 @@ class AppPopupDialog {
                     Text(
                       "Status",
                       textAlign: TextAlign.left,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                         fontSize: 16,
                         color: AppResourses.appColors.grayColor,
                       ),
@@ -910,7 +918,7 @@ class AppPopupDialog {
                     Text(
                       item.status ?? "",
                       textAlign: TextAlign.right,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                         fontSize: 16,
                         color: AppResourses.appColors.grayColor,
                       ),
@@ -927,7 +935,7 @@ class AppPopupDialog {
                     Text(
                       "Date",
                       textAlign: TextAlign.left,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                         fontSize: 16,
                         color: AppResourses.appColors.grayColor,
                       ),
@@ -936,7 +944,7 @@ class AppPopupDialog {
                       OrderUtil.parseFullOrderDate(
                           item.invoiceItem?.orderItem?.createdDate ?? ""),
                       textAlign: TextAlign.right,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                         fontSize: 16,
                         color: AppResourses.appColors.grayColor,
                       ),
@@ -953,7 +961,7 @@ class AppPopupDialog {
                     Text(
                       "Method",
                       textAlign: TextAlign.left,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                         fontSize: 16,
                         color: AppResourses.appColors.grayColor,
                       ),
@@ -961,7 +969,7 @@ class AppPopupDialog {
                     Text(
                       item.paymentMethod ?? "n/a",
                       textAlign: TextAlign.right,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                         fontSize: 16,
                         color: AppResourses.appColors.grayColor,
                       ),
@@ -978,7 +986,7 @@ class AppPopupDialog {
                     Text(
                       "Wallet",
                       textAlign: TextAlign.left,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                         fontSize: 16,
                         color: AppResourses.appColors.grayColor,
                       ),
@@ -988,7 +996,7 @@ class AppPopupDialog {
                           ? "${item.senderCardType} ${item.senderWallet}"
                           : "${item.senderWalletNetwork} ${item.senderWallet}",
                       textAlign: TextAlign.right,
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.montserrat(
                         fontSize: 16,
                         color: AppResourses.appColors.grayColor,
                       ),

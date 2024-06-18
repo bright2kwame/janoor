@@ -29,7 +29,7 @@ class PrimaryButton extends StatelessWidget {
                   borderRadius: BorderRadius.circular(0))),
           onPressed: isEnabled ? onClick : null,
           child: Text(text,
-              style: GoogleFonts.roboto(
+              style: GoogleFonts.montserrat(
                   fontSize: 18,
                   color: textColor ?? Colors.white,
                   fontWeight: FontWeight.normal))),

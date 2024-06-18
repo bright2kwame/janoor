@@ -101,13 +101,13 @@ class _MainProfilePageState extends State<MainProfilePage> {
             ),
           ),
           _profileItem("Help center", LineIcons.link, onTap: () {
-            _openUrl(AppResourses.appStrings.helpUrl);
+            _openUrl("https://wa.me/233241644144?text=");
           }),
           _profileItem("How Jaanor works", LineIcons.wiredNetwork, onTap: () {
             _openUrl(AppResourses.appStrings.howItWorksUrl);
           }),
           _profileItem("Give feedback", LineIcons.heart, onTap: () {
-            _openUrl(AppResourses.appStrings.feedBackUrl);
+            _openUrl("https://wa.me/233241644144?text=");
           }),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

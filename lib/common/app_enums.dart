@@ -8,6 +8,7 @@ enum IdType {
 
 enum OrderAction {
   payment("PAYMENT"),
+  track("TRACK"),
   updateAddress("ADDRESS"),
   cancel("CANCEL"),
   selected("SELECTED"),
