@@ -367,8 +367,8 @@ class AppPopupDialog {
       options.remove("Cancel Order");
       optionsKeys.remove(OrderAction.cancel);
     } else {
-      // options.remove("Track Order");
-      // optionsKeys.remove(OrderAction.track);
+      options.remove("Track Order");
+      optionsKeys.remove(OrderAction.track);
     }
     showModalBottomSheet(
       context: context,
